@@ -7,6 +7,10 @@ import { MathUtils } from 'three';
 // diffusing and photographic glass denser, so each still reads as the glass it is.
 const CLEAR = 0.25, FROSTED = 0.6, TEXTURED = 0.7, CLEAR_TINT = 0.15;
 
+// Both faces in one pass: Three.js otherwise draws a two-sided transparent material twice, and works out
+// its shader program again for each of the two, for every pane in every frame.
+export function singlePass(material) { if (material.transparent) material.forceSinglePass = true; }
+
 export function blendGlass(material) {
   if (!material || !(material.transmission > 0)) return false;
   const transmission = Math.min(1, material.transmission);
@@ -23,9 +27,7 @@ export function blendGlass(material) {
   material.transmission = 0;
   material.transparent = true;
   material.depthWrite = false;
-  // Both faces in one pass: a two-sided transparent material otherwise draws twice and flags a
-  // program change for each of them.
-  material.forceSinglePass = true;
+  singlePass(material);
   material.userData.blendedGlass = { transmission };
   material.needsUpdate = true;
   return true;

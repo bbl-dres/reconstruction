@@ -20,7 +20,39 @@
     }
   ],
   "downloads": "https://github.com/bbl-dres/reconstruction/tree/main/reconstructions/bundeshaus/public",
-  "walkStarts": {},
+  "planLevel": "og1",
+  "walkStarts": {
+    "platz": {
+      "label": "Bundesplatz",
+      "position": [0, -1.2, -60.4],
+      "target": [0, -1.2, -30]
+    },
+    "eingang": {
+      "label": "North entrance hall",
+      "position": [0, -0.4, -17.2],
+      "target": [0, 0.6, -8]
+    },
+    "kuppelhalle": {
+      "label": "Dome hall, landing",
+      "position": [0, 3.2, 0.3],
+      "target": [0, 3.2, 8]
+    },
+    "seitenhalle": {
+      "label": "Upper side hall of the dome hall",
+      "position": [16, 6.6, 2],
+      "target": [16, 6.7, 10]
+    },
+    "wandelhalle": {
+      "label": "Wandelhalle",
+      "position": [-2.8, 6.7, 35.5],
+      "target": [-14, 6.7, 30.5]
+    },
+    "nationalrat": {
+      "label": "National Council",
+      "position": [0, 6.4, 26.9],
+      "target": [0, 6.4, 18]
+    }
+  },
   "pipeline": {
     "modelIdPrefix": "bundeshaus",
     "title": "Bundeshaus Bern",

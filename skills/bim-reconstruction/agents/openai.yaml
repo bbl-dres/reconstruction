@@ -1,0 +1,6 @@
+interface:
+  display_name: "BIM Reconstruction"
+  short_description: "Evidence-based buildings, terrain and BIM validation"
+  default_prompt: "Use $bim-reconstruction to prepare or improve an accurate, editable building and site model from the available evidence."
+policy:
+  allow_implicit_invocation: true

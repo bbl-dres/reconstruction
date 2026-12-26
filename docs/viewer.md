@@ -152,18 +152,26 @@ Report median and tail times over repeated runs. `renderer.info` counts allocati
 - Surroundings compile their shaders before they appear; a context failure has its own cleanup and retry.
 - Shadows need both Sun & sky and Shadows; maps refresh only when light, visibility or coverage change.
 - Glass is drawn as ordinary transparent glass ([glass.js](../viewer/js/glass.js)): glTF transmission is converted on load, with no refraction pass. Clear panes are about 25 % opaque with a tint of their colour, frosted glass up to 60 %, photographic glass at least 70 %.
-- Floor plan's cut planes stay on the materials, so entering it recompiles no shaders ([plan-cut.js](../viewer/js/plan-cut.js)); shader variants are warmed in the background ([shader-warmup.js](../viewer/js/shader-warmup.js)); visibility rules run once per mode or level change ([visibility-rules.js](../viewer/js/visibility-rules.js)).
+- Materials carry Floor plan's cut planes only while it is shown, because a shader that can clip slows down every view ([plan-cut.js](../viewer/js/plan-cut.js)). Its shader variants, like those for shadows, are compiled in the background ([shader-warmup.js](../viewer/js/shader-warmup.js)); visibility rules run once per mode or level change ([visibility-rules.js](../viewer/js/visibility-rules.js)).
+- Opaque surfaces are drawn nearest first, so hidden ones are not shaded. Floor plan instead keeps the order of the materials, which decides between surfaces in one plane.
+- Decoded images are closed once they are uploaded; a lost WebGL context therefore needs a page reload, which the error card offers.
 - Source assets own their geometry, materials and textures; page exit disposes them while keeping back/forward-cache pages. Selection overlays a tint and edges without touching shared materials or batches.
 
 Output is sRGB with Khronos PBR Neutral tone mapping at exposure 1, which keeps base colours and saturation up to its highlight shoulder. This assumes physically plausible [base colours](#base-colour); the viewer does not rescale albedo.
 
 ### Static batching
 
-[model-primitives.js](../viewer/js/model-primitives.js) normalizes compatible opaque glTF primitives into one mesh with material groups and the parent's BIM identity; separate BIM IDs are never merged. [render-instances.js](../viewer/js/render-instances.js) batches static opaque placements by shared geometry, material order, shadow flags, render order, culling and 24 m spatial cells (at least three placements). Original meshes keep their IDs, hierarchy and metadata and remain the authority for picking and collisions (layer 1; batches on layer 0). Transparent, skinned, morphed, mirrored, animated or otherwise incompatible meshes stay ordinary meshes. Changes to source transforms or visibility require `sync()`.
+[model-primitives.js](../viewer/js/model-primitives.js) normalizes compatible opaque glTF primitives into one mesh with material groups and the parent's BIM identity. [render-merge.js](../viewer/js/render-merge.js) then prepares what is drawn, separately from these source meshes:
 
-**Experimental `batch=1`** ([render-batches.js](../viewer/js/render-batches.js)) draws one `BatchedMesh` per material (Bundeshaus Exterior about 1,400 instead of 8,800 draw calls); picking, inspection, highlight and collision still use the original meshes. It is off by default: coplanar faces resolve differently in Floor plan, it uses about 100 MB more memory, and Safari and phones are untested.
+- **Merged chunks:** static meshes are copied into shared buffers in world coordinates, one chunk per material, up to 65,535 vertices and about 48 m. Materials that differ only in their base colour share a chunk; the colour moves into the vertices. Blended glass gets chunks of up to 16 m, for back-to-front sorting.
+- **Instances:** repeated geometry whose copies would add 6,000 vertices or more is drawn with [render-instances.js](../viewer/js/render-instances.js).
+- **Ordinary meshes:** glass that writes depth, skinned, morphed and other special meshes draw themselves.
 
-For comparisons, add `stats=1` and open **Help → About this model** for draw calls, triangles, CPU submission time and DPR; `instances=0` disables batching at the same camera.
+The source meshes keep their IDs, hierarchy and metadata and remain the authority for picking, collisions and highlights. They are on layer 1 and not in the drawn scene. Hiding, levels and cutaways choose index ranges of the chunks; changes to source visibility or materials require `sync()`. Source transforms must not change after loading.
+
+There is no level-of-detail step: see [the measurements](../viewer/PERFORMANCE.md#lod-decision).
+
+For comparisons, add `stats=1` and open **Help → About this model** for draw calls, triangles, CPU submission time and DPR; `instances=0` draws every mesh on its own at the same camera.
 
 ### Shared view URL
 
@@ -171,9 +179,9 @@ Coordinates are local glTF metres, Y up. Unrelated query parameters and the hash
 
 | Parameter | Meaning |
 |---|---|
-| `version` | Catalog ID, for example `bundeshaus-v027`; omitted means the published version. A retired version opens the published one with a notice. |
+| `version` | Catalog ID, for example `bundeshaus-v028`; omitted means the published version. A retired version opens the published one with a notice. |
 | `view` | `3d` (Exterior), `dollhouse`, `floorplan`, `walk`, `fly`; `orbit` and `plan` are accepted aliases. |
-| `floor` | `all` or a level ID of that version's catalog entry; Floor plan requires one level. |
+| `floor` | `all` or a level ID of that version's catalog entry; Floor plan requires one level and opens on `planLevel` from `building.json` where that version has it, else `principal`, else the first level. |
 | `pos`, `target` | Camera and look target X,Y,Z, each component within ±10,000 m, at least 0.01 m apart. |
 | `zoom` | Plan: 0.4–12; perspective: 0.05–20. Invalid values use 1. Walk always opens with its eye-level lens. |
 | `height` | Unzoomed orthographic vertical span, 0.01–20,000 m; required for an explicit Floor plan camera. |

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "modelId": "bundeshaus-v028",
+  "status": "Approximate registration for display and sun studies; not survey control.",
+  "frame": "East, North, Up (ENU)",
+  "origin_wgs84": [
+    7.4442295,
+    46.9465553,
+    545.187
+  ],
+  "architectural_rotation_degrees": -6.9578,
+  "projected": {
+    "crs": "EPSG:2056 CH1903+ / LV95",
+    "origin_E": 2600426.11,
+    "origin_N": 1199496.683,
+    "model_y_grid_azimuth_degrees": -6.9619,
+    "model_x_from_grid_east_degrees": 6.9619
+  },
+  "vertical": {
+    "datum": "LN02 (EPSG:5728); LHN95 differs by -0.041 m here",
+    "origin_height_m": 545.187,
+    "sigma_m": 0.1
+  },
+  "control_points": [
+    {
+      "name": "model origin",
+      "gltf": [
+        0,
+        0,
+        0
+      ],
+      "projected": [
+        2600426.11,
+        1199496.683
+      ],
+      "height_m": 545.187
+    },
+    {
+      "name": "20 m along model X",
+      "gltf": [
+        20,
+        0,
+        0
+      ],
+      "projected": [
+        2600445.963,
+        1199499.107
+      ],
+      "height_m": 545.187
+    },
+    {
+      "name": "20 m along model Y (glTF -z)",
+      "gltf": [
+        0,
+        0,
+        -20
+      ],
+      "projected": [
+        2600423.686,
+        1199516.536
+      ],
+      "height_m": 545.187
+    },
+    {
+      "name": "10 m above the origin",
+      "gltf": [
+        0,
+        10,
+        0
+      ],
+      "projected": [
+        2600426.11,
+        1199496.683
+      ],
+      "height_m": 555.187
+    }
+  ]
+}

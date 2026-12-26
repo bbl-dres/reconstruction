@@ -213,3 +213,15 @@ test('unsupported material primitives keep their rendering and inherit placement
     }
   }
 });
+
+test('decoded images are closed once every texture sharing them is uploaded', async () => {
+  const { releaseImagesAfterUpload } = await import('../viewer/js/asset-loader.js');
+  const { Texture, MeshStandardMaterial } = await import('three');
+  let closed = 0;
+  const map = new Texture({ width: 4, height: 4, close: () => { closed++; } }), rough = map.clone(), plain = new Texture({ width: 4, height: 4 });
+  assert.equal(rough.source, map.source);
+  releaseImagesAfterUpload([new MeshStandardMaterial({ map, roughnessMap: rough }), new MeshStandardMaterial({ map, bumpMap: plain })]);
+  map.onUpdate(map); assert.equal(closed, 0, 'the second texture still needs the image');
+  rough.onUpdate(rough); assert.equal(closed, 1);
+  assert.equal(plain.onUpdate, null, 'an image that cannot be closed is left alone');
+});

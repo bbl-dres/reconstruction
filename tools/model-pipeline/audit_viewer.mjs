@@ -6,9 +6,13 @@ import { cpus, platform, arch } from 'node:os';
 import assert from 'node:assert/strict';
 import { collisionThroughWorker } from '../../tests/helpers/collision-worker.mjs';
 import { readGLBBytes } from '../../tests/helpers/glb-bytes.mjs';
+import { buildingPolicyURL } from '../../viewer/perf/building-policy.mjs';
+// The policy the Bundeshaus page uses with the published model.
+const page = new URL('../../reconstructions/bundeshaus/index.html', import.meta.url);
+const policyURL = buildingPolicyURL(await readFile(page, 'utf8'), page);
 registerHooks({ resolve(specifier, context, next) {
   if (specifier === 'three') return { url: new URL('../../viewer/vendor/three/build/three.module.js', import.meta.url).href, shortCircuit: true };
-  if (specifier === 'building-policy') return { url: new URL('../../reconstructions/bundeshaus/public/policy/model-policy.js', import.meta.url).href, shortCircuit: true };
+  if (specifier === 'building-policy') return { url: policyURL, shortCircuit: true };
   if (specifier.startsWith('three/addons/')) return { url: new URL('../../viewer/vendor/three/examples/jsm/' + specifier.slice(13), import.meta.url).href, shortCircuit: true };
   return next(specifier, context);
 } });
@@ -17,8 +21,7 @@ const THREE = await import('three');
 const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
 const { MeshoptDecoder } = await import('../../viewer/vendor/meshoptimizer/meshopt_decoder.mjs');
 const { pickElement } = await import('../../viewer/js/inspection.js');
-const { visibleInMode, LEVELS } = await import('../../reconstructions/bundeshaus/public/policy/model-policy.js');
-const { createCollisionWorld } = await import('../../viewer/js/walking.js');
+const { visibleInMode, collisionCandidate, LEVELS } = await import('building-policy');
 const { fitDirectionalShadow } = await import('../../viewer/js/shadow-fit.js');
 
 async function asset(path) {
@@ -41,16 +44,22 @@ async function asset(path) {
 
 const catalog = JSON.parse(await readFile(new URL('../../reconstructions/bundeshaus/public/models/catalog.json', import.meta.url)));
 const latest = [...catalog.models].sort((a, b) => b.version - a.version)[0];
+const levels = latest.levelDefinitions || LEVELS;
+// The main floor of either level naming.
+const planLevel = ['principal', 'og1'].find(level => levels[level]) || Object.keys(levels)[0];
 const building = await asset(latest.building);
 const context = await asset(latest.surroundings);
-const doc = building.doc;
-doc.buffers[0].uri = 'data:application/octet-stream;base64,' + building.bytes.subarray(28 + building.length, 28 + building.length + doc.buffers[0].byteLength).toString('base64');
-delete doc.materials; delete doc.textures; delete doc.images; delete doc.samplers;
-for (const mesh of doc.meshes) for (const primitive of mesh.primitives) delete primitive.material;
+async function geometry({ doc, bytes, length }) {
+  doc.buffers[0].uri = 'data:application/octet-stream;base64,' + bytes.subarray(28 + length, 28 + length + doc.buffers[0].byteLength).toString('base64');
+  delete doc.materials; delete doc.textures; delete doc.images; delete doc.samplers;
+  for (const mesh of doc.meshes) for (const primitive of mesh.primitives) delete primitive.material;
+  const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(JSON.stringify(doc), '');
+  scene.updateMatrixWorld(true);
+  return scene;
+}
 const beforeLoad = performance.now();
-const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(JSON.stringify(doc), '');
+const scene = await geometry(building);
 const geometryLoadMs = performance.now() - beforeLoad;
-scene.updateMatrixWorld(true);
 const meshes = [];
 scene.traverse(mesh => {
   if (!mesh.isMesh) return;
@@ -59,14 +68,15 @@ scene.traverse(mesh => {
   mesh.material = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide });
   meshes.push(mesh);
 });
-const beforeCollision = performance.now();
-const collision = createCollisionWorld(meshes);
-const collisionBuildMs = performance.now() - beforeCollision;
-console.log(`Loaded ${latest.id}; collision ${collision.meshes} meshes / ${collision.triangles} triangles in ${collisionBuildMs.toFixed(1)} ms`);
+// The collision data as the viewer builds it, in a worker. (Three.js's own Octree, which this audit once
+// built for comparison, copies triangles into its leaves and runs out of memory on a detailed model.)
+const walkable = meshes.filter(collisionCandidate);
+const collision = { meshes: walkable.length, triangles: walkable.reduce((sum, { geometry }) => sum + (geometry.index?.count ?? geometry.attributes.position.count) / 3, 0) };
+console.log(`Loaded ${latest.id}; collision ${collision.meshes} meshes / ${collision.triangles} triangles`);
 let lastTick = performance.now(), maxHeartbeatGap = 0, heartbeats = 0;
 const heartbeat = setInterval(() => { const now = performance.now(); maxHeartbeatGap = Math.max(maxHeartbeatGap, now - lastTick); lastTick = now; heartbeats++; }, 10);
 let worker;
-try { worker = await collisionThroughWorker(meshes); } finally { clearInterval(heartbeat); }
+try { worker = await collisionThroughWorker(meshes, collisionCandidate); } finally { clearInterval(heartbeat); }
 
 function baseline(ray) {
   return ray.intersectObjects(meshes.filter(mesh => mesh.visible), false).find(hit => !hit.object.material.clippingPlanes?.some(plane => plane.distanceToPoint(hit.point) < -1e-5))?.object || null;
@@ -74,11 +84,11 @@ function baseline(ray) {
 function percentile(values, fraction) { const sorted = [...values].sort((a, b) => a - b); return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * fraction))]; }
 const scenarios = [];
 for (const mode of ['orbit', 'dollhouse', 'plan']) {
-  const level = mode === 'plan' ? 'principal' : 'all';
+  const level = mode === 'plan' ? planLevel : 'all';
   const bounds = new THREE.Box3();
-  const planes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), LEVELS.principal.elevation + 2), new THREE.Plane(new THREE.Vector3(0, 1, 0), -LEVELS.principal.min)];
+  const planes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), levels[planLevel].elevation + 2), new THREE.Plane(new THREE.Vector3(0, 1, 0), -levels[planLevel].min)];
   for (const mesh of meshes) {
-    mesh.visible = visibleInMode(mesh, mode, level);
+    mesh.visible = visibleInMode(mesh, mode, level, levels);
     mesh.material.clippingPlanes = mode === 'plan' ? planes : null;
     if (mesh.visible) bounds.union(mesh.userData.bounds);
   }
@@ -112,10 +122,7 @@ for (const mode of ['orbit', 'dollhouse', 'plan']) {
     exactMeshRaycasts: { median: percentile(exactRaycasts, .5), max: Math.max(...exactRaycasts), total: exactRaycasts.reduce((a,b) => a+b,0) } });
 }
 const bounds = new THREE.Box3(); meshes.forEach(mesh => bounds.union(mesh.userData.bounds));
-const reportURL = new URL('../../reconstructions/bundeshaus/public/models/' + latest.surroundings.replace(/^\.\//, '').replace(/\.glb(?:\.gz)?$/, '.report.json'), import.meta.url);
-const report = JSON.parse(await readFile(reportURL));
-const raw = report.selection.boundsBlender;
-const site = new THREE.Box3(new THREE.Vector3(raw.min[0], raw.min[2], -raw.max[1]), new THREE.Vector3(raw.max[0], raw.max[2], -raw.min[1])).union(bounds);
+const site = new THREE.Box3().setFromObject(await geometry(context)).union(bounds);
 const light = new THREE.DirectionalLight(); light.position.set(1, 1, 1); light.shadow.mapSize.set(1024, 1024);
 fitDirectionalShadow(light, bounds, site);
 const shadow = { resolution: 1024, direction: [1, 1, 1], previousSiteWidthMeters: Math.max(50, site.getSize(new THREE.Vector3()).length()/2)*2.3,
@@ -124,7 +131,7 @@ const shadow = { resolution: 1024, direction: [1, 1, 1], previousSiteWidthMeters
 const result = { measuredAt: new Date().toISOString(), environment: { node: process.version, platform: platform(), arch: arch(), cpu: cpus()[0].model },
   scope: 'CPU geometry-only Node benchmark. Texture decode, GPU rendering, browser frame rates and physical devices are not measured. 10 warm-up rays per mode; alternating baseline/optimized order; 77 deterministic rays per mode.',
   model: latest.id, assets: { building: building.summary, surroundings: context.summary }, geometryLoadMs,
-  collision: { buildMs: collisionBuildMs, meshes: collision.meshes, triangles: collision.triangles,
+  collision: { meshes: collision.meshes, triangles: collision.triangles,
     worker: { ...worker.timings, heartbeats, maxHeartbeatGapMs: maxHeartbeatGap, heartbeatIntervalMs: 10 } }, picking: scenarios, shadow };
 if (process.argv[2]) await writeFile(process.argv[2], JSON.stringify(result, null, 2) + '\n');
 console.log(JSON.stringify({ model: result.model, collision: result.collision, picking: scenarios, shadow }, null, 2));

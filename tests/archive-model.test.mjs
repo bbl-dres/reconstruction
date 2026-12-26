@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 const root=process.env.ARCHIVE_REVIEW_REPO?pathToFileURL(process.env.ARCHIVE_REVIEW_REPO+'/'):new URL('../',import.meta.url);
-const models=process.env.ARCHIVE_REVIEW_MODELS?pathToFileURL(process.env.ARCHIVE_REVIEW_MODELS+'/'):new URL('reconstructions/bundeshaus/public/models/',root);
+const models=process.env.ARCHIVE_REVIEW_MODELS?pathToFileURL(process.env.ARCHIVE_REVIEW_MODELS+'/'):new URL('reconstructions/bundeshaus/work/archive/models/',root);
 registerHooks({resolve(s,c,next){if(s==='three')return {url:new URL('viewer/vendor/three/build/three.module.js',root).href,shortCircuit:true};if(s==='building-policy')return {url:new URL('reconstructions/bundeshaus/public/policy/model-policy.js',root).href,shortCircuit:true};if(s.startsWith('three/addons/'))return {url:new URL('viewer/vendor/three/examples/jsm/'+s.slice(13),root).href,shortCircuit:true};return next(s,c);}});
 globalThis.ProgressEvent??=class {constructor(type,init){this.type=type;Object.assign(this,init);}};
 const {parseCatalog}=await import(new URL('viewer/js/model-catalog.js',root));
@@ -17,8 +17,9 @@ const {collisionThroughWorker}=await import(new URL('tests/helpers/collision-wor
 const {Walker}=await import(new URL('viewer/js/walking.js',root));
 const {WALK_STARTS,visibleInMode}=await import(new URL('reconstructions/bundeshaus/public/policy/model-policy.js',root));
 const {PerspectiveCamera}=await import('three');
-const catalog=parseCatalog(JSON.parse(await readFile(new URL('catalog.json',models),'utf8')));
-test('v027 archive assets retain complete geometry, valid floor views and supported walking starts',async()=>{
+// v027 is retired: the test runs where the private model archive exists.
+const catalog=await readFile(new URL('catalog.json',models),'utf8').then(text=>parseCatalog(JSON.parse(text)),()=>null);
+test('v027 archive assets retain complete geometry, valid floor views and supported walking starts',{skip:catalog?false:'needs the local model archive (reconstructions/bundeshaus/work/archive/models/)'},async()=>{
  const e=catalog.find(e=>e.version===27);assert(e,'Archive release must be in the catalog');assert(e.levels.includes('second')&&e.levels.includes('tiefparterre'));
  const metadata=parseMetadata(JSON.parse(await readFile(new URL(e.metadata,models),'utf8')),e.levels);assert.deepEqual(metadata.issues,[]);
  const registry=JSON.parse(await readFile(new URL(e.bim,models),'utf8'));assert.equal(registry.sourceSha256,e.sourceSha256);assert.equal(registry.elements.length,1794);assert.equal(registry.unresolvedComponents.length,3030);

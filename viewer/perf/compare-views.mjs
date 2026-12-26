@@ -1,8 +1,10 @@
 // Screenshots of the same saved cameras in several viewer set-ups, and how much they differ: for
-// checking that a rendering change keeps the picture (e.g. ?batch=1 against the default) and for
+// checking that a rendering change keeps the picture (e.g. the previous viewer against the new one) and for
 // side-by-side review of intended changes. Read-only; no packages. With `python tools/serve.py --port 8047`:
 //   node viewer/perf/compare-views.mjs --building bundeshaus --out <folder> [--variant name=query ...] [--old-glass]
-// Variants default to "default" (no extra query) and "batch" (batch=1). --old-glass adds "transmission":
+// Variants default to "default" (no extra query) and "instances" (instances=0, every mesh drawn on its own).
+// "name=8012" or "name=8012?query" takes a variant from another port, e.g. a server with the previous viewer code.
+// --view "name=query" adds a camera (repeatable; replaces the building's own list below). --old-glass adds "transmission":
 // the default viewer with glass.js replaced in memory by a no-op, i.e. glass drawn with refraction as before.
 // Prints, per view, the share of pixels that differ visibly from the first variant; PNGs go to --out.
 import { spawn } from 'node:child_process';
@@ -18,8 +20,8 @@ const out = option('out', path.join(tmpdir(), 'viewer-views'));
 const port = option('port', '8047'), cdpPort = option('cdp', '9347');
 const browserPath = option('browser', 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe');
 const variants = [];
-args.forEach((arg, i) => { if (arg === '--variant') { const [name, query = ''] = args[i + 1].split(/=(.*)/s); variants.push({ name, query }); } });
-if (!variants.length) variants.push({ name: 'default', query: '' }, { name: 'batch', query: 'batch=1' });
+args.forEach((arg, i) => { if (arg === '--variant') { const [name, text = ''] = args[i + 1].split(/=(.*)/s), [, own, query] = text.match(/^(\d+)?\??(.*)$/s); variants.push({ name, query, port: own }); } });
+if (!variants.length) variants.push({ name: 'default', query: '' }, { name: 'instances', query: 'instances=0' });
 if (args.includes('--old-glass')) variants.push({ name: 'transmission', query: '', oldGlass: true });
 // Cameras: the building's own saved views with explicit cameras, as link parameters.
 const cameras = {
@@ -32,7 +34,9 @@ const cameras = {
   },
   'landgut-lohn': { exterior: '', dollhouse: 'view=dollhouse' },
   roemerholz: { exterior: 'view=3d&floor=all&pos=40,40,50&target=-15,0,-2' },
-}[building] || { exterior: '' };
+}[building] || { exterior: '', dollhouse: 'view=dollhouse', plan: 'view=floorplan' };
+const own = args.flatMap((arg, i) => arg === '--view' ? [args[i + 1].split(/=(.*)/s).slice(0, 2)] : []);
+if (own.length) { for (const key of Object.keys(cameras)) delete cameras[key]; Object.assign(cameras, Object.fromEntries(own)); }
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 // Minimal PNG reader (8-bit RGB/RGBA, no interlace), enough for browser screenshots.
@@ -99,7 +103,7 @@ for (const variant of variants) {
     results[variant.name] = { errors };
     for (const [view, camera] of Object.entries(cameras)) {
       const query = [variant.query, camera].filter(Boolean).join('&');
-      await send('Page.navigate', { url: `http://127.0.0.1:${port}/reconstructions/${building}/${query ? `?${query}` : ''}` });
+      await send('Page.navigate', { url: `http://127.0.0.1:${variant.port || port}/reconstructions/${building}/${query ? `?${query}` : ''}` });
       for (let i = 0; i < 600; i++) {
         await sleep(250);
         const { result } = await send('Runtime.evaluate', { expression: `document.getElementById('loading')?.hidden === true && document.getElementById('tree-status')?.hidden === true`, returnByValue: true });

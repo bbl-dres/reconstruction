@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "bundeshaus-surroundings",
+  "title": "Bundeshaus v028 - surroundings",
+  "asset": "surroundings-meshopt-125251b4aa54c999.glb.gz",
+  "sourceSha256": "4178098692068593a3dcae6728666a737932685f54ff3eaa9008914087676a5a",
+  "source": "Native BIMCraft model",
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 1096,
+    "unique triangles": 240862,
+    "triangles": 250112,
+    "nodes": 1644,
+    "elements": 1080
+  },
+  "imageMemoryMiB": 5.3,
+  "images": [
+    {
+      "name": "Sandstein",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "notes": [
+    "Reconstruction from documentary evidence and open data; not a measured survey, not as-built.",
+    "Interiors only where the building is publicly accessible.",
+    "Bundeshaus West and Ost as hulls, site, Bundesterrasse, terrain and neighbouring buildings.",
+    "Repeated products share their geometry (rigid placement, largest difference below 0.2 mm).",
+    "Artworks without cleared rights are plain surfaces."
+  ],
+  "glb": {
+    "bytes": 17607440,
+    "sha256": "4e7650465c14e6b2beb4c7d0e7f38819256768d239bdac5c9b36511de9bb7495",
+    "nodes": 1644,
+    "meshNodes": 1644,
+    "uniqueMeshes": 1096,
+    "renderedPrimitives": 1644,
+    "trianglesAcrossInstances": 250112,
+    "materials": 23,
+    "embeddedImages": 1,
+    "taggedMeshNodes": 1644,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "surroundings.glb",
+    "originalSha256": "d515e9f8b704948e5abfdefdf92b1f565e7694b22c78cea4ba16c91afb99ef2c",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 522,
+    "verifiedViews": 3310,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 18260820,
+    "bytes": 17607440,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 5219790,
+    "gzipSha256": "47f2820dfffecd6ac58d5bb27594d9e3a9640f429b6e715715c1d7a76431096e"
+  }
+}

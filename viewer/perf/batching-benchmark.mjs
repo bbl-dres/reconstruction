@@ -1,15 +1,18 @@
 // Batching benchmark (measurement only; not loaded by the viewer). Loads a published model with the
 // viewer's own loader and preparation, then renders the Exterior home view and the all-level Dollhouse
 // with one of three render set-ups, timing CPU submission and GPU time per frame:
-//   instances   what the viewer does today (render-instances.js: InstancedMesh for 3+ repeats per 24 m cell)
+//   merged      what the viewer does today (render-merge.js)
+//   instances   what it did before (render-instances.js alone: InstancedMesh for 3+ repeats per 24 m cell)
 //   batched     one BatchedMesh per (material, attribute layout) for every opaque single-material mesh,
 //               shared geometries stored once; per-element visibility with setVisibleAt
 //   batched-glass  as batched, and transmissive glass drawn as blended glass (no transmission pass)
 // URL: batching-benchmark.html?building=bundeshaus&variant=batched&surroundings=1[&sort=0]
 // Result: window.__result (JSON), also printed on the page. Run headless with viewer/perf/run-page.mjs.
 import * as THREE from 'three';
-import { loadGLB, prepareStaticModel } from '../js/asset-loader.js?v=gzip-6';
-import { createRenderInstances } from '../js/render-instances.js?v=sync-3';
+import { loadGLB, prepareStaticModel } from '../js/asset-loader.js?v=release-1';
+import { createRenderInstances } from '../js/render-instances.js?v=merge-1';
+import { createRenderMerge } from '../js/render-merge.js?v=merge-1';
+import { buildingPolicyURL } from './building-policy.mjs';
 import { createSurroundingsStyle } from '../js/surroundings-style.js?v=alpha-1';
 import { STUDIO, studioSunDirection, applyStudioLights, createSkyEnvironment } from '../js/lighting.js?v=sky-ibl-1';
 import { fitDistance } from '../js/view-navigation.js?v=fit-1';
@@ -18,15 +21,15 @@ import { materialsOf } from '../js/scene-utils.js?v=1';
 
 const params = new URL(location.href).searchParams;
 const id = params.get('building') || 'bundeshaus';
-const variant = params.get('variant') || 'instances';
+const variant = params.get('variant') || 'merged';
 const withSurroundings = params.get('surroundings') !== '0';
 const out = document.getElementById('out');
 const result = window.__result = { building: id, variant, surroundings: withSurroundings, status: 'loading' };
 const now = () => performance.now();
 
 async function policyFor(building) {
-  try { return await import(`../../reconstructions/${building}/public/policy/model-policy.js`); }
-  catch { return import('../js/policy-default.js'); }
+  const page = new URL(`../../reconstructions/${building}/index.html`, location.href);
+  return import(buildingPolicyURL(await (await fetch(page)).text(), page));
 }
 
 try {
@@ -79,7 +82,12 @@ try {
   let t = now();
   const batches = [];
   const batchOf = new Map(); // mesh → { batch, instance }
-  if (variant === 'instances') {
+  const merges = [];
+  if (variant === 'merged') {
+    // The sources stay out of the drawn scene, as in main.js.
+    for (const list of [buildingMeshes, surroundingMeshes]) if (list.length) merges.push(await createRenderMerge(list, scene));
+    for (const child of [...scene.children]) if (child.getObjectByProperty('isMesh', true) && !merges.some(({ root }) => root === child)) child.removeFromParent();
+  } else if (variant === 'instances') {
     createRenderInstances(buildingMeshes, scene);
     if (surroundingMeshes.length) createRenderInstances(surroundingMeshes, scene);
   } else {
@@ -141,7 +149,8 @@ try {
   function applyMode(mode) {
     const start = now();
     for (const mesh of buildingMeshes) mesh.visible = visibleModelScope(mesh, true, mode) && policy.visibleInMode(mesh, mode, 'all', levels);
-    if (variant !== 'instances') {
+    for (const merge of merges) merge.sync();
+    if (batchOf.size) {
       for (const [mesh, { batch, instance }] of batchOf) batch.setVisibleAt(instance, mesh.visible && (!mesh.parent || mesh.parent.visible));
     }
     return now() - start;

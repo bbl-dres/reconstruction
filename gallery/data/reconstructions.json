@@ -13,13 +13,14 @@
       "href": "reconstructions/bundeshaus/",
       "preview": {
         "src": "gallery/assets/bundeshaus.jpg",
-        "alt": ""
+        "alt": "",
+        "note": "Capture of the viewer, model v028, with its surroundings."
       },
       "buildingType": "parliament-building",
       "country": "CH",
       "survey": "BIM",
-      "authoringTool": "Blender",
-      "codingAgent": "ChatGPT Astra",
+      "authoringTool": "BIMCraft",
+      "codingAgent": "Claude Opus 5.6",
       "builtPeriod": [1894, 1902],
       "federalSince": null,
       "federalAcquisition": null,

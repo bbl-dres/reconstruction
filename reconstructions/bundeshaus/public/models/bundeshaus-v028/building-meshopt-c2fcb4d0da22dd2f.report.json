@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "id": "bundeshaus-building",
+  "title": "Bundeshaus v028 - building",
+  "asset": "building-meshopt-c2fcb4d0da22dd2f.glb.gz",
+  "sourceSha256": "4178098692068593a3dcae6728666a737932685f54ff3eaa9008914087676a5a",
+  "source": "Native BIMCraft model",
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 3906,
+    "unique triangles": 1567250,
+    "triangles": 2359810,
+    "nodes": 9846,
+    "elements": 5907
+  },
+  "imageMemoryMiB": 227.6,
+  "images": [
+    {
+      "name": "Sandstein",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "Eiche hell",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Granit",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Belag Hallenplatten",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Marmor Gris de Roche",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Kalkstein gelb",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Marmor Karyatiden",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Teppich grau",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Eiche Saal",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Deckenbild",
+      "size": [
+        1532,
+        1877
+      ]
+    },
+    {
+      "name": "Glas Kuppel Feld",
+      "size": [
+        2048,
+        1843
+      ]
+    },
+    {
+      "name": "Mosaik",
+      "size": [
+        1536,
+        873
+      ]
+    },
+    {
+      "name": "Laeufer rot",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "Glas Lunette Nord",
+      "size": [
+        1536,
+        711
+      ]
+    },
+    {
+      "name": "Glas Lunette West",
+      "size": [
+        1536,
+        711
+      ]
+    },
+    {
+      "name": "Glas Lunette Ost",
+      "size": [
+        1536,
+        711
+      ]
+    },
+    {
+      "name": "Glas Lunette Sued",
+      "size": [
+        1536,
+        711
+      ]
+    },
+    {
+      "name": "Belag Parkett Wandelhalle",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "Marmor rotbraun dunkel",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Stuckmarmor gelb",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Marmor Pilaster",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Marmor Saeule",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "Marmor Brienz",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Belag Stein Quadrate",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "Belag Steinplatten hell",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Tapete nachtblau",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Tapete goldgruen",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Belag Parkett Tafel",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "Tapete gruen",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Nussbaum",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Marmor grau",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Tapete grau",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Belag Eiche dunkel",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Belag Parkett Rauten",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "Belag Schwelle 125",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "Marmor rot",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Gitterfeld",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "Belag Fischgrat Cafe",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "Taefer dunkel gemasert",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Stucco grau",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Steinboden hell",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Belag Fischgrat rotbraun",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "Holz Endjoch",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Belag Parkett Zimmer 7",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "Tapete blaugrau",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Belag Stein Schachbrett",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Marmor Tuer bunt",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "SR Marmor rot",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "SR Kapitell",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Belag Stein Rosette B",
+      "size": [
+        1066,
+        1536
+      ]
+    },
+    {
+      "name": "Belag Stein Rosette A",
+      "size": [
+        1066,
+        1536
+      ]
+    },
+    {
+      "name": "Teppich Bordure",
+      "size": [
+        1536,
+        1536
+      ]
+    },
+    {
+      "name": "Buche hell",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "SR Wandbild Landsgemeinde",
+      "size": [
+        3304,
+        1168
+      ]
+    },
+    {
+      "name": "NR Gemaelde Giron",
+      "size": [
+        2048,
+        1037
+      ]
+    },
+    {
+      "name": "Putz roh",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Holz Dielen Laufsteg",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Backstein Gewoelbe",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "Schalung rotbraun",
+      "size": [
+        512,
+        512
+      ]
+    }
+  ],
+  "notes": [
+    "Reconstruction from documentary evidence and open data; not a measured survey, not as-built.",
+    "Interiors only where the building is publicly accessible.",
+    "Parliament Building with its connector galleries (BH_Building = PG).",
+    "Repeated products share their geometry (rigid placement, largest difference below 0.2 mm).",
+    "Artworks without cleared rights are plain surfaces."
+  ],
+  "glb": {
+    "bytes": 101983536,
+    "sha256": "67b88ecdbb126ee08d19d8909199a005fba17499c5f09a2f11a4482a7bde1101",
+    "nodes": 9846,
+    "meshNodes": 9846,
+    "uniqueMeshes": 3906,
+    "renderedPrimitives": 9846,
+    "trianglesAcrossInstances": 2359810,
+    "materials": 341,
+    "embeddedImages": 59,
+    "taggedMeshNodes": 9846,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "building.glb",
+    "originalSha256": "1673ab25013a21cdcad5e2b36a25761447823faf8faa0f038b9638116fab66b7",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 2696,
+    "verifiedViews": 13986,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 108258500,
+    "bytes": 101983536,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 29560874,
+    "gzipSha256": "8cd3f5ae35eeeea21df3c4c50140671e3c762e0014e25c9c8e09a9e9ad7b500b"
+  }
+}

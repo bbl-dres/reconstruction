@@ -17,6 +17,21 @@ export function paintOpportunity(signal) {
   });
 }
 
+// Decoded images are needed once, for the upload: closing them afterwards frees four bytes per pixel.
+// (A lost WebGL context reloads the page, so nothing uploads them again.) Textures can share an image.
+export function releaseImagesAfterUpload(materials) {
+  const waiting = new Map();
+  for (const material of materials) for (const texture of Object.values(material)) {
+    if (!texture?.isTexture || !texture.source.data?.close) continue;
+    if (!waiting.has(texture.source)) waiting.set(texture.source, new Set());
+    waiting.get(texture.source).add(texture);
+  }
+  for (const [source, textures] of waiting) for (const texture of textures) texture.onUpdate = () => {
+    textures.delete(texture);
+    if (!textures.size) source.data.close();
+  };
+}
+
 export function disposeAsset(root) {
   const geometries = new Set(), materials = new Set(), textures = new Set(), images = new Set();
   root?.traverse(object => {

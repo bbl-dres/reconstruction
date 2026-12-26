@@ -2,7 +2,7 @@
 // This does not emulate a browser, WebGL, or browser worker delivery policy.
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { collisionInput, buildCollisionData, unpackCollision } from '../../viewer/js/collision-data.js';
-// The worker module cannot use the page's import map; tests exercise the Bundeshaus policy.
+// The worker module cannot use the page's import map; without a given policy, tests exercise the Bundeshaus one.
 import { collisionCandidate } from '../../reconstructions/bundeshaus/public/policy/model-policy.js';
 
 if (!isMainThread) parentPort.once('message', data => {
@@ -12,9 +12,9 @@ if (!isMainThread) parentPort.once('message', data => {
   parentPort.postMessage(result, [result.boxes.buffer, result.layout.buffer, result.refs.buffer, result.vertices.buffer]);
 });
 
-export async function collisionThroughWorker(meshes) {
+export async function collisionThroughWorker(meshes, candidate = collisionCandidate) {
   const start = performance.now();
-  const input = await collisionInput(meshes, undefined, collisionCandidate);
+  const input = await collisionInput(meshes, undefined, candidate);
   const inputMs = performance.now() - start;
   const packed = await new Promise((resolve, reject) => {
     const worker = new Worker(new URL(import.meta.url));

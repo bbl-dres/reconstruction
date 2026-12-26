@@ -17,6 +17,11 @@ from provenance_params import PARAMS  # noqa: E402
 
 DATATYPE = {'text': 'TEXT', 'number': 'NUMBER', 'integer': 'INTEGER'}
 
+# Absolute positional uncertainty may be explicitly unknown. Revit can clear
+# a shared value only when this flag was set when the definition was created.
+# This affects newly generated files only; never regenerate existing GUIDs.
+CLEARABLE_ABSOLUTE_UNCERTAINTY_SUFFIXES = frozenset(('Tol_H', 'Tol_V'))
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
@@ -32,7 +37,8 @@ def main():
              '*GROUP\tID\tNAME', f'GROUP\t1\t{a.prefix} Provenance',
              '*PARAM\tGUID\tNAME\tDATATYPE\tDATACATEGORY\tGROUP\tVISIBLE\tDESCRIPTION\tUSERMODIFIABLE\tHIDEWHENNOVALUE']
     for suffix, spec, binding, cats, desc in PARAMS:
-        lines.append('\t'.join(['PARAM', str(uuid.uuid4()), f'{a.prefix}_{suffix}', DATATYPE[spec], '', '1', '1', desc[:250], '1', '0']))
+        hide_when_no_value = '1' if suffix in CLEARABLE_ABSOLUTE_UNCERTAINTY_SUFFIXES else '0'
+        lines.append('\t'.join(['PARAM', str(uuid.uuid4()), f'{a.prefix}_{suffix}', DATATYPE[spec], '', '1', '1', desc[:250], '1', hide_when_no_value]))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(('\r\n'.join(lines) + '\r\n').encode('utf-16'))
     print(f'wrote {out} ({len(PARAMS)} parameters)')

@@ -24,4 +24,21 @@ Everything committed here is published on GitHub Pages. Project code is [MIT](LI
 | [GlobalBuildingAtlas](https://doi.org/10.5194/essd-17-6647-2025) (Zhu et al., 2025) | Neighbouring heights around Villa Maraini | CC BY-NC 4.0: commercial reuse not cleared |
 | Matterport tour of the Beatrice von Wattenwyl-Haus | Source of its splats | Capture commissioned by BBL from an external provider |
 
+## Artworks in the Bundeshaus
+
+The textures of these works in the Bundeshaus model are photographs from Wikimedia Commons: cropped, straightened, scaled and partly completed. The textures made from CC BY-SA pictures stay under CC BY-SA 4.0.
+
+| Work | Photograph | Terms |
+|---|---|---|
+| Charles Giron, mural in the National Council | [“Painting Swiss National Council”](https://commons.wikimedia.org/wiki/File:Painting_Swiss_National_Council.jpg) | Copyrighted free use, as stated on the page |
+| Albert Welti and Wilhelm Balmer, Landsgemeinde, Council of States | [Landsgemeinde 1](https://commons.wikimedia.org/wiki/File:Welti_Landsgemeinde1_1912.jpg), [2](https://commons.wikimedia.org/wiki/File:Welti_Landsgemeinde2_1912.jpg), uploaded by Adrian Michael | Public domain |
+| Stained glass of the dome | [“Federal Cupola”](https://commons.wikimedia.org/wiki/File:Federal_Cupola.jpg), © Jérémy Toma, derivative work by Zacharie Grossen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Lunettes of the dome hall, south, east and north | [WAF im Bundeshaus Bern 056](https://commons.wikimedia.org/wiki/File:WAF_im_Bundeshaus_Bern_056.jpg), [071](https://commons.wikimedia.org/wiki/File:WAF_im_Bundeshaus_Bern_071.jpg), [059](https://commons.wikimedia.org/wiki/File:WAF_im_Bundeshaus_Bern_059.jpg), Burkhard Mücke | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Lunette of the dome hall, west, and ceiling paintings of the Wandelhalle | [Offene Bundesmeile 037](https://commons.wikimedia.org/wiki/File:2023-07-01_Offene_Bundesmeile_Bundeshaus_BE_037.jpg), [015](https://commons.wikimedia.org/wiki/File:2023-07-01_Offene_Bundesmeile_Bundeshaus_BE_015.jpg), Ahmet Düz, Dreiländer- & Oberrheinfotograf | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Ceiling painting of the Wandelhalle | [WAF im Bundeshaus Bern 29](https://commons.wikimedia.org/wiki/File:WAF_im_Bundeshaus_Bern_29.jpg), Burkhard Mücke | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+The pediment work “Tilo” and the wallpaper of the Café Vallotton are shown as plain surfaces because their rights are not cleared.
+
+## Notes
+
 Data is clipped, transformed and partly inferred; the providers do not endorse the reconstructions. Non-public plans, photographs and tours used as evidence are not redistributed, only the models made from them.

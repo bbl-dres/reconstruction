@@ -26,11 +26,12 @@ FT = 0.3048
 C = np.array([[1.0, 0, 0], [0, 0, 1.0], [0, -1.0, 0]])   # Revit (X, Y, Z) -> glTF (x, y, z) = (X, Z, -Y)
 CFG, MODEL_ID, NAMESPACE, PFX, IDP = {}, None, None, 'XX_', 'xx'
 STOREYS, STOREY_IDS, ELEVS, BUILDING_IDS, BUILDING_NAMES = OrderedDict(), [], [], {}, {}
+LEVEL_STOREY_PATTERNS = []
 
 
 def configure(path):
     """Load export_config.json (next to the building's build/export); sets the module constants."""
-    global CFG, EXPORT, MODEL_ID, NAMESPACE, PFX, IDP, STOREYS, STOREY_IDS, ELEVS, BUILDING_IDS, BUILDING_NAMES
+    global CFG, EXPORT, MODEL_ID, NAMESPACE, PFX, IDP, STOREYS, STOREY_IDS, ELEVS, BUILDING_IDS, BUILDING_NAMES, LEVEL_STOREY_PATTERNS
     path = Path(path).resolve()
     CFG = json.loads(path.read_text(encoding='utf-8'))
     EXPORT = path.parent
@@ -41,6 +42,13 @@ def configure(path):
     STOREYS = OrderedDict((k, v) for k, v in CFG['storeys'].items())
     STOREY_IDS = list(STOREYS)
     ELEVS = [STOREYS[s]['elevation'] for s in STOREY_IDS]
+    LEVEL_STOREY_PATTERNS = []
+    for sid, patterns in CFG.get('storeyLevelPatterns', {}).items():
+        if sid not in STOREYS:
+            raise ValueError('Unknown storey in storeyLevelPatterns: ' + sid)
+        if not isinstance(patterns, list) or not all(isinstance(p, str) for p in patterns):
+            raise ValueError('storeyLevelPatterns values must be lists of regular expressions')
+        LEVEL_STOREY_PATTERNS.extend((sid, re.compile(pattern)) for pattern in patterns)
     BUILDING_IDS = dict((k, v['id']) for k, v in CFG['buildingCodes'].items())
     BUILDING_NAMES = dict((k, v['name']) for k, v in CFG['buildingCodes'].items())
     return CFG
@@ -201,6 +209,18 @@ def storey_of_elevation(z):
     return s
 
 
+def storey_of_level(name, elevation):
+    """Prefer an explicit project mapping; local FFL can straddle a nominal datum."""
+    matches = {sid for sid, pattern in LEVEL_STOREY_PATTERNS if pattern.search(name or '')}
+    if len(matches) > 1:
+        raise ValueError('Native level has ambiguous storey mappings: ' + str(name))
+    if matches:
+        return next(iter(matches)), 'level-name-pattern'
+    if elevation is not None:
+        return storey_of_elevation(elevation), 'level-elevation'
+    return None, 'geometry-bounds'
+
+
 def storeys_overlapping(ymin, ymax):
     lo, hi = ymin + 0.05, ymax - 0.05
     if hi < lo:
@@ -263,9 +283,10 @@ def classify(meta, bounds, level_elev, set_name):
             role = 'context'
         cutaway = 'interior'
     # Storeys.
-    level_storey = storey_of_elevation(level_elev) if level_elev is not None else None
+    level_storey, storey_basis = storey_of_level(meta.get('level'), level_elev)
     if set_name != 'building':
         floors = []
+        storey_basis = 'not-applicable'
     elif role in ('floor', 'roof', 'ceiling') and cat not in ('Landings',):
         floors = [level_storey or storey_of_elevation(bounds[0][1])]
     else:
@@ -276,7 +297,7 @@ def classify(meta, bounds, level_elev, set_name):
     conf = (vm.get(PFX + 'Confidence') or '').lower()
     conf = conf if conf in ('low', 'medium', 'high') else ('low' if not conf else {'l': 'low', 'm': 'medium', 'h': 'high'}.get(conf[:1], 'low'))
     return {'semantic': semantic, 'role': role, 'ifc': ifc, 'cutaway': cutaway, 'environment': environment,
-            'floors': floors, 'primary': primary, 'building': b, 'basis': basis, 'confidence': conf}
+            'floors': floors, 'primary': primary, 'storeyBasis': storey_basis, 'building': b, 'basis': basis, 'confidence': conf}
 
 
 # ---------------------------------------------------------------- GLB writer

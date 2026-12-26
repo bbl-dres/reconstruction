@@ -189,7 +189,7 @@ try {
     await sleep(250);
     try {
       state = await evaluate(`(() => { const p = window.__perf; const loading = document.getElementById('loading'); const status = document.getElementById('tree-status');
-        return { presented: Boolean(p?.marks.some(m => m.name === 'loading-hidden')), error: !document.getElementById('retry')?.hidden, tree: Boolean(status && status.hidden) }; })()`, false);
+        return { presented: Boolean(p?.marks.some(m => m.name === 'loading-hidden')), error: document.getElementById('retry')?.hidden === false, tree: Boolean(status && status.hidden) }; })()`, false);
     } catch { continue; }
     if (state.error) throw new Error('The viewer reported a loading error.');
     if (state.presented && state.tree) break;

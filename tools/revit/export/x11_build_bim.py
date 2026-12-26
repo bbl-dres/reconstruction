@@ -92,6 +92,7 @@ def main():
         props['revitElementId'] = e['id']
         props['revitUniqueId'] = e.get('uniqueId') or ''
         props['revitCategory'] = e.get('category') or ''
+        props['storeyMembershipBasis'] = sem.get('storeyBasis') or 'legacy-elevation-or-bounds'
         props['revitFamily'] = e.get('family') or ''
         props['revitType'] = e.get('typeName') or ''
         if e.get('level'):

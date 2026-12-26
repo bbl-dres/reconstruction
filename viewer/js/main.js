@@ -1,20 +1,19 @@
 import * as THREE from 'three';
-import { loadGLB, paintOpportunity, prepareStaticModel, disposeAsset } from './asset-loader.js?v=gzip-6';
+import { loadGLB, paintOpportunity, prepareStaticModel, releaseImagesAfterUpload, disposeAsset } from './asset-loader.js?v=release-1';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { LEVELS, visibleInMode, collisionCandidate } from 'building-policy';
 import { building } from './building-config.js';
 import { Walker, combineWorlds } from './walking.js?v=ground-1';
 import { prepareCollisionWorld } from './collision-loader.js?v=terrain-2';
 import { restoreView, navigateView, settle, toPlan, fromPlan, copyPerspective, eyeLevelFov, fitDistance } from './view-navigation.js?v=fit-1';
-import { readViewURL, writeViewURL, defaultPlanLevel } from './view-url.js?v=plan-1';
+import { readViewURL, writeViewURL, defaultPlanLevel } from './view-url.js?v=plan-2';
 import { materialsOf } from './scene-utils.js?v=1';
-import { createRenderInstances } from './render-instances.js?v=sync-3';
-import { createRenderBatches } from './render-batches.js?v=batch-1';
+import { createRenderMerge, nearestFirst } from './render-merge.js?v=merge-1';
 import { wirePanelTabs, wireDropdowns, wireSidebar, wireResponsiveLayout, wireLanguageMenu, closeDropdowns, dropdownOpen, openDropdown, setRangeDescription } from './interface.js?v=app-tools-3';
 import { t, formatNumber, onLanguageChange } from './i18n.js?v=i18n-2';
 import { createSurroundingsStyle } from './surroundings-style.js?v=alpha-1';
 import { parseMetadata, describeElement } from './model-metadata.js?v=start-1';
-import { wirePicking, highlightElement, highlightElements } from './inspection.js?v=clip-3';
+import { wirePicking, highlightElement, highlightElements } from './inspection.js?v=clip-4';
 import { parseBimRegistry, describeProduct } from './bim-registry.js?v=redesign-1';
 import { parseCatalog, chooseModel } from './model-catalog.js?v=archive-levels-1';
 import { Daylight } from './daylight.js?v=fit-1';
@@ -26,9 +25,9 @@ import { createFrameLoop } from './frame-loop.js';
 import { fitDirectionalShadow, shadowCoverage } from './shadow-fit.js?v=fit-1';
 import { buildModelTree, filterTree, hiddenBy, hiddenMeshes, ancestors, elementsUnder, humanize, cleanName } from './model-tree.js?v=redesign-1';
 import { createVisibilityRules } from './visibility-rules.js?v=rules-1';
-import { createCutPlanes } from './plan-cut.js?v=parked-1';
-import { blendGlass } from './glass.js?v=blend-1';
-import { compileScene, compileVariants } from './shader-warmup.js?v=warmup-1';
+import { createCutPlanes } from './plan-cut.js?v=attach-1';
+import { blendGlass, singlePass } from './glass.js?v=blend-2';
+import { compileScene, compileVariants } from './shader-warmup.js?v=warmup-2';
 
 const $ = id => document.getElementById(id);
 const canvas = $('scene');
@@ -60,17 +59,17 @@ const PLAN_WHOLE = new Set(['furniture', 'chair', 'desk', 'table', 'cabinet', 'b
   'sculpture', 'plant', 'equipment', 'decoration', 'light-fixture']);
 const wholeInPlan = (mesh, cut) => PLAN_WHOLE.has(mesh.userData.viewer_category ?? mesh.userData.viewer_role)
   && (mesh.userData.bounds?.min.y ?? Infinity) < cut;
-// Every building material carries Floor plan's two cut planes at all times, parked outside the model
-// in the other views (plan-cut.js): switching views moves the planes and never recompiles a shader.
+// Building materials carry Floor plan's two cut planes only while it is shown (plan-cut.js); the shader
+// programs of the other state are compiled in the background after opening (prepareCut).
 const planCut = createCutPlanes();
-const cutPlanes = planCut.planes;
-// Clipping belongs to materials, which elements share: whole objects draw with copies whose planes
-// stay parked, so they keep the same number of planes and the same shader programs.
-const openPlanes = createCutPlanes().planes;
+let cutPreparation = null;
+// Whether the building is drawn as Floor plan: with its own materials in a fixed order (render-merge.js).
+let planDrawing = false;
+// Clipping belongs to materials, which elements share: whole objects draw with unclipped copies.
 const uncutMaterials = new Map();
 const cutMaterialOf = new Map();
 const uncut = material => {
-  if (!uncutMaterials.has(material)) uncutMaterials.set(material, Object.assign(material.clone(), { clippingPlanes: openPlanes }));
+  if (!uncutMaterials.has(material)) uncutMaterials.set(material, Object.assign(material.clone(), { clippingPlanes: null }));
   return uncutMaterials.get(material);
 };
 const orbitDirection = new THREE.Vector3(0.95, 1.1, -1.35).normalize();
@@ -100,11 +99,14 @@ const qualityInputs = [...document.querySelectorAll('[name="render-quality"]')];
 const renderQuality = () => qualityInputs.find(input => input.checked)?.value || 'auto';
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
-// Imported models are static: render instancing batches repeated meshes unless ?instances=0.
-const useInstances = new URL(location.href).searchParams.get('instances') !== '0';
-// ?batch=1 draws static opaque meshes as one BatchedMesh per material instead (render-batches.js).
-const useBatches = new URL(location.href).searchParams.get('batch') === '1';
-const createBatching = meshes => useBatches ? createRenderBatches(meshes, scene) : useInstances ? createRenderInstances(meshes, scene) : null;
+// Imported models are static: their elements are drawn merged per material (render-merge.js) unless
+// ?instances=0, which draws every mesh on its own, for comparison.
+const useBatching = new URL(location.href).searchParams.get('instances') !== '0';
+const createBatching = async (root, meshes, signal) => {
+  if (useBatching) return createRenderMerge(meshes, scene, { signal, isPlan: () => planDrawing, wait: () => paintOpportunity(signal) });
+  scene.add(root);
+  return null;
+};
 // Per-mesh answers of the model scope and building policy (visibility-rules.js), once loaded.
 let visibilityRules = null;
 // The surroundings switch the visibility was last applied with: building site meshes follow it.
@@ -279,6 +281,7 @@ function initialize() {
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.localClippingEnabled = true;
+  renderer.setOpaqueSort(nearestFirst(() => planDrawing));
   renderer.info.autoReset = !diagnostics;
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x000000);
@@ -368,7 +371,7 @@ async function loadModel() {
     const signal = assetAbort.signal;
     // The building and its surroundings load together and appear together, unless a shared link
     // turns the surroundings off or opens the floor plan, which hides them.
-    const link = readViewURL(location.href, activeModel.levels);
+    const link = readViewURL(location.href, activeModel.levels, config.planLevel);
     applyLinkSettings(link);
     const withSurroundings = $('surroundings').checked && link?.mode !== 'plan';
     const downloads = withSurroundings ? { building: {}, surroundings: {} } : { building: {} };
@@ -404,15 +407,15 @@ async function loadModel() {
     const { meshes, materials } = await prepareAsset(pendingRoot, signal, mesh => {
       mesh.name = mesh.userData.viewer_source_name || mesh.name.replaceAll('_', ' ');
       triangles += (mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count) / 3;
-      for (const material of materialsOf(mesh)) { material.clipShadows = true; material.clippingPlanes = cutPlanes; }
+      for (const material of materialsOf(mesh)) material.clipShadows = true;
     });
-    for (const material of materials) blendGlass(material);
+    for (const material of materials) if (!blendGlass(material)) singlePass(material);
     model = pendingRoot;
     state.meshes = meshes;
     state.materials = materials;
+    releaseImagesAfterUpload(materials);
     visibilityRules = createVisibilityRules(meshes, visibleInMode, activeLevels);
-    scene.add(model);
-    buildingInstances = createBatching(meshes);
+    buildingInstances = await createBatching(model, meshes, signal);
     $('model-stats').textContent = `${state.meshes.length} meshes · ${Math.round(triangles / 1000)}k triangles · ${activeModel.label}`;
     $('model-stats').hidden = !diagnostics;
     const linkRestored = restoreLink(link);
@@ -457,6 +460,7 @@ async function loadModel() {
     // Also loads surroundings that a link opened without, once they are switched on.
     updateInterface();
     if (state.mode === 'walk') prepareWalk(++state.modeRequest);
+    setTimeout(() => { if (!signal.aborted) prepareCut(); }, 0);
     $('announcer').textContent = t('loading.ready', { version: activeModel.label, mode: modeName(state.mode) });
     invalidate();
   } catch (error) {
@@ -484,12 +488,14 @@ function overheadOf(mesh) {
   return data.viewer_cutaway_role === 'overhead' || data.viewer_role === 'ceiling' || data.viewer_role === 'roof';
 }
 
-// Floor plan cuts 1 m above the chosen level's floor and below that level; elsewhere the planes are parked.
+// Floor plan cuts 1 m above the chosen level's floor and below that level; elsewhere materials carry no planes.
 function updateCutPlanes() {
   const section = activeLevels[state.level];
-  const clip = Boolean(section && displayMode() === 'plan');
+  planDrawing = displayMode() === 'plan';
+  const clip = Boolean(section && planDrawing);
   if (clip) planCut.cut(section.elevation + PLAN_CUT, section.min);
   else planCut.park();
+  planCut.attach(state.materials, clip);
   return clip;
 }
 
@@ -578,14 +584,14 @@ function loadSurroundings(onProgress = () => {}) {
     root.visible = false;
     const { meshes, materials } = await prepareAsset(root, signal);
     for (const material of materials) surroundings.materials.add(material);
+    releaseImagesAfterUpload(materials);
     const style = createSurroundingsStyle(root);
     // After the muted style is made: muted glass stays the opaque grey it was.
-    for (const material of materials) blendGlass(material);
-    surroundings.instances = createBatching(meshes);
+    for (const material of materials) if (!blendGlass(material)) singlePass(material);
+    surroundings.instances = await createBatching(root, meshes, signal);
     style.setMuted($('muted-surroundings').checked);
     surroundings.instances?.sync();
     const bounds = new THREE.Box3().setFromObject(root);
-    scene.add(root);
     surroundings.root = root;
     surroundings.style = style;
     for (const material of surroundings.style.materials) surroundings.materials.add(material);
@@ -597,10 +603,13 @@ function loadSurroundings(onProgress = () => {}) {
     walkCamera.far = perspective.far;
     walkCamera.updateProjectionMatrix();
     // Precompile the optional asset against the viewer's lights before showing it.
-    // Compilation covers invisible roots too; no hidden asset is rendered.
+    // Render batches take up only what is shown: it is shown while compileScene picks the materials,
+    // which it does before its first pause, so no hidden asset is rendered.
     ensureEnvironment();
-    await compileScene(renderer, root, camera, scene);
-    if (surroundings.instances) await compileScene(renderer, surroundings.instances.root, camera, scene);
+    root.visible = true; surroundings.instances?.sync();
+    const compiled = compileScene(renderer, surroundings.instances?.root || root, camera, scene);
+    root.visible = false; surroundings.instances?.sync();
+    await compiled;
     signal.throwIfAborted();
     surroundings.prepared = true;
     // New materials: their shadow programs are compiled the next time shadows are switched on.
@@ -778,7 +787,7 @@ async function setMode(mode) {
   // Plan needs one floor. A floor plan picks it for the visitor, so leaving the plan shows all levels again.
   if (previous === 'plan' && state.planLevel === state.level) state.level = 'all';
   state.planLevel = null;
-  if (mode === 'plan' && state.level === 'all') state.level = state.planLevel = defaultPlanLevel(activeModel?.levels);
+  if (mode === 'plan' && state.level === 'all') state.level = state.planLevel = defaultPlanLevel(activeModel?.levels, config.planLevel);
   applyVisibility();
   // Floor plan opens on its whole level, wherever the orbit camera had been panned or zoomed.
   if (mode === 'plan') frameView();
@@ -1013,6 +1022,23 @@ function applyLightingAppearance() {
   }
   updateAboutFacts();
   invalidate();
+}
+
+// Compiles the building's shader programs for the state it does not show now, Floor plan with its cut
+// or the other views, so that switching does not stall the page. sync() hands the state on to the render
+// batches. Everything up to the restoring runs within one task.
+function prepareCut() {
+  if (cutPreparation) return;
+  const apply = (asPlan, cut) => { planDrawing = asPlan; planCut.attach(state.materials, cut); buildingInstances?.sync(); };
+  const prepare = (asPlan, cut) => compileVariants(renderer, scene, camera, () => {
+    const shown = [planDrawing, [...state.materials].some(material => material.clippingPlanes)];
+    apply(asPlan, cut);
+    return () => apply(...shown);
+  });
+  // Floor plan draws standing objects whole, with uncut programs next to the cut ones.
+  cutPreparation = (planDrawing ? prepare(false, false) : prepare(true, true).then(() => { if (!assetAbort.signal.aborted) return prepare(true, false); }))
+    .catch(error => console.warn('Floor plan programs could not be prepared in advance:', error))
+    .finally(() => { if (!assetAbort.signal.aborted) invalidate(); });
 }
 
 // Every material the scene may draw with: the assets', Floor plan's uncut copies, the muted
@@ -1684,6 +1710,7 @@ function inspectElement(mesh, { point = null } = {}) {
   renderElementInfo(mesh);
   const color = getComputedStyle(document.documentElement).getPropertyValue('--color-selection').trim() || '#38d9ff';
   clearHighlight = bim?.product(mesh) ? highlightElements(members, color) : highlightElement(mesh, color);
+  buildingInstances?.overlay(members);
   renderTree();
   $('announcer').textContent = t('inspector.selected', { name: $('element-title').textContent });
   invalidate();
@@ -1695,6 +1722,7 @@ function closeInspector() {
   $('inspector').hidden = true;
   $('pick-marker').hidden = true;
   clearHighlight?.(); clearHighlight = null; selectedElement = null; inspectorAnchor = null;
+  buildingInstances?.overlay([]);
   renderTree();
   if (hadFocus) canvas.focus({ preventScroll: true });
   invalidate();

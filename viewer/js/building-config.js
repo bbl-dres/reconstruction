@@ -32,6 +32,8 @@ export function parseBuilding(data, baseUrl) {
   const links = data?.links ?? [];
   if (!Array.isArray(links) || links.some(link => typeof link?.label !== 'string' || !isHttps(link?.href))) issues.push('links must be {label, href} with https URLs');
   if (data?.downloads !== undefined && !isHttps(data.downloads)) issues.push('downloads must be an https URL');
+  // The level Floor plan opens on. A model version without that level falls back (view-url.js).
+  if (data?.planLevel !== undefined && (typeof data.planLevel !== 'string' || !idPattern.test(data.planLevel) || data.planLevel === 'all')) issues.push('planLevel must be a level ID');
   const walkStarts = data?.walkStarts ?? {};
   for (const [id, start] of Object.entries(walkStarts)) {
     if (!idPattern.test(id) || !isPoint(start?.position) || !isPoint(start?.target) || typeof start?.label !== 'string') issues.push(`walkStarts.${id} needs label, position and target`);

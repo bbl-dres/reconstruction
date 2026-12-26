@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, access } from 'node:fs/promises';
 import { parseBuilding, setBuilding, building } from '../viewer/js/building-config.js';
+import { defaultPlanLevel, readViewURL } from '../viewer/js/view-url.js';
 import { visibleInMode, collisionCandidate, LEVELS, WALK_STARTS } from '../viewer/js/policy-default.js';
 
 const root = new URL('../', import.meta.url);
@@ -46,6 +47,21 @@ test('building configuration rejects unsafe or incomplete values', () => {
   assert.throws(() => parseBuilding({ ...base, links: [{ label: 'x', href: ['https://x.test'] }] }, url), /Invalid building configuration/);
   setBuilding(parseBuilding(base, 'https://example.test/b.json'));
   assert.equal(building().name, 'Landgut Lohn');
+});
+
+test('a building names the level Floor plan opens on; other models keep the previous default', () => {
+  const base = { schemaVersion: 1, id: 'bundeshaus', name: 'Bundeshaus', place: 'Bern' }, url = 'https://example.test/b.json';
+  assert.equal(parseBuilding({ ...base, planLevel: 'og1' }, url).planLevel, 'og1');
+  assert.equal(parseBuilding(base, url).planLevel, undefined);
+  for (const planLevel of ['', 'all', 'OG 1', 1, null, ['og1']]) assert.throws(() => parseBuilding({ ...base, planLevel }, url), /planLevel must be a level ID/, JSON.stringify(planLevel));
+  const levels = ['all', 'tief', 'eg', 'og1'];
+  assert.equal(defaultPlanLevel(levels, 'og1'), 'og1');
+  assert.equal(defaultPlanLevel(levels), 'tief', 'the first level, as before');
+  assert.equal(defaultPlanLevel(levels, 'missing'), 'tief', 'a version without the level falls back');
+  assert.equal(defaultPlanLevel(['all', 'lower', 'principal'], 'og1'), 'principal');
+  const page = 'https://example.test/?view=floorplan';
+  assert.equal(readViewURL(page, levels, 'og1').level, 'og1');
+  assert.equal(readViewURL(page + '&floor=eg', levels, 'og1').level, 'eg', 'a link that names its floor wins');
 });
 
 test('default policy follows authored cutaway, floor and role properties only', () => {

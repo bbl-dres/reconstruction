@@ -1,5 +1,5 @@
 import { Box3, EdgesGeometry, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, Raycaster, Vector2, Vector3 } from 'three';
-import { ELEMENT_LAYER } from './render-instances.js?v=sync-3';
+import { ELEMENT_LAYER } from './render-instances.js?v=merge-1';
 import { isShown, materialsOf } from './scene-utils.js?v=1';
 
 export function pickElement(raycaster, meshes, stats) {

@@ -2,71 +2,64 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "bundeshaus-v027",
-      "label": "v027",
-      "version": 27,
-      "building": "./bundeshaus-v027/building-meshopt-8f0d1462c52409bd.glb.gz",
-      "surroundings": "./bundeshaus-v027/surroundings-meshopt-e09e0d0f0f469caa.glb.gz",
-      "metadata": "./bundeshaus-v027/viewer.json",
-      "sourceSha256": "fee985d0480c62510e92bdc2850e8fd0a724d2ac560fe1068caf186103c1da6e",
+      "id": "bundeshaus-v028",
+      "label": "v028",
+      "version": 28,
+      "building": "./bundeshaus-v028/building-meshopt-c2fcb4d0da22dd2f.glb.gz",
+      "surroundings": "./bundeshaus-v028/surroundings-meshopt-125251b4aa54c999.glb.gz",
+      "metadata": "./bundeshaus-v028/viewer.json",
+      "sourceSha256": "4178098692068593a3dcae6728666a737932685f54ff3eaa9008914087676a5a",
       "levels": [
         "all",
-        "entrance",
-        "tiefparterre",
-        "lower",
-        "principal",
-        "second",
-        "upper"
+        "tp",
+        "hp",
+        "og1",
+        "og2",
+        "og3"
       ],
-      "meshCount": 10901,
+      "meshCount": 9846,
       "location": {
-        "latitude": 46.946495525973354,
-        "longitude": 7.444211945710425,
+        "latitude": 46.9465553,
+        "longitude": 7.4442295,
         "timeZone": "Europe/Zurich",
-        "enuToModelDegrees": -7,
-        "source": "research/model_georeference.json; ENU rotated into Blender XY"
+        "enuToModelDegrees": -6.9578,
+        "source": "bundeshaus-v028/model_georeference.json; ENU rotated into the model frame"
       },
-      "bim": "./bundeshaus-v027/bim-be972bc53ace741e.json",
-      "ifc": "./bundeshaus-v027/reference-5ac65c0b87a25885.ifczip",
+      "bim": "./bundeshaus-v028/bim-eec3b72e4a2924c9.json",
+      "ifc": "./bundeshaus-v028/reference-264885bdab8cae1c.ifczip",
       "levelDefinitions": {
-        "entrance": {
-          "label": "South public entrance",
-          "elevation": -4.2,
-          "min": -4.9,
-          "max": -2.35
-        },
-        "tiefparterre": {
+        "tp": {
           "label": "Tiefparterre",
-          "elevation": -2.14,
-          "min": -2.4,
-          "max": -0.1
+          "elevation": -4.3,
+          "min": -7.0,
+          "max": -2.2
         },
-        "lower": {
-          "label": "Hochparterre and lower hall",
-          "elevation": 2.16,
-          "min": -0.1,
-          "max": 6.9
+        "hp": {
+          "label": "Hochparterre",
+          "elevation": 0.0,
+          "min": -2.2,
+          "max": 4.7
         },
-        "principal": {
-          "label": "Principal floor",
-          "elevation": 7.16,
-          "min": 6.9,
-          "max": 13.05
+        "og1": {
+          "label": "1. Obergeschoss",
+          "elevation": 5.0,
+          "min": 3.85,
+          "max": 10.5
         },
-        "second": {
+        "og2": {
           "label": "2. Obergeschoss",
-          "elevation": 13.31,
-          "min": 13.05,
-          "max": 17.85
+          "elevation": 11.15,
+          "min": 10.5,
+          "max": 15.5
         },
-        "upper": {
+        "og3": {
           "label": "3. Obergeschoss",
-          "elevation": 18.11,
-          "min": 17.85,
-          "max": 30.8
+          "elevation": 15.95,
+          "min": 15.5,
+          "max": 19.5
         }
       }
     }
   ],
-  "default": "bundeshaus-v027"
+  "default": "bundeshaus-v028"
 }

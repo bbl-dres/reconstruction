@@ -4,12 +4,15 @@
 
 Review of the shared Three.js building viewer for load time, frame time and memory, with the Bundeshaus (`bundeshaus-v027`) as the large case and Landgut Lohn, Römerholz and Villa Maraini as small ones. 13 October 2026.
 
-**Status:** the owner approved the quick wins Q1–Q5 and `BatchedMesh` batching (M1) behind a URL flag. They are implemented in the viewer; see [Implemented](#implemented) for what changed and the before and after numbers. The review sections below describe the viewer **before** these changes, and their line references are to that state. Exporter and model proposals (Q6, M2–M6, S1–S5) remain proposals.
+**Status, 26 December 2026:** a second pass on the detailed `bundeshaus-v028` replaced the draw path. Exterior went from about 65 to 8.3 ms per frame, the display's limit; see [Second pass](#second-pass-26-december-2026). It supersedes `?batch=1` (removed) and Q2's parked cut planes.
+
+**Status, 13 October 2026:** the owner approved the quick wins Q1–Q5 and `BatchedMesh` batching (M1) behind a URL flag. They are implemented in the viewer; see [Implemented](#implemented) for what changed and the before and after numbers. The review sections below describe the viewer **before** these changes, and their line references are to that state. Exporter and model proposals (Q6, M2–M6, S1–S5) remain proposals.
 
 Measurement scripts are in [viewer/perf/](perf/) (see [How to reproduce](#how-to-reproduce)).
 
 ## Contents
 
+- [Second pass, 26 December 2026](#second-pass-26-december-2026)
 - [Implemented](#implemented)
 - [Summary](#summary)
 - [How the viewer works today](#how-the-viewer-works-today)
@@ -19,9 +22,77 @@ Measurement scripts are in [viewer/perf/](perf/) (see [How to reproduce](#how-to
 - [Implementation plan](#implementation-plan)
 - [How to reproduce](#how-to-reproduce)
 
+## Second pass, 26 December 2026
+
+The case is the published `bundeshaus-v028`: 9,687 building meshes and 1,644 in the surroundings, 364 materials, 2.6 M triangles drawn. Viewer only; no pipeline step was needed.
+
+### What changed
+
+| # | Change | Files |
+|---|---|---|
+| P1 | **Merged chunks per material.** Static meshes are copied into shared buffers in world coordinates; hiding and levels choose index ranges. Heavy repeats stay instanced. Source meshes leave the drawn scene, so the renderer no longer visits 11,000 nodes twice a frame. | [render-merge.js](js/render-merge.js) replaces `render-batches.js` |
+| P2 | **One material for all colours.** Materials that differ only in base colour share a chunk, with the colour in the vertices. Exterior: 607 → 368 draw calls. | `js/render-merge.js` |
+| P3 | **No program changes within a frame.** Three.js works out a material's shader program again whenever the same material alternates between instanced and ordinary meshes, or draws two-sided glass in two passes. Instances use their own material copies; all blended glass draws in one pass. | [render-instances.js](js/render-instances.js), [glass.js](js/glass.js) |
+| P4 | **No clipping outside Floor plan.** A shader that can clip discards fragments, and GPUs then stop rejecting hidden surfaces early. The planes are attached only in Floor plan; its programs compile in the background after opening. | [plan-cut.js](js/plan-cut.js), [shader-warmup.js](js/shader-warmup.js), `js/main.js` |
+| P5 | **Nearest surfaces first.** Opaque chunks are sorted by depth. Floor plan keeps the material order, which decides between surfaces in one plane. | `js/render-merge.js` |
+| P6 | **Memory released after upload:** chunk buffers and decoded images. | `js/render-merge.js`, [asset-loader.js](js/asset-loader.js) |
+
+### Before and after
+
+Edge headless, Intel Arc 140T integrated GPU, 1600 × 900 at DPR 1, v028 in both cases. Median CPU / GPU milliseconds per frame and the frame period, from alternating runs of [compare-frames.mjs](perf/compare-frames.mjs) (five rounds; four for the phone; three for Floor plan). The display refreshes every 8.3 ms.
+
+| Bundeshaus v028 | Draw calls | CPU / GPU before | CPU / GPU after | Period before → after |
+|---|---:|---:|---:|---:|
+| Exterior | 6,219 → 368 | 63.6 / 44.4 | **2.8 / 6.1** | 64.5 → 8.3 |
+| Dollhouse | 3,358 → 217 | 37.7 / 24.4 | **1.7 / 3.7** | 38.8 → 8.3 |
+| Floor plan, og1 | 2,175 → 745 | 23.7 / 14.7 | **3.3 / 4.2** | 25.0 → 8.3 |
+| Walk, inside | 2,059 → 188 | 26.9 / 16.5 | **2.4 / 6.4** | 27.7 → 8.6 |
+
+| Phone emulation (4× CPU, 390 × 844) | CPU before → after | Period before → after |
+|---|---:|---:|
+| Exterior | 403 → 26 | 408 → 31 |
+| Dollhouse | 234 → 9 | 253 → 11 |
+| Floor plan, og1 | 168 → 28 | 181 → 34 |
+| Walk, inside | 169 → 15 | 179 → 18 |
+
+| Laptop, [browser-profile.mjs](perf/browser-profile.mjs) | Before (4 runs) | After (final code, 2 runs) |
+|---|---:|---:|
+| First frame | 3.1–3.8 s | 2.8–3.1 s |
+| Longest task | 0.71–0.77 s | 0.49–0.55 s |
+| Shadows on: handler and next frame (CPU) · programs compiled | 128–145 ms · 15 | 52–54 ms · 11 |
+| Exterior · Floor plan button: handler and next frame (CPU) | 62–90 · 50–63 ms | 25–26 · 47–49 ms |
+| Memory: page / GPU process | 626–676 / 1,375–1,410 MB | **417–419 / 1,092–1,111 MB** |
+| Page memory peak while loading | 891–1,035 MB | 823–949 MB |
+
+[batching-benchmark.mjs](perf/batching-benchmark.mjs), Exterior, single runs, CPU / GPU: earlier instancing 62.8 / 48.3, `BatchedMesh` 24.0 / 19.4, merged chunks 6.3 / 6.3 (before P2). `BatchedMesh` saves JavaScript calls, but on Windows its GPU cost stays high, probably because the browser's Direct3D layer issues every element as a draw call of its own.
+
+**Small building.** Landgut Lohn, one full run each: Exterior 1,515 → 119 draw calls and 6.6 / 5.0 → 1.0 / 2.3 ms, Walk 6.0 / 4.9 → 1.0 / 3.0 ms, page memory 252 → 212 MB. It opens at least as fast as before: 1.3–2.4 s against 2.5–3.0 s in three alternating runs.
+
+**Loading on the emulated phone:** first frame 11.2–12.7 s in four runs, with one outlier of 19.7 s, against 12.3–13.5 s before (two runs). Treat it as unchanged.
+
+**Same picture.** [compare-views.mjs](perf/compare-views.mjs) finds 0–0.1 % visibly differing pixels between the earlier and the new viewer in all modes for the Bundeshaus, Landgut Lohn, Römerholz and Villa Maraini: single pixels on edges. The Floor plan bands that kept `?batch=1` from becoming the default do not occur.
+
+### LOD decision
+
+**No levels of detail for now.** With a third of the triangles in every range, which is more than careful simplification reaches at this distance, GPU time falls from 6.1 to 3.3 ms in Exterior and from 5.9 to 3.3 ms walking. That is the upper limit of the gain, and both already fit the display's 8.3 ms. Simplifying to one pixel of error at 900 px height, with normals preserved, leaves 1.15 M of the building's 2.37 M triangles at 100 m. The cost would be another pipeline step, a second index set and visible switching.
+
+What is left of the GPU time is nearly all geometry (5.3 of 6.1 ms with drawing limited to 8 × 8 pixels), so a much weaker GPU would gain from LODs, not from a lower resolution. **Reconsider when a real phone or older laptop needs more than about 16 ms of GPU time in Exterior.** The way there: simplified index sets over the unchanged vertices, made offline with meshoptimizer, and a choice per chunk by distance. Source meshes for picking, Walk and Floor plan stay exact.
+
+### Tried and dropped
+
+| Idea | Result |
+|---|---|
+| Smaller chunks (24 m / 6,000 or 16 m / 3,000 triangles) | Walk 0.7–1.0 ms less GPU, 1.1–1.9 ms more CPU |
+| 16-bit normals | Within the spread |
+| No antialiasing, single-sided materials | No clear gain |
+| Lower resolution while moving | Little to gain: the time is geometry, not pixels |
+| Smaller textures on phones, KTX2 | Not built: 185 MB of textures; needs a real phone to judge and a KTX2 encoder |
+
+**Open:** real phones and Safari are untested; emulation slows only the CPU. The first click on an element still compiles four highlight programs (about 80 ms once). Preparing Walk takes about 2 s in a worker. Peak page memory while loading is barely lower.
+
 ## Implemented
 
-13 October 2026, after the owner's approval. Viewer only: no model, exporter or gallery file changed. `node --test --test-isolation=none tests/*.test.mjs`: **153 / 153** pass (136 before, plus 17 new).
+This section and the ones below describe the first pass and `bundeshaus-v027`. 13 October 2026, after the owner's approval. Viewer only: no model, exporter or gallery file changed. `node --test --test-isolation=none tests/*.test.mjs`: **153 / 153** pass (136 before, plus 17 new).
 
 ### What changed
 
@@ -109,7 +180,7 @@ Landgut Lohn and Römerholz: `?batch=1` differs from the default by 0–0.01 %.
 
 ### Is `?batch=1` ready to become the default?
 
-**Not yet.** It is functionally complete: picking, inspection, the BIM registry, cutaways, floor filters, hide and isolate, highlights, the muted surroundings, Walk collision and shadows behave as by default, and the tests cover the batching rules. It is about five times faster on the CPU. Before switching:
+**Superseded:** the [second pass](#second-pass-26-december-2026) removed it. The assessment then: **not yet.** It is functionally complete: picking, inspection, the BIM registry, cutaways, floor filters, hide and isolate, highlights, the muted surroundings, Walk collision and shadows behave as by default, and the tests cover the batching rules. It is about five times faster on the CPU. Before switching:
 
 1. **Floor plan bands.** Remove the coincident wall-base and floor faces in the model (the contract already asks for no coincident surfaces), or keep Floor plan on the default path.
 2. **Other browsers and devices.** Test Safari and iOS, where `WEBGL_multi_draw` may be missing; Three falls back to one draw per element, still without per-object state changes. Test a mid-range Android phone.
@@ -462,8 +533,9 @@ All scripts are in **`viewer/perf/`**, read-only and dependency-free (Node 24 bu
 |---|---|
 | [glb-stats.mjs](perf/glb-stats.mjs) | GLB structure: sizes, JSON, images, meshes, triangles, reuse, materials, GPU estimates. `node viewer/perf/glb-stats.mjs [--summary] [file.glb[.gz]…]` |
 | [load-profile.mjs](perf/load-profile.mjs) | CPU-only load phases with the viewer's modules in Node, visibility passes, an emulated draw count per mode, picking, collision build, walking step, what-if counts. `node --expose-gc viewer/perf/load-profile.mjs [building] [--no-surroundings] [--json]` |
-| [browser-profile.mjs](perf/browser-profile.mjs) | The real viewer in headless Edge: load timeline, long tasks, WebGL uploads and shader waits, network and failed requests, console errors, frame CPU and GPU per mode, interaction costs, process memory. `node viewer/perf/browser-profile.mjs --building bundeshaus [--gpu high] [--mobile] [--query "batch=1"] [--cpu-profile] [--no-interact] [--what-if no-transmission-pass]`. The what-if patch targets the viewer before Q1, which has no transmission pass left to skip |
-| [compare-views.mjs](perf/compare-views.mjs) | Screenshots of saved cameras in several set-ups, and the share of visibly differing pixels: parity of `?batch=1`, and glass before and after (`--old-glass` serves a no-op `glass.js`, in memory). `node viewer/perf/compare-views.mjs --building bundeshaus --out <folder> [--variant name=query] [--old-glass]` |
-| [batching-benchmark.html](perf/batching-benchmark.html) with [run-page.mjs](perf/run-page.mjs) | Today's instancing compared with the `BatchedMesh` prototype. `node viewer/perf/run-page.mjs "http://127.0.0.1:8047/viewer/perf/batching-benchmark.html?building=bundeshaus&variant=batched-glass" [--gpu high] [--throttle 4] [--cpu-profile]` (variants `instances`, `batched`, `batched-glass`; `&sort=0`, `&cull=0`, `&surroundings=0`) |
+| [browser-profile.mjs](perf/browser-profile.mjs) | The real viewer in headless Edge: load timeline, long tasks, WebGL uploads and shader waits, network and failed requests, console errors, frame CPU and GPU per mode, interaction costs, process memory. `node viewer/perf/browser-profile.mjs --building bundeshaus [--gpu high] [--mobile] [--query "instances=0"] [--cpu-profile] [--no-interact] [--what-if no-transmission-pass]`. The what-if patch targets the viewer before Q1, which has no transmission pass left to skip |
+| [compare-views.mjs](perf/compare-views.mjs) | Screenshots of saved cameras in several set-ups, and the share of visibly differing pixels: parity between set-ups or, with `--variant name=port`, between two servers with different viewer code, and glass before and after (`--old-glass` serves a no-op `glass.js`, in memory). `node viewer/perf/compare-views.mjs --building bundeshaus --out <folder> [--variant name=query] [--view name=query] [--old-glass]` |
+| [compare-frames.mjs](perf/compare-frames.mjs) | Frame time of several set-ups or servers in alternating rounds, with medians and spread. `node viewer/perf/compare-frames.mjs --variant before=<url> --variant after=<url> [--view query] [--rounds 5] [--mobile] [--cpu-profile]` |
+| [batching-benchmark.html](perf/batching-benchmark.html) with [run-page.mjs](perf/run-page.mjs) | Merged chunks compared with instancing and a `BatchedMesh` prototype. `node viewer/perf/run-page.mjs "http://127.0.0.1:8047/viewer/perf/batching-benchmark.html?building=bundeshaus&variant=batched-glass" [--gpu high] [--throttle 4] [--cpu-profile]` (variants `merged`, `instances`, `batched`, `batched-glass`; `&sort=0`, `&cull=0`, `&surroundings=0`) |
 
-Start the server first with `python tools/serve.py --port 8047` from the repository root. The browser scripts start their own headless Edge on DevTools port 9347 with a temporary profile, and remove both afterwards. Ports 8000, 8014, 8024, 8031 and 9333 were in use on this machine and were avoided. Expect ±15 % between runs; close other GPU-heavy applications, and compare medians of several runs.
+The Node tools and the benchmark page take each building's policy from the import map of its page ([building-policy.mjs](perf/building-policy.mjs)). Start the server first with `python tools/serve.py --port 8047` from the repository root. The browser scripts start their own headless Edge on DevTools port 9347 with a temporary profile, and remove both afterwards. Ports 8000, 8014, 8024, 8031 and 9333 were in use on this machine and were avoided. Expect ±15 % between runs; close other GPU-heavy applications, and compare medians of several runs.

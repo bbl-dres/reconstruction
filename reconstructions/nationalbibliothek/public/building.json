@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "nationalbibliothek",
+  "name": "Swiss National Library",
+  "place": "Bern, Switzerland",
+  "models": "models/",
+  "about": "about.html",
+  "links": [
+    { "label": "Library", "href": "https://www.nb.admin.ch/" },
+    { "label": "Google Maps", "href": "https://www.google.com/maps/search/?api=1&query=46.941216%2C7.449761" }
+  ],
+  "walkStarts": {},
+  "pipeline": {
+    "title": "Swiss National Library",
+    "timeZone": "Europe/Zurich",
+    "ifcName": "Swiss National Library",
+    "profiles": { "building": "profiles/building.json", "surroundings": "profiles/surroundings.json" },
+    "levels": []
+  }
+}

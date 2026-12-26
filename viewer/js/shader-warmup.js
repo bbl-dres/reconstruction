@@ -100,11 +100,12 @@ export function depthStandIn(material) {
 // it draws into a render target, which selects their variant. Resolves once the driver reports the
 // programs linked, so switching to the state afterwards does not stall the page.
 export async function compileVariants(renderer, scene, camera, configure, { shadowDepth = false, wait = pause } = {}) {
-  const objects = representatives(scene);
   const restore = configure();
   const swapped = [];
-  let materials, depthMaterials = new Set(), target = null, previous = null;
+  let objects, materials, depthMaterials = new Set(), target = null, previous = null;
   try {
+    // Chosen now: the other state may draw with other materials.
+    objects = representatives(scene);
     materials = compileGroups(renderer, objects, camera, scene);
     if (shadowDepth) {
       const casters = objects.filter(object => object.castShadow);

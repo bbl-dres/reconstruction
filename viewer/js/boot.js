@@ -63,7 +63,7 @@ async function start() {
   document.body.insertAdjacentHTML('afterbegin', markup);
   translate(document.body);
   setBuilding(building);
-  await import('./main.js?v=20261013-perf');
+  await import('./main.js?v=20261226-merge');
 }
 
 // In the visitor's language once the interface text has loaded, in English before.

@@ -36,7 +36,7 @@ PARAMS = [
 ]
 
 MODEL_CATS = ['OST_Walls', 'OST_Floors', 'OST_Roofs', 'OST_Ceilings', 'OST_Doors', 'OST_Windows', 'OST_Columns',
-              'OST_StructuralColumns', 'OST_StructuralFraming', 'OST_Stairs', 'OST_StairsRailing', 'OST_Railings', 'OST_GenericModel',
+              'OST_StructuralColumns', 'OST_StructuralFraming', 'OST_Stairs', 'OST_VerticalCirculation', 'OST_StairsRailing', 'OST_Railings', 'OST_GenericModel',
               'OST_Furniture', 'OST_Casework', 'OST_LightingFixtures', 'OST_PlumbingFixtures', 'OST_SpecialityEquipment', 'OST_MechanicalEquipment',
               'OST_Mass', 'OST_Toposolid', 'OST_Topography', 'OST_Planting', 'OST_Site', 'OST_Entourage', 'OST_Parking', 'OST_Roads',
               'OST_CurtainWallPanels', 'OST_CurtainWallMullions', 'OST_Cornices', 'OST_ShaftOpening', 'OST_Ramps', 'OST_Parts',

@@ -124,3 +124,10 @@ Revit and pyRevit traps that cost a round, with the prevention that now applies.
 | Ceilings exported as decoration | Stucco ceilings and vaults hid the rooms in a floor filter | Tag ceilings and vaults `:ceiling` / `:vault`; the export marks them overhead |
 | Catalog not updated by the publish script | The viewer kept loading the previous assets | Run `publish_catalog.py`, which swaps the entry and removes superseded assets (before it existed: copy the stage catalog entry into `public/models/catalog.json` by hand and delete superseded assets); check the viewer title and counts |
 | Parallel Revit calls | Several MCP calls at once report `revit_busy`; a named modal window is a real dialog | Send modifying and exporting calls one at a time; a dialog is reported to the owner, never clicked around |
+
+
+### Irregular floor datums in exports
+
+An element's local finished-floor Level can fall above or below the nominal storey datum. Configure `storeyLevelPatterns` as a map from storey ID to a list of regular expressions matching native Level names. For example, `{"e2": ["^CP_CHA_E2(?:_|$)"]}` keeps an E2 floor at8.38m in E2 even when its nominal datum is8.46m. Unmatched names retain elevation-based behavior. Unknown storey IDs and ambiguous matches fail explicitly. The exported `storeyMembershipBasis` property records the chosen rule. This mapping does not change native geometry or the recorded Level elevation.
+
+Run `python tools/revit/export/test_storey_classification.py` after changing this logic.

@@ -17,6 +17,7 @@
       "items": { "type": "object", "required": ["label", "href"], "properties": { "label": { "type": "string" }, "href": { "type": "string", "pattern": "^https://" } }, "additionalProperties": false }
     },
     "downloads": { "type": "string", "pattern": "^https://", "description": "Where model files can be downloaded" },
+    "planLevel": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "not": { "const": "all" }, "description": "Level ID Floor plan opens on while all levels are shown, e.g. og1. Optional: without it, or when the model version has no such level, the level 'principal', else the first level of the catalog" },
     "walkStarts": {
       "type": "object",
       "description": "Reference standing points in rooms, in glTF metres (Y up); tests check that walking surfaces carry them. The viewer starts walking below the current camera, not here.",

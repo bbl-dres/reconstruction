@@ -9,7 +9,7 @@ registerHooks({ resolve(specifier, context, next) {
 const THREE = await import('three');
 const { blendGlass } = await import('../viewer/js/glass.js');
 const { createRenderInstances } = await import('../viewer/js/render-instances.js');
-const { createRenderBatches } = await import('../viewer/js/render-batches.js');
+const { createRenderMerge } = await import('../viewer/js/render-merge.js');
 
 test('transmissive glass becomes blended glass that keeps its colour, roughness and reflections', () => {
   const material = new THREE.MeshPhysicalMaterial({ color: 0xdde8f0, roughness: 0.045, ior: 1.46, transmission: 1, side: THREE.DoubleSide });
@@ -58,7 +58,7 @@ test('materials without transmission are left untouched', () => {
   }
 });
 
-test('blended glass stays an ordinary, sorted mesh: render instances and batches leave it out', () => {
+test('blended glass stays an ordinary, sorted mesh: render instances leave it out, and merged panes keep their blending', async () => {
   const scene = new THREE.Scene(), geometry = new THREE.BoxGeometry();
   const glass = new THREE.MeshPhysicalMaterial({ transmission: 1 });
   blendGlass(glass);
@@ -66,7 +66,10 @@ test('blended glass stays an ordinary, sorted mesh: render instances and batches
   scene.updateMatrixWorld(true);
   const instances = createRenderInstances(panes, scene, { cellSize: 1000 });
   assert.equal(instances.placements, 0); instances.dispose();
-  const batches = createRenderBatches(panes, scene);
-  assert.equal(batches.placements, 0); batches.dispose();
   assert.ok(panes.every(mesh => mesh.layers.isEnabled(0)));
+  const merge = await createRenderMerge(panes, new THREE.Scene());
+  assert.equal(merge.batches.length, 0); assert.equal(merge.chunks.length, 1);
+  const [drawn] = [merge.chunks[0].material].flat();
+  assert.ok(drawn.transparent && !drawn.depthWrite && drawn.forceSinglePass); assert.equal(drawn.opacity, glass.opacity);
+  merge.dispose();
 });

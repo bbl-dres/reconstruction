@@ -6,17 +6,17 @@
 // building-id defaults to bundeshaus. Timings are wall-clock milliseconds on this machine.
 import { registerHooks } from 'node:module';
 import { readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { buildingPolicyURL } from './building-policy.mjs';
 
 const args = process.argv.slice(2);
 const id = args.find(arg => !arg.startsWith('--')) || 'bundeshaus';
 const withSurroundings = !args.includes('--no-surroundings');
 const root = pathToFileURL(path.resolve('.') + '/');
-const own = `reconstructions/${id}/public/policy/model-policy.js`;
-const policyURL = new URL(existsSync(own) ? own : 'viewer/js/policy-default.js', root).href;
+const page = new URL(`reconstructions/${id}/index.html`, root);
+const policyURL = buildingPolicyURL(await readFile(page, 'utf8'), page);
 registerHooks({ resolve(specifier, context, next) {
   if (specifier === 'three') return { url: new URL('viewer/vendor/three/build/three.module.js', root).href, shortCircuit: true };
   if (specifier === 'building-policy') return { url: policyURL, shortCircuit: true };
@@ -29,7 +29,8 @@ const THREE = await import('three');
 const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
 const { MeshoptDecoder } = await import(new URL('viewer/vendor/meshoptimizer/meshopt_decoder.mjs', root));
 const { prepareStaticModel } = await import(new URL('viewer/js/asset-loader.js', root));
-const { createRenderInstances, ELEMENT_LAYER } = await import(new URL('viewer/js/render-instances.js', root));
+const { ELEMENT_LAYER } = await import(new URL('viewer/js/render-instances.js', root));
+const { createRenderMerge } = await import(new URL('viewer/js/render-merge.js', root));
 const { pickHit } = await import(new URL('viewer/js/inspection.js', root));
 const { collisionInput, buildCollisionData, unpackCollision } = await import(new URL('viewer/js/collision-data.js', root));
 const { Walker } = await import(new URL('viewer/js/walking.js', root));
@@ -123,24 +124,23 @@ async function loadAsset(file, label) {
 // ── Load ──
 const scene = new THREE.Scene();
 const building = await loadAsset(entry.building, 'building');
-scene.add(building.root);
 let t = now();
-const buildingInstances = createRenderInstances(building.meshes, scene);
-out.phases.building.renderInstancesMs = ms(now() - t);
+const buildingInstances = await createRenderMerge(building.meshes, scene);
+out.phases.building.renderMergeMs = ms(now() - t);
+out.phases.building.mergedChunks = buildingInstances.chunks.length;
 out.phases.building.instanceBatches = buildingInstances.batches.length;
-out.phases.building.instancedPlacements = buildingInstances.placements;
+out.phases.building.batchedPlacements = buildingInstances.placements;
 let surroundings = null;
 if (withSurroundings && entry.surroundings) {
   surroundings = await loadAsset(entry.surroundings, 'surroundings');
   t = now();
   const style = createSurroundingsStyle(surroundings.root);
   style.setMuted(true);
-  surroundings.instances = createRenderInstances(surroundings.meshes, scene);
-  surroundings.instances.sync();
-  scene.add(surroundings.root);
-  out.phases.surroundings.styleAndInstancesMs = ms(now() - t);
+  surroundings.instances = await createRenderMerge(surroundings.meshes, scene);
+  out.phases.surroundings.styleAndMergeMs = ms(now() - t);
+  out.phases.surroundings.mergedChunks = surroundings.instances.chunks.length;
   out.phases.surroundings.instanceBatches = surroundings.instances.batches.length;
-  out.phases.surroundings.instancedPlacements = surroundings.instances.placements;
+  out.phases.surroundings.batchedPlacements = surroundings.instances.placements;
 }
 scene.updateMatrixWorld(true);
 
@@ -321,9 +321,10 @@ for (const [view, level] of drawViews) {
   hideInterior(false);
 }
 
-// Without render instances (?instances=0), Exterior.
+// Without static batching (?instances=0), Exterior.
 applyVisibility('orbit', 'all');
 buildingInstances.dispose(); surroundings?.instances.dispose();
+scene.add(building.root); if (surroundings) scene.add(surroundings.root);
 out.draws['orbit/all ?instances=0'] = countDraws(frame('orbit', 'all'));
 
 // ── Picking (inspection.js pickHit): 60 clicks aimed at visible elements from the Exterior and Dollhouse home views ──

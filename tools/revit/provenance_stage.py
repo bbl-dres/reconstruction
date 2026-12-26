@@ -15,13 +15,15 @@ inputs: {'parts': ['bind', 'elements', 'rooms', 'coverage']} (default all), {'ca
 Fill rules (per element, from its Comments tag 'agent:<ns>:<package>:<kind>|<note>|k=v...'):
   RegistryId = Mark; Building = token 'building' or buildingByPackage[package] or the default;
   Method / Confidence / Tol_H / Tol_V / LOD / StateDate / ConstructionPeriod = tokens method / conf / tolh / tolv / lod / date / period, else defaults;
+  Explicit tolh/tolv=unknown (or a null configuration default) remains unset, never a numeric fallback.
+  Tol_H/V describe absolute positional uncertainty, not model-to-source fit. A stale numeric value requires a separate schema-aware correction before filling.
   EvidenceSource = token 'src' plus every XX-SNNN and ref-... id in the comment; Decisions = XX-DNNN ids; Stage = last sNN in the comment,
   else the package; Part = package. Sub-elements without a tag (balusters, rails, nested instances) inherit their host.
   Untagged model elements get the defaults, Method 'unknown-placeholder', and are counted in the coverage report.
 """
 from pyrevit.api import DB
 import System
-import collections, io, json, os, re
+import collections, io, json, os, re, math
 import rvt_base as V
 import provenance_params as PP
 reload(V)
@@ -155,6 +157,26 @@ def host_of(e):
 REPAIRED = []   # [mark, cut building token, repaired code]: elements whose tag lost part of its building code
 
 
+def tolerance_value(value, field):
+    """Keep explicit unknown absolute accuracy distinct from a numerical bound."""
+    if value is None or str(value).strip().lower() in ('unknown', 'unquantified', 'unset', 'null', 'none'):
+        return None
+    number = float(value)
+    if math.isnan(number) or math.isinf(number) or number < 0:
+        raise ValueError('%s must be a finite nonnegative absolute uncertainty, or unknown' % field)
+    return number
+
+
+def validate_unknown_tolerances(e, values):
+    """Fail before opening a transaction instead of silently retaining a stale number."""
+    for suffix in ('Tol_H', 'Tol_V'):
+        if values.get(suffix) is not None:
+            continue
+        parameter = e.LookupParameter(pname(suffix))
+        if parameter is not None and parameter.HasValue:
+            raise ValueError('%s on element %s is explicitly unknown but retains a numeric value; clear it through a reviewed schema-aware correction before filling' % (pname(suffix), e.Id.Value))
+
+
 def values_from(e):
     """-> (dict suffix -> value, tagged: bool) from the element's own tag or its host's."""
     c = V.comment(e)
@@ -166,7 +188,7 @@ def values_from(e):
     cat = e.Category.Name if e.Category else ''
     out = {'RegistryId': V.mark(e) or None,
            'Method': DEF.get('method', 'inferred'), 'Confidence': DEF.get('confidence', 'low'),
-           'Tol_H': DEF.get('tolh', 0.3), 'Tol_V': DEF.get('tolv', 0.3), 'LOD': CFG.get('lodByCategory', {}).get(cat, DEF.get('lod', 200)),
+           'Tol_H': tolerance_value(DEF.get('tolh', 0.3), 'Tol_H'), 'Tol_V': tolerance_value(DEF.get('tolv', 0.3), 'Tol_V'), 'LOD': CFG.get('lodByCategory', {}).get(cat, DEF.get('lod', 200)),
            'StateDate': DEF.get('stateDate', ''), 'ConstructionPeriod': DEF.get('period', ''), 'Building': CFG.get('defaultBuilding', '')}
     if tag is None:
         out['Method'] = 'unknown-placeholder'
@@ -187,7 +209,10 @@ def values_from(e):
         out['Method'] = tk['method']
     if tk.get('conf'):
         out['Confidence'] = tk['conf']
-    for k, suffix in (('tolh', 'Tol_H'), ('tolv', 'Tol_V'), ('lod', 'LOD')):
+    for k, suffix in (('tolh', 'Tol_H'), ('tolv', 'Tol_V')):
+        if k in tk:
+            out[suffix] = tolerance_value(tk[k], suffix)
+    for k, suffix in (('lod', 'LOD'),):
         if tk.get(k):
             try:
                 out[suffix] = float(tk[k]) if suffix != 'LOD' else int(float(tk[k]))
@@ -225,11 +250,13 @@ def model_elements(cats=None):
 
 # ------------------------------------------------------------------ elements
 if 'elements' in PARTS:
+    planned = [(e, values_from(e)) for e in model_elements(INP.get('cats'))]
+    for e, (vals, tagged_) in planned:
+        validate_unknown_tolerances(e, vals)
     t, pre = V.start(doc, P + ' provenance: element values')
     stats = collections.Counter()
     untagged = collections.Counter()
-    for e in model_elements(INP.get('cats')):
-        vals, tagged_ = values_from(e)
+    for e, (vals, tagged_) in planned:
         if not tagged_:
             untagged[e.Category.Name if e.Category else '?'] += 1
         n = 0
