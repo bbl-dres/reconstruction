@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "chateau-de-prangins-v001-surroundings",
+  "title": "Château de Prangins v001 - surroundings",
+  "asset": "surroundings-meshopt-9bda0e61cc4d0d30.glb.gz",
+  "sourceSha256": "393b35650c0e7da738c2a1096cdf583753409d21b0701ab010af83af61ed64eb",
+  "source": "Native BIMCraft model",
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 285,
+    "unique triangles": 19964,
+    "triangles": 51852,
+    "nodes": 721,
+    "elements": 273
+  },
+  "imageMemoryMiB": 5.3,
+  "images": [
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    }
+  ],
+  "notes": [
+    "Reconstruction from documentary evidence and open data; not a measured survey, not as-built.",
+    "Interiors only where the building is open to visitors; other areas are plain bodies without data.",
+    "Wider terrain, neighbouring buildings and trees. Terrain, tree heights and neighbouring buildings: © swisstopo. Ground surfaces, paths, roads and two neighbouring buildings contain data © OpenStreetMap contributors (ODbL)."
+  ],
+  "glb": {
+    "bytes": 2316364,
+    "sha256": "266f7558048a7386bf044cd249f00fa39e2e213481c038d30ecf0452c2d234bf",
+    "nodes": 721,
+    "meshNodes": 721,
+    "uniqueMeshes": 285,
+    "renderedPrimitives": 721,
+    "trianglesAcrossInstances": 51852,
+    "materials": 22,
+    "embeddedImages": 4,
+    "taggedMeshNodes": 721,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "surroundings.glb",
+    "originalSha256": "19a2e1ae4ebe7fccf206aaeb6f10c42626d63b13ed566653a83d158bf26fd803",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 256,
+    "verifiedViews": 997,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 2477032,
+    "bytes": 2316364,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 832338,
+    "gzipSha256": "2cfdae52f65dc0510769c38e8527ee520df236a39c8d358e9395dd15586ed333"
+  }
+}

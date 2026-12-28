@@ -6,15 +6,242 @@
   "models": "models/",
   "about": "about.html",
   "links": [
-    { "label": "Museum", "href": "https://www.chateaudeprangins.ch/en" },
-    { "label": "Google Maps", "href": "https://www.google.com/maps/search/?api=1&query=46.394153%2C6.251977" }
+    {
+      "label": "Museum",
+      "href": "https://www.chateaudeprangins.ch/en"
+    },
+    {
+      "label": "Google Maps",
+      "href": "https://www.google.com/maps/search/?api=1&query=46.394153%2C6.251977"
+    }
   ],
-  "walkStarts": {},
+  "walkStarts": {
+    "court": {
+      "label": "In the court",
+      "description": "The paved court between the wings. The raised glass roof lights the multi-purpose room below. Sources: survey drawings of 2012, drawings of the exterior works of 1999, aerial photograph; part of the paving is assumed.",
+      "position": [
+        4.0,
+        -0.488,
+        -14.5
+      ],
+      "target": [
+        8.5,
+        5.0,
+        24.0
+      ]
+    },
+    "lake-front": {
+      "label": "On the lake terrace",
+      "description": "The terrace in front of the main rooms. The front has two storeys, a projecting centre with a pediment and a pavilion of three storeys at each end. Sources: survey drawings of 2012, photographs.",
+      "position": [
+        -4.0,
+        -0.505,
+        50.0
+      ],
+      "target": [
+        16.0,
+        5.0,
+        38.0
+      ]
+    },
+    "kitchen-garden": {
+      "label": "In the kitchen garden",
+      "description": "Walled garden below the level of the court, laid out in four quarters around a basin. The crops are examples: the museum plants them anew every year. Sources: garden management plan of 2008, aerial photograph, photographs.",
+      "position": [
+        -9.0,
+        -4.465,
+        -30.0
+      ],
+      "target": [
+        -9.0,
+        -3.0,
+        -70.0
+      ]
+    },
+    "reception": {
+      "label": "Reception and shop",
+      "description": "Entrance for visitors in the north-east wing, reached from the court through a half-round glass porch. Room 1034. Sources: survey drawings of 2012, plan of 2024 and one photograph for the desk.",
+      "position": [
+        22.0,
+        0.087,
+        19.5
+      ],
+      "target": [
+        23.4,
+        1.4,
+        8.0
+      ]
+    },
+    "main-stair": {
+      "label": "Main stair",
+      "description": "Stone stair with a wrought-iron railing from the ground floor to the first floor; timber steps lead on to the attic. Room 1030. Sources: survey drawings of 2012, restoration drawings of the 1990s, photographs, public virtual tour of 2021.",
+      "position": [
+        17.2,
+        0.096,
+        26.2
+      ],
+      "target": [
+        15.2,
+        2.6,
+        31.5
+      ]
+    },
+    "small-dining-room": {
+      "label": "Small dining room",
+      "description": "Last of the reception rooms at the south-west end: green panelling, lozenge parquet and a marble fireplace. Room 1023. Sources: survey and restoration drawings show all four walls; colours from photographs.",
+      "position": [
+        -10.6,
+        0.096,
+        33.0
+      ],
+      "target": [
+        -6.4,
+        1.6,
+        35.0
+      ]
+    },
+    "large-dining-room": {
+      "label": "Large dining room",
+      "description": "Blue rococo panelling, a marble niche with a double basin and a floor of marble octagons. Room 1024. Sources: survey and restoration drawings; the east wall is not drawn and follows photographs.",
+      "position": [
+        3.6,
+        0.1,
+        32.2
+      ],
+      "target": [
+        -5.4,
+        1.6,
+        34.0
+      ]
+    },
+    "salon": {
+      "label": "Salon",
+      "description": "Red fabric over a painted dado, with a fireplace and mirror. The fabric is shown in its mean colour. It covers a door drawn on the plans, as in a photograph of 2018. Room 1025. Sources: survey and restoration drawings show all four walls; photographs.",
+      "position": [
+        6.6,
+        0.086,
+        31.4
+      ],
+      "target": [
+        14.0,
+        1.6,
+        34.4
+      ]
+    },
+    "vestibule": {
+      "label": "Marble vestibule",
+      "description": "Link between the stair hall and the terrace. The walls are painted to look like marble; here they are plain fields. Room 1027. Sources: two walls from restoration drawings, the others from photographs.",
+      "position": [
+        19.3,
+        0.087,
+        34.1
+      ],
+      "target": [
+        15.6,
+        1.7,
+        37.3
+      ]
+    },
+    "study": {
+      "label": "Study",
+      "description": "Fabric-covered walls, lozenge parquet and a fireplace. Room 1028. Sources: survey and restoration drawings for two walls; the other two are assumed to match them; colours from photographs.",
+      "position": [
+        20.6,
+        0.086,
+        32.2
+      ],
+      "target": [
+        25.0,
+        1.4,
+        35.8
+      ]
+    },
+    "library": {
+      "label": "Library",
+      "description": "Corner room with pale panelling, a fireplace with an arched mirror and a stone arch to the small tower. Room 1029. Sources: survey and restoration drawings; the wall towards the study follows a photograph.",
+      "position": [
+        26.2,
+        0.086,
+        32.8
+      ],
+      "target": [
+        32.0,
+        1.6,
+        35.2
+      ]
+    },
+    "portrait-gallery": {
+      "label": "Portrait gallery",
+      "description": "Long gallery on the court side of the first floor, with a floor of hexagonal tiles. The portraits are not modelled. Room 1130. Sources: survey drawings of 2012 (end walls), photographs of 2023.",
+      "position": [
+        -5.0,
+        4.62,
+        28.0
+      ],
+      "target": [
+        12.0,
+        6.0,
+        28.0
+      ]
+    },
+    "attic": {
+      "label": "Chintz exhibition",
+      "description": "Exhibition on printed cotton under the open roof frame of the north-east wing. The exhibits are not modelled. Room 1201. Sources: survey drawings of 2012, plan of 2024, public virtual tour of 2021.",
+      "position": [
+        26.9,
+        8.456,
+        21.0
+      ],
+      "target": [
+        27.0,
+        9.6,
+        4.0
+      ]
+    }
+  },
   "pipeline": {
+    "modelIdPrefix": "chateau-de-prangins",
     "title": "Château de Prangins",
     "timeZone": "Europe/Zurich",
     "ifcName": "Château de Prangins",
-    "profiles": { "building": "profiles/building.json", "surroundings": "profiles/surroundings.json" },
-    "levels": []
+    "profiles": {
+      "building": "profiles/building.json",
+      "surroundings": "profiles/surroundings.json"
+    },
+    "levels": [
+      {
+        "id": "ss",
+        "label": "Cellar",
+        "elevation": -4.43,
+        "min": -6.6,
+        "max": -1.1
+      },
+      {
+        "id": "rdc",
+        "label": "Ground floor",
+        "elevation": 0.0,
+        "min": -1.6,
+        "max": 4.3
+      },
+      {
+        "id": "e1",
+        "label": "First floor",
+        "elevation": 4.58,
+        "min": 4.3,
+        "max": 8.2
+      },
+      {
+        "id": "e2",
+        "label": "Attic",
+        "elevation": 8.46,
+        "min": 8.2,
+        "max": 13.3
+      }
+    ]
+  },
+  "planLevel": "rdc",
+  "studioSun": {
+    "date": "2026-04-20",
+    "time": "16:15"
   }
 }

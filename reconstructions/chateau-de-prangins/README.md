@@ -5,6 +5,8 @@ The 18th-century château above Lake Geneva, seat of the Swiss National Museum i
 > [!WARNING]
 > **Experiment – for viewing only.** Built from publicly available data. Not survey-grade and not accurate: do not use it for measurements, planning or any other purpose.
 
-- **Status:** research phase; no model published yet
+- **Viewer:** [bbl-dres.github.io/reconstruction/reconstructions/chateau-de-prangins](https://bbl-dres.github.io/reconstruction/reconstructions/chateau-de-prangins/)
+- **Run locally:** `python tools/serve.py --building chateau-de-prangins`
+- **Made with:** BIMCraft
 
 `public/` is published ([files](public/README.md)); `work/` is the private workspace, gitignored and never published.

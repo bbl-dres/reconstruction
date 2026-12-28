@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "modelId": "chateau-de-prangins-v001",
+  "status": "Inferred: fit of the plan, the park plan and the parcel. Not a cadastral or height survey.",
+  "frame": "East, North, Up (ENU)",
+  "origin_wgs84": [
+    6.251508,
+    46.394167,
+    411.3
+  ],
+  "architectural_rotation_degrees": -62.9192,
+  "projected": {
+    "crs": "EPSG:2056 CH1903+ / LV95",
+    "origin_E": 2508695.145,
+    "origin_N": 1138780.172,
+    "model_x_from_grid_east_degrees": 62.051
+  },
+  "vertical": {
+    "datum": "LN02 (EPSG:5728) intended, not independently checked",
+    "origin_height_m": 411.3
+  },
+  "control_points": [
+    {
+      "name": "model origin",
+      "gltf": [
+        0,
+        0,
+        0
+      ],
+      "projected": [
+        2508695.145,
+        1138780.172
+      ],
+      "height_m": 411.3
+    },
+    {
+      "name": "20 m along model x",
+      "gltf": [
+        20,
+        0,
+        0
+      ],
+      "projected": [
+        2508704.519,
+        1138797.84
+      ],
+      "height_m": 411.3
+    },
+    {
+      "name": "20 m along model y (glTF -z)",
+      "gltf": [
+        0,
+        0,
+        -20
+      ],
+      "projected": [
+        2508677.478,
+        1138789.546
+      ],
+      "height_m": 411.3
+    },
+    {
+      "name": "10 m above the origin",
+      "gltf": [
+        0,
+        10,
+        0
+      ],
+      "projected": [
+        2508695.145,
+        1138780.172
+      ],
+      "height_m": 421.3
+    }
+  ]
+}

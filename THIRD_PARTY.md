@@ -19,7 +19,7 @@ Everything committed here is published on GitHub Pages. Project code is [MIT](LI
 | swisstopo: swissALTI3D, swissSURFACE3D, swissBUILDINGS3D, SWISSIMAGE, search API | Terrain, roof and tree heights, neighbouring buildings and colours of the Swiss sites; gallery coordinates | © swisstopo, open government data |
 | Swiss cadastral survey (Amtliche Vermessung) | Land cover, walls and basins | Open data |
 | BBL green inventory (Bundesgärtnerei) | Gardens, hedges and trees of Landgut Lohn | BBL |
-| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Roads, footprints and heights around Villa Maraini; gallery basemap | © OpenStreetMap contributors, ODbL |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Roads, footprints and heights around Villa Maraini; ground surfaces, paths, roads and two neighbouring buildings of the Château de Prangins; gallery basemap | © OpenStreetMap contributors, ODbL |
 | Regione Lazio (CTRN 2002, AGEA 2020 orthophoto) and the Roma Capitale geoportal | Terrain, roads and registration of Villa Maraini | CC BY 4.0 |
 | [GlobalBuildingAtlas](https://doi.org/10.5194/essd-17-6647-2025) (Zhu et al., 2025) | Neighbouring heights around Villa Maraini | CC BY-NC 4.0: commercial reuse not cleared |
 | Matterport tour of the Beatrice von Wattenwyl-Haus | Source of its splats | Capture commissioned by BBL from an external provider |

@@ -55,6 +55,53 @@
       ]
     },
     {
+      "id": "chateau-de-prangins",
+      "title": "Château de Prangins",
+      "place": "Prangins",
+      "summary": "Château above Lake Geneva, built 1732–1739, home of the Swiss National Museum in French-speaking Switzerland since 1998; federal property since 1975. Modelled from architects’ drawings, photographs, the museum’s public virtual tour and open geodata.",
+      "href": "reconstructions/chateau-de-prangins/",
+      "preview": {
+        "src": "gallery/assets/chateau-de-prangins.jpg",
+        "alt": "",
+        "note": "Capture of the viewer, model v001, with its surroundings."
+      },
+      "buildingType": "museum",
+      "country": "CH",
+      "survey": "BIM",
+      "authoringTool": "BIMCraft",
+      "codingAgent": "Claude Opus 5.6",
+      "builtPeriod": [1732, 1739],
+      "federalSince": 1975,
+      "federalAcquisition": "donation",
+      "tags": [
+        "3D viewer",
+        "IFC download"
+      ],
+      "translations": {
+        "de": {
+          "title": "Schloss Prangins",
+          "summary": "Schloss über dem Genfersee, erbaut 1732–1739, seit 1998 Sitz des Schweizerischen Nationalmuseums in der Westschweiz; seit 1975 im Besitz des Bundes. Modelliert aus Architektenplänen, Fotografien, dem öffentlichen virtuellen Rundgang des Museums und offenen Geodaten."
+        },
+        "fr": {
+          "summary": "Château dominant le lac Léman, construit de 1732 à 1739, siège romand du Musée national suisse depuis 1998 ; propriété fédérale depuis 1975. Modélisé à partir de plans d’architectes, de photographies, de la visite virtuelle publique du musée et de géodonnées ouvertes."
+        },
+        "it": {
+          "title": "Castello di Prangins",
+          "summary": "Castello sopra il lago Lemano, costruito tra il 1732 e il 1739, dal 1998 sede del Museo nazionale svizzero nella Svizzera romanda; proprietà federale dal 1975. Modellato a partire da disegni di architetti, fotografie, il tour virtuale pubblico del museo e geodati aperti."
+        }
+      },
+      "location": {
+        "lat": 46.394153,
+        "lon": 6.251977,
+        "address": "Avenue du Général-Guiguer 3, 1197 Prangins",
+        "source": "swisstopo geo.admin.ch MapServer/find, GWR layer ch.bfs.gebaeude_wohnungs_register, exact EGID 9035556, feature 9035556_0, retrieved 2026-12-28; map pin, not survey control"
+      },
+      "sources": [
+        "https://www.chateaudeprangins.ch/en/about-us/history",
+        "https://hls-dhs-dss.ch/fr/articles/002517/"
+      ]
+    },
+    {
       "id": "von-wattenwyl-haus",
       "title": "Beatrice von Wattenwyl-Haus",
       "place": "Bern",
