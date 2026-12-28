@@ -81,3 +81,12 @@ test('default policy follows authored cutaway, floor and role properties only', 
   assert.equal(collisionCandidate(mesh({ viewer_role: 'decoration' })), false);
   assert.equal(collisionCandidate(mesh({ viewer_role: 'stair' }, 'Stair handrail')), false);
 });
+
+test('a building may name the day and time whose real sun lights the default view', () => {
+  const base = { schemaVersion: 1, id: 'bundeshaus', name: 'Bundeshaus', place: 'Bern' }, url = 'https://example.test/b.json';
+  assert.deepEqual(parseBuilding({ ...base, studioSun: { date: '2026-04-20', time: '10:30' } }, url).studioSun, { date: '2026-04-20', time: '10:30' });
+  assert.equal(parseBuilding(base, url).studioSun, undefined);
+  for (const studioSun of [null, 'noon', {}, { date: '2026-04-20' }, { date: '2026-02-30', time: '10:30' }, { date: '2026-04-20', time: '24:00' }, { date: '2026-04-20', time: '9:30' }]) {
+    assert.throws(() => parseBuilding({ ...base, studioSun }, url), /studioSun needs a date/, JSON.stringify(studioSun));
+  }
+});

@@ -26,7 +26,7 @@ const { createSurroundingsStyle } = await import('../viewer/js/surroundings-styl
 const { parseMetadata, describeElement } = await import('../viewer/js/model-metadata.js');
 const { pickElement, highlightElement } = await import('../viewer/js/inspection.js');
 const { parseCatalog, chooseModel } = await import('../viewer/js/model-catalog.js');
-const { localParts, localInstant, dayOfYear, daysInYear, solarDirection, solarState, calendarSelection, calendarDate } = await import('../viewer/js/solar-time.js');
+const { localParts, localInstant, dayOfYear, daysInYear, solarDirection, solarState, calendarSelection, calendarDate, studioSunFor } = await import('../viewer/js/solar-time.js');
 const { Daylight } = await import('../viewer/js/daylight.js');
 const { prepareStaticModel } = await import('../viewer/js/asset-loader.js');
 
@@ -769,3 +769,14 @@ for (const entry of (archive || []).filter(entry => entry.version <= 26)) {
     }
   });
 }
+
+test('the default sun of a building stands where the sun really is at its day and time', async () => {
+  const bern = { latitude: 46.9465553, longitude: 7.4442295, timeZone: 'Europe/Zurich', enuToModelDegrees: 0 };
+  const [east, up, south] = studioSunFor({ date: '2026-04-20', time: '10:30' }, bern);
+  assert.ok(Math.abs(Math.hypot(east, up, south) - 1) < 1e-9);
+  assert.ok(east > 0.4 && south > 0.2 && up > 0.5 && up < 0.75, 'a spring morning: from the south-east, at about 39 degrees');
+  assert.ok(studioSunFor({ date: '2026-04-20', time: '16:15' }, bern)[0] < 0, 'afternoon: from the west');
+  assert.equal(studioSunFor({ date: '2026-04-20', time: '02:00' }, bern), null, 'below the horizon');
+  assert.equal(studioSunFor(undefined, bern), null);
+  assert.equal(studioSunFor({ date: '2026-04-20', time: '10:30' }, null), null, 'no geographic record');
+});

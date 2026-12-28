@@ -1,5 +1,5 @@
 import { Box3, Vector3 } from 'three';
-import { fitDistance } from './view-navigation.js?v=fit-1';
+import { fitDistance } from './view-navigation.js?v=near-1';
 
 export function boxCorners(box) {
   const result = [];

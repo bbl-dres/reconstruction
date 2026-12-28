@@ -1,6 +1,6 @@
 // Starts the shared viewer for one building page.
 // The page names its configuration with <html data-building="public/building.json">.
-import { parseBuilding, setBuilding } from './building-config.js';
+import { parseBuilding, setBuilding } from './building-config.js?v=studio-1';
 import { loadLanguages, setContext, t, translate } from './i18n.js?v=i18n-2';
 
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -63,7 +63,7 @@ async function start() {
   document.body.insertAdjacentHTML('afterbegin', markup);
   translate(document.body);
   setBuilding(building);
-  await import('./main.js?v=20261226-merge');
+  await import('./main.js?v=20261228-sun');
 }
 
 // In the visitor's language once the interface text has loaded, in English before.

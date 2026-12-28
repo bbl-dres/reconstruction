@@ -21,6 +21,7 @@
   ],
   "downloads": "https://github.com/bbl-dres/reconstruction/tree/main/reconstructions/bundeshaus/public",
   "planLevel": "og1",
+  "studioSun": { "date": "2026-04-20", "time": "10:30" },
   "walkStarts": {
     "platz": {
       "label": "Bundesplatz",

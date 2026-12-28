@@ -1,4 +1,6 @@
 // The building configuration loaded by boot.js. Shared by the viewer and the default policy.
+import { calendarSelection } from './solar-time.js?v=studio-1';
+
 let current = null;
 
 export function setBuilding(config) { current = Object.freeze(config); }
@@ -34,6 +36,9 @@ export function parseBuilding(data, baseUrl) {
   if (data?.downloads !== undefined && !isHttps(data.downloads)) issues.push('downloads must be an https URL');
   // The level Floor plan opens on. A model version without that level falls back (view-url.js).
   if (data?.planLevel !== undefined && (typeof data.planLevel !== 'string' || !idPattern.test(data.planLevel) || data.planLevel === 'all')) issues.push('planLevel must be a level ID');
+  // Day and local time whose real sun lights the default view (solar-time.js, studioSunFor).
+  const sun = data?.studioSun;
+  if (sun !== undefined && !(calendarSelection(String(sun?.date)) && /^([01]\d|2[0-3]):[0-5]\d$/.test(sun.time))) issues.push('studioSun needs a date (YYYY-MM-DD) and a time (HH:MM)');
   const walkStarts = data?.walkStarts ?? {};
   for (const [id, start] of Object.entries(walkStarts)) {
     if (!idPattern.test(id) || !isPoint(start?.position) || !isPoint(start?.target) || typeof start?.label !== 'string') issues.push(`walkStarts.${id} needs label, position and target`);

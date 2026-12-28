@@ -11,7 +11,7 @@ registerHooks({ resolve(specifier, context, next) {
 const THREE = await import('three');
 const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
 const { Octree } = await import('three/addons/math/Octree.js');
-const { toPlan, fromPlan, copyPerspective, eyeLevelFov, viewHeight, navigateView } = await import('../viewer/js/view-navigation.js');
+const { toPlan, fromPlan, copyPerspective, eyeLevelFov, viewHeight, navigateView, nearLimit } = await import('../viewer/js/view-navigation.js');
 const { Walker, combineWorlds } = await import('../viewer/js/walking.js');
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} != ${b}`);
 const sameVector = (a, b) => close(a.distanceTo(b), 0);
@@ -168,4 +168,13 @@ test('malformed view URLs cannot create NaN, degenerate or unbounded cameras', (
   assert.equal(bad.level, 'principal'); assert.equal(bad.snapshot, null); assert.equal(bad.orbit, null);
   const valid = readViewURL('https://example.test/?view=walk&pos=1,2,3&target=0,0,0&zoom=Infinity');
   assert.equal(valid.snapshot.zoom, 1);
+});
+
+test('the orbit camera starts drawing farther out from afar, for depth precision', () => {
+  assert.equal(nearLimit(2), 0.08, 'close views draw from 0.08 m');
+  assert.equal(nearLimit(12), 0.08);
+  // Smallest depth step a 24-bit buffer resolves at a distance: finishes 5 mm apart must not flicker.
+  const step = (distance, near) => distance ** 2 / (near * 2 ** 24);
+  assert.ok(step(130, 0.08) > 0.012, 'the reason: 12 mm with the fixed limit');
+  for (const distance of [50, 130, 450]) assert.ok(step(distance, nearLimit(distance)) < 0.005, `${distance} m`);
 });

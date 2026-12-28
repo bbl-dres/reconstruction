@@ -18,6 +18,14 @@
     },
     "downloads": { "type": "string", "pattern": "^https://", "description": "Where model files can be downloaded" },
     "planLevel": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "not": { "const": "all" }, "description": "Level ID Floor plan opens on while all levels are shown, e.g. og1. Optional: without it, or when the model version has no such level, the level 'principal', else the first level of the catalog" },
+    "studioSun": {
+      "type": "object", "required": ["date", "time"], "additionalProperties": false,
+      "description": "Day and local clock time (the location's time zone) whose real sun position lights the default view. Optional: without it, or without a location in the catalog, the viewer's general studio sun is used",
+      "properties": {
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "time": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" }
+      }
+    },
     "walkStarts": {
       "type": "object",
       "description": "Reference standing points in rooms, in glTF metres (Y up); tests check that walking surfaces carry them. The viewer starts walking below the current camera, not here.",

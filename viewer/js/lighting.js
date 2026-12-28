@@ -29,7 +29,8 @@ export const STUDIO = Object.freeze({
   sky: Object.freeze({ zenith: [0.42, 0.52, 0.78], horizon: [0.88, 0.90, 0.94], ground: [0.24, 0.22, 0.19] }),
   // Not needed with the sky environment; Daylight uses it for a faint blue fill at dusk and night.
   fill: Object.freeze({ sky: 0xdde6f5, ground: 0x8a7d6c, intensity: 0 }),
-  // Key light from the model's south-east (+x/+z; -z is the model's north facade). The default orbit view
+  // General key light; a building.json with studioSun gets its own real sun position instead (solar-time.js).
+  // It comes from the model's south-east (+x/+z; -z is the model's north facade). The default orbit view
   // (main.js frameView, camera on +x/-z) sees one lit and one shaded facade; the south facade gets raking light.
   sun: Object.freeze({ color: 0xfff4e5, intensity: 3.3, azimuth: 55, elevation: 42, distance: 140 }),
   shadows: false,

@@ -56,6 +56,17 @@ export function solarDirection(azimuthDegrees, altitudeDegrees, enuToModelDegree
     -(east * Math.sin(rotation) + north * Math.cos(rotation))];
 }
 
+// The default lighting's sun for a building that names a day and clock time (building.json, studioSun):
+// where the sun really stands there and then, as a unit direction in the model frame. Null without a
+// geographic record, or with the sun below the horizon; the viewer then keeps its general studio sun.
+export function studioSunFor(setting, location) {
+  const day = setting && location ? calendarSelection(setting.date) : null;
+  if (!day) return null;
+  const [hour, minute] = setting.time.split(':').map(Number);
+  const { altitude, direction } = solarState({ ...day, minutes: hour * 60 + minute, location });
+  return altitude > 0 ? direction : null;
+}
+
 export function solarState({ year, day, minutes, location }) {
   const instant = localInstant(year, day, minutes, location.timeZone);
   // SunCalc 2.x uses DEGREES, with azimuth clockwise from north.

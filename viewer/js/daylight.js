@@ -1,7 +1,7 @@
 import { MathUtils, Vector3 } from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
-import { solarState } from './solar-time.js?v=calendar-2';
-import { fitDirectionalShadow } from './shadow-fit.js?v=fit-1';
+import { solarState } from './solar-time.js?v=studio-1';
+import { fitDirectionalShadow } from './shadow-fit.js?v=near-1';
 import { DAYLIGHT } from './lighting.js?v=sky-ibl-1';
 
 export class Daylight {

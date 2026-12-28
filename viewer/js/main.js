@@ -2,10 +2,10 @@ import * as THREE from 'three';
 import { loadGLB, paintOpportunity, prepareStaticModel, releaseImagesAfterUpload, disposeAsset } from './asset-loader.js?v=release-1';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { LEVELS, visibleInMode, collisionCandidate } from 'building-policy';
-import { building } from './building-config.js';
+import { building } from './building-config.js?v=studio-1';
 import { Walker, combineWorlds } from './walking.js?v=ground-1';
 import { prepareCollisionWorld } from './collision-loader.js?v=terrain-2';
-import { restoreView, navigateView, settle, toPlan, fromPlan, copyPerspective, eyeLevelFov, fitDistance } from './view-navigation.js?v=fit-1';
+import { restoreView, navigateView, settle, toPlan, fromPlan, copyPerspective, eyeLevelFov, fitDistance, nearLimit } from './view-navigation.js?v=near-1';
 import { readViewURL, writeViewURL, defaultPlanLevel } from './view-url.js?v=plan-2';
 import { materialsOf } from './scene-utils.js?v=1';
 import { createRenderMerge, nearestFirst } from './render-merge.js?v=merge-1';
@@ -16,13 +16,13 @@ import { parseMetadata, describeElement } from './model-metadata.js?v=start-1';
 import { wirePicking, highlightElement, highlightElements } from './inspection.js?v=clip-4';
 import { parseBimRegistry, describeProduct } from './bim-registry.js?v=redesign-1';
 import { parseCatalog, chooseModel } from './model-catalog.js?v=archive-levels-1';
-import { Daylight } from './daylight.js?v=fit-1';
+import { Daylight } from './daylight.js?v=studio-1';
 import { STUDIO, studioSunDirection, applyStudioLights, createSkyEnvironment } from './lighting.js?v=sky-ibl-1';
-import { localParts, dayOfYear, calendarSelection, calendarDate } from './solar-time.js?v=calendar-2';
+import { localParts, dayOfYear, calendarSelection, calendarDate, studioSunFor } from './solar-time.js?v=studio-1';
 import { renderBudget, calloutPlacement } from './view-layout.js?v=redesign-1';
 import { wireTouchWalk } from './touch-walk.js';
 import { createFrameLoop } from './frame-loop.js';
-import { fitDirectionalShadow, shadowCoverage } from './shadow-fit.js?v=fit-1';
+import { fitDirectionalShadow, shadowCoverage } from './shadow-fit.js?v=near-1';
 import { buildModelTree, filterTree, hiddenBy, hiddenMeshes, ancestors, elementsUnder, humanize, cleanName } from './model-tree.js?v=redesign-1';
 import { createVisibilityRules } from './visibility-rules.js?v=rules-1';
 import { createCutPlanes } from './plan-cut.js?v=attach-1';
@@ -355,6 +355,7 @@ async function loadCatalog() {
     $('daylight').disabled = !activeModel.location;
     // Today's date in the building's own time zone.
     resetLightingDate();
+    setStudioSun();
     document.title = t('app.title', { version: activeModel.label });
     showLoading('title', () => t('loading.openingVersion', { version: activeModel.label }));
     // Levels are usable as soon as the building is; elements follow with the registry.
@@ -967,9 +968,12 @@ function updateWalkPad() {
   $('touch-fly').hidden = !flying;
 }
 
+// The building's own sun once its model version, and with it the location, is known.
 function setStudioSun() {
+  const own = studioSunFor(config.studioSun, activeModel?.location);
+  const direction = own ? new THREE.Vector3().fromArray(own) : studioSunDirection();
   sun.target.position.set(0, 10, 0);
-  sun.position.copy(sun.target.position).addScaledVector(studioSunDirection(), STUDIO.sun.distance);
+  sun.position.copy(sun.target.position).addScaledVector(direction, STUDIO.sun.distance);
   shadowDirty = true;
   renderer.shadowMap.needsUpdate = true;
   invalidate();
@@ -1956,6 +1960,14 @@ function wireControls() {
   });
 }
 
+function updateNearLimit() {
+  if (camera !== perspective) return; // Walk and Fly stay at 0.08 m: walls may be a hand's breadth away
+  const near = nearLimit(perspective.position.distanceTo(orbit.target));
+  if (near === perspective.near) return;
+  perspective.near = near;
+  perspective.updateProjectionMatrix();
+}
+
 const walkPose = { position: new THREE.Vector3(), quaternion: new THREE.Quaternion() };
 function render(time) {
   const delta = state.previousTime ? (time - state.previousTime) / 1000 : 0;
@@ -1971,6 +1983,7 @@ function render(time) {
   // Nothing is drawn before the building and its surroundings are presented together.
   if (state.dirty && state.presented) {
     updateShadowFraming();
+    updateNearLimit();
     renderScene();
     placeInspector();
     state.dirty = false;

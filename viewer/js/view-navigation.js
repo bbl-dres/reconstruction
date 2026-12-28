@@ -16,6 +16,11 @@ export function fitDistance(camera, radius) {
   return radius / Math.sin(Math.min(halfFov, Math.atan(Math.tan(halfFov) * camera.aspect)));
 }
 
+// Nearest distance the orbit camera draws. Depth precision falls with the square of the distance and
+// rises with this limit: at a fixed 0.08 m, surfaces 13 mm apart flicker from 130 m away. It grows with
+// the distance to the point looked at, so close views keep 0.08 m.
+export const nearLimit = distance => Math.max(0.08, distance / 150);
+
 export function restoreView(saved, camera, control, aspect) {
   settle(control);
   camera.position.copy(saved.position);
