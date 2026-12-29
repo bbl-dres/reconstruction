@@ -17,16 +17,157 @@
   ],
   "walkStarts": {
     "rialzato": {
-      "label": "Piano rialzato · study interior",
+      "label": "Salone",
+      "description": "Salone of the piano rialzato, with herringbone oak and the doors to the atrio. Sources: plans of the storeys and rooms, photographs.",
       "position": [
         0,
-        1.65,
+        0.003,
         4
       ],
       "target": [
         0,
-        1.65,
-        0
+        1.8,
+        -2
+      ]
+    },
+    "atrio": {
+      "label": "Atrio",
+      "description": "Vaulted hall between the entrance and the ceremonial stair. Sources: plans of the storeys and rooms, photographs.",
+      "position": [
+        0,
+        0.0,
+        -3
+      ],
+      "target": [
+        0,
+        2.4,
+        -9
+      ]
+    },
+    "sala-ricevimenti": {
+      "label": "Sala ricevimenti",
+      "description": "Reception room with breccia columns, stucco arches and parquet. Sources: plans of the storeys and rooms, photographs.",
+      "position": [
+        -8,
+        0.003,
+        1.5
+      ],
+      "target": [
+        -15,
+        1.9,
+        -1
+      ]
+    },
+    "winter-garden": {
+      "label": "Winter garden",
+      "description": "Winter garden with arched windows towards the garden. Sources: plans of the storeys and rooms, photographs.",
+      "position": [
+        8.85,
+        0.003,
+        7.5
+      ],
+      "target": [
+        8.85,
+        2,
+        13
+      ]
+    },
+    "gallery": {
+      "label": "Gallery of the first floor",
+      "description": "Gallery round the ceremonial stair. Sources: plans of the storeys and rooms, photographs.",
+      "position": [
+        0,
+        5.72,
+        -1.5
+      ],
+      "target": [
+        0,
+        4.8,
+        -9
+      ]
+    },
+    "forecourt": {
+      "label": "Forecourt",
+      "description": "Forecourt with the entrance canopy. Sources: plans of the garden and site, aerial views.",
+      "position": [
+        0,
+        -2.743,
+        -19
+      ],
+      "target": [
+        0,
+        5,
+        -10
+      ]
+    },
+    "garden": {
+      "label": "Garden",
+      "description": "Lawn before the garden front. Sources: plans of the garden and site, aerial views.",
+      "position": [
+        0,
+        -2.875,
+        24
+      ],
+      "target": [
+        0,
+        5,
+        10
+      ]
+    },
+    "sala-lettura": {
+      "label": "Reading room of the library",
+      "description": "Reading room of the library in the lower storey. Sources: plans of the storeys and rooms, photographs.",
+      "position": [
+        9,
+        -3.992,
+        -2
+      ],
+      "target": [
+        13,
+        -2.6,
+        1
+      ]
+    },
+    "portineria-ingresso": {
+      "label": "Portineria",
+      "description": "Entrance of the lodge at the street. Sources: building survey of the lodge, photographs.",
+      "position": [
+        -25.2,
+        -12.637,
+        -24
+      ],
+      "target": [
+        -25,
+        -11.2,
+        -20
+      ]
+    },
+    "saletta": {
+      "label": "Saletta of the Portineria",
+      "description": "Upper room of the lodge round the void over the Sala. Sources: building survey of the lodge, photographs.",
+      "position": [
+        -26.5,
+        -8.747,
+        -17.5
+      ],
+      "target": [
+        -24,
+        -7.6,
+        -20
+      ]
+    },
+    "altana": {
+      "label": "Altana of the Portineria",
+      "description": "Open altana of the lodge with a view of the villa. Sources: building survey of the lodge, photographs.",
+      "position": [
+        -24.2,
+        -5.457,
+        -24
+      ],
+      "target": [
+        -10,
+        2,
+        -5
       ]
     }
   },
@@ -42,7 +183,7 @@
       {
         "id": "p1",
         "label": "Piano 1 · Interrato",
-        "elevation": -7.85,
+        "elevation": -7.55,
         "min": -8.5,
         "max": -4.26
       },
@@ -56,8 +197,8 @@
       {
         "id": "p3",
         "label": "Piano 3 · Rialzato",
-        "elevation": 0,
-        "min": -0.65,
+        "elevation": 0.0,
+        "min": -1.95,
         "max": 5.31
       },
       {
@@ -91,24 +232,32 @@
       {
         "id": "pt0",
         "label": "Portineria · Piano terra",
-        "elevation": -9.679288635253906,
-        "min": -10.229288635253907,
-        "max": -5.809288635253905
+        "elevation": -12.637,
+        "min": -13.2,
+        "max": -8.8
       },
       {
         "id": "pt1",
         "label": "Portineria · Primo piano",
-        "elevation": -5.789288635253906,
-        "min": -6.339288635253906,
-        "max": -2.5192886352539063
+        "elevation": -8.747,
+        "min": -9.3,
+        "max": -5.5
       },
       {
         "id": "pt2",
         "label": "Portineria · Altana e terrazza",
-        "elevation": -2.4992886352539068,
-        "min": -3.049288635253907,
-        "max": 5.9157110214233395
+        "elevation": -5.457,
+        "min": -6.0,
+        "max": 3.4
+      },
+      {
+        "id": "db",
+        "label": "Dependance · Sala Elvetica",
+        "elevation": -19.85,
+        "min": -20.6,
+        "max": -15.6
       }
     ]
-  }
+  },
+  "planLevel": "p3"
 }

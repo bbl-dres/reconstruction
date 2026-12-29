@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "models": [
+    {
+      "id": "landesmuseum-zuerich-v002",
+      "label": "v002",
+      "version": 2,
+      "building": "./landesmuseum-zuerich-v002/building-meshopt-4669af906b06e595.glb.gz",
+      "surroundings": "./landesmuseum-zuerich-v002/surroundings-meshopt-5a86c626f702a8e9.glb.gz",
+      "metadata": "./landesmuseum-zuerich-v002/viewer.json",
+      "sourceSha256": "b5fdc3bfa660cf0df53d82420ad1ab306f7600e54a2367b8e118320a645492a4",
+      "levels": [
+        "all",
+        "ug",
+        "eg",
+        "og1",
+        "og2",
+        "dach"
+      ],
+      "meshCount": 14118,
+      "location": {
+        "latitude": 47.378987,
+        "longitude": 8.539802,
+        "timeZone": "Europe/Zurich",
+        "enuToModelDegrees": 21.754,
+        "source": "landesmuseum-zuerich-v002/model_georeference.json; ENU rotated into the model frame"
+      },
+      "bim": "./landesmuseum-zuerich-v002/bim-6d5fa25c8ccec134.json",
+      "ifc": "./landesmuseum-zuerich-v002/reference-b34307f8f00c0cb7.ifczip",
+      "levelDefinitions": {
+        "ug": {
+          "label": "Basement",
+          "elevation": -2.0,
+          "min": -7.0,
+          "max": 0.3
+        },
+        "eg": {
+          "label": "Ground floor",
+          "elevation": 1.6,
+          "min": -1.6,
+          "max": 6.6
+        },
+        "og1": {
+          "label": "First floor",
+          "elevation": 6.95,
+          "min": 5.5,
+          "max": 11.6
+        },
+        "og2": {
+          "label": "Second floor",
+          "elevation": 11.9,
+          "min": 10.05,
+          "max": 16.1
+        },
+        "dach": {
+          "label": "Third floor (pavilion)",
+          "elevation": 16.6,
+          "min": 16.1,
+          "max": 63.0
+        }
+      }
+    }
+  ],
+  "default": "landesmuseum-zuerich-v002"
+}

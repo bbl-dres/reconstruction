@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "modelId": "landesmuseum-zuerich-v002",
+  "status": "Fitted to the cadastral footprint, within about 0.1 m. Heights from the open terrain model and the city's 3D mesh of 2025, not levelled on site. Not a survey.",
+  "frame": "East, North, Up (ENU)",
+  "origin_wgs84": [
+    8.539802,
+    47.378987,
+    407.7
+  ],
+  "architectural_rotation_degrees": 21.754,
+  "projected": {
+    "crs": "EPSG:2056 CH1903+ / LV95",
+    "origin_E": 2683157.363,
+    "origin_N": 1248156.071,
+    "model_x_from_grid_east_degrees": -20.95
+  },
+  "vertical": {
+    "datum": "LN02 (EPSG:5728), from open height data; not independently checked",
+    "origin_height_m": 407.7
+  },
+  "control_points": [
+    {
+      "name": "model origin",
+      "gltf": [
+        0,
+        0,
+        0
+      ],
+      "projected": [
+        2683157.363,
+        1248156.071
+      ],
+      "height_m": 407.7
+    },
+    {
+      "name": "20 m along model x",
+      "gltf": [
+        20,
+        0,
+        0
+      ],
+      "projected": [
+        2683176.041,
+        1248148.92
+      ],
+      "height_m": 407.7
+    },
+    {
+      "name": "20 m along model y (glTF -z)",
+      "gltf": [
+        0,
+        0,
+        -20
+      ],
+      "projected": [
+        2683164.514,
+        1248174.749
+      ],
+      "height_m": 407.7
+    },
+    {
+      "name": "10 m above the origin",
+      "gltf": [
+        0,
+        10,
+        0
+      ],
+      "projected": [
+        2683157.363,
+        1248156.071
+      ],
+      "height_m": 417.7
+    }
+  ]
+}

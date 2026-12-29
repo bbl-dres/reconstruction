@@ -1,77 +1,107 @@
 {
- "schemaVersion": 1,
- "models": [
-  {
-   "id": "villa-maraini-v014",
-   "label": "v014",
-   "version": 14,
-   "building": "./villa-maraini-v014/building-meshopt-42033823e7624b28.glb",
-   "surroundings": "./villa-maraini-v014/surroundings-meshopt-60c3f954e63e001e.glb",
-   "metadata": "./villa-maraini-v014/viewer.json",
-   "sourceSha256": "a28a3f49887a7ee1d10c39e60221d3e29c81abe7214a3e824d5bb3aaa8e12844",
-   "levels": [
-    "all",
-    "p1",
-    "p2",
-    "p3",
-    "p4",
-    "p5",
-    "p6",
-    "p7"
-   ],
-   "meshCount": 2683,
-   "location": {
-    "latitude": 41.9063479,
-    "longitude": 12.4876595,
-    "timeZone": "Europe/Rome",
-    "enuToModelDegrees": 51.821,
-    "source": "villa-maraini-v014/model_georeference.json; ENU rotated into the Revit internal XY"
-   },
-   "levelDefinitions": {
-    "p1": {
-     "label": "Piano 1 · Interrato",
-     "elevation": -7.55,
-     "min": -8.5,
-     "max": -4.26
-    },
-    "p2": {
-     "label": "Piano 2 · Seminterrato",
-     "elevation": -4.0,
-     "min": -4.65,
-     "max": -0.31
-    },
-    "p3": {
-     "label": "Piano 3 · Rialzato",
-     "elevation": 0.0,
-     "min": -0.65,
-     "max": 5.31
-    },
-    "p4": {
-     "label": "Piano 4 · Primo",
-     "elevation": 5.72,
-     "min": 5.07,
-     "max": 10.51
-    },
-    "p5": {
-     "label": "Piano 5 · Secondo",
-     "elevation": 11.12,
-     "min": 10.47,
-     "max": 15.06
-    },
-    "p6": {
-     "label": "Piano 6 · Torretta inferiore",
-     "elevation": 15.32,
-     "min": 14.67,
-     "max": 17.87
-    },
-    "p7": {
-     "label": "Piano 7 · Torretta superiore",
-     "elevation": 18.16,
-     "min": 17.51,
-     "max": 26.4
+  "schemaVersion": 1,
+  "models": [
+    {
+      "id": "villa-maraini-v015",
+      "label": "v015",
+      "version": 15,
+      "building": "./villa-maraini-v015/building-meshopt-f69494761590c315.glb.gz",
+      "surroundings": "./villa-maraini-v015/surroundings-meshopt-71dcfb3ab5d5e71b.glb.gz",
+      "metadata": "./villa-maraini-v015/viewer.json",
+      "sourceSha256": "6915ac4d2f57fd3addd64078bf278b431210068845cbd436ac772ef52a7d1084",
+      "levels": [
+        "all",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "pt0",
+        "pt1",
+        "pt2",
+        "db"
+      ],
+      "meshCount": 11611,
+      "location": {
+        "latitude": 41.9063479,
+        "longitude": 12.4876595,
+        "timeZone": "Europe/Rome",
+        "enuToModelDegrees": 51.821,
+        "source": "villa-maraini-v015/model_georeference.json; ENU rotated into the model frame, approximate"
+      },
+      "bim": "./villa-maraini-v015/bim-9273c9592b65a65e.json",
+      "ifc": "./villa-maraini-v015/reference-08a3911df7bcb210.ifczip",
+      "levelDefinitions": {
+        "p1": {
+          "label": "Piano 1 · Interrato",
+          "elevation": -7.55,
+          "min": -8.5,
+          "max": -4.26
+        },
+        "p2": {
+          "label": "Piano 2 · Seminterrato",
+          "elevation": -4.0,
+          "min": -4.65,
+          "max": -0.31
+        },
+        "p3": {
+          "label": "Piano 3 · Rialzato",
+          "elevation": 0.0,
+          "min": -1.95,
+          "max": 5.31
+        },
+        "p4": {
+          "label": "Piano 4 · Primo",
+          "elevation": 5.72,
+          "min": 5.07,
+          "max": 10.51
+        },
+        "p5": {
+          "label": "Piano 5 · Secondo",
+          "elevation": 11.12,
+          "min": 10.47,
+          "max": 15.06
+        },
+        "p6": {
+          "label": "Piano 6 · Torretta inferiore",
+          "elevation": 15.32,
+          "min": 14.67,
+          "max": 17.87
+        },
+        "p7": {
+          "label": "Piano 7 · Torretta superiore",
+          "elevation": 18.16,
+          "min": 17.51,
+          "max": 26.4
+        },
+        "pt0": {
+          "label": "Portineria · Piano terra",
+          "elevation": -12.637,
+          "min": -13.2,
+          "max": -8.8
+        },
+        "pt1": {
+          "label": "Portineria · Primo piano",
+          "elevation": -8.747,
+          "min": -9.3,
+          "max": -5.5
+        },
+        "pt2": {
+          "label": "Portineria · Altana e terrazza",
+          "elevation": -5.457,
+          "min": -6.0,
+          "max": 3.4
+        },
+        "db": {
+          "label": "Dependance · Sala Elvetica",
+          "elevation": -19.85,
+          "min": -20.6,
+          "max": -15.6
+        }
+      }
     }
-   },
-   "bim": "./villa-maraini-v014/bim-72cfc7464112672c.json"
-  }
- ]
+  ],
+  "default": "villa-maraini-v015"
 }

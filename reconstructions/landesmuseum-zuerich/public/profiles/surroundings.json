@@ -1,0 +1,7 @@
+{
+  "id": "landesmuseum-zuerich-surroundings",
+  "title": "Landesmuseum Zürich surroundings",
+  "includeCollectionPrefixes": ["Context"],
+  "collectionRoles": { "Context": "context" },
+  "notes": ["Terrain and neighbouring buildings from public geodata (e.g. swissALTI3D, swissBUILDINGS3D)."]
+}

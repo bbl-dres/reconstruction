@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "id": "landesmuseum-zuerich",
+  "name": "Landesmuseum Zürich",
+  "place": "Zürich, Switzerland",
+  "models": "models/",
+  "about": "about.html",
+  "links": [
+    {
+      "label": "View on GitHub",
+      "href": "https://github.com/bbl-dres/reconstruction"
+    }
+  ],
+  "downloads": "https://github.com/bbl-dres/reconstruction/tree/main/reconstructions/landesmuseum-zuerich/public",
+  "walkStarts": {
+    "forecourt": {
+      "label": "In the forecourt",
+      "description": "Forecourt with the gate tower of 1898. The museum entrance lies in the curved front on the right. Sources: published plans, photographs and the city's 3D model.",
+      "position": [
+        78.0,
+        -0.038,
+        -11.0
+      ],
+      "target": [
+        50.0,
+        8.0,
+        -28.0
+      ]
+    },
+    "courtyard": {
+      "label": "In the courtyard",
+      "description": "The courtyard between the old building and the extension, with the north side of the great hall. Sources: published plans, a panorama and photographs.",
+      "position": [
+        12.0,
+        -1.001,
+        -47.0
+      ],
+      "target": [
+        2.0,
+        12.0,
+        -9.0
+      ]
+    },
+    "passage": {
+      "label": "Under the extension",
+      "description": "The extension bridges the way from the park to the courtyard. Its underside is folded. Sources: published plans and sections, the city's 3D model; the folds are fitted to three plan cuts.",
+      "position": [
+        24.0,
+        -2.022,
+        -92.0
+      ],
+      "target": [
+        18.0,
+        4.0,
+        -66.0
+      ]
+    },
+    "entrance-foyer": {
+      "label": "Entrance foyer",
+      "description": "Curved ticket and information counter in the round bay, between two columns with a ring beam. Three glazed doors lead back to the entrance hall. Sources: published plans and photographs; heights scaled.",
+      "position": [
+        57.6,
+        0.6,
+        -45.4
+      ],
+      "target": [
+        53.8,
+        1.6,
+        -52.3
+      ]
+    },
+    "foyer-stair": {
+      "label": "Stair to the cloakroom",
+      "description": "The stair from the foyer down to the cloakroom, between two carved stone parapets. The carving is simplified. Sources: published plans, accessibility guide and photographs.",
+      "position": [
+        68.6,
+        0.6,
+        -54.0
+      ],
+      "target": [
+        63.5,
+        -0.8,
+        -49.6
+      ]
+    },
+    "bistro": {
+      "label": "Foyer and bistro",
+      "description": "The foyer in the former school of applied arts, with bar, benches and tables. Sources: published plans and photographs; furniture simplified.",
+      "position": [
+        72.7,
+        0.6,
+        -56.5
+      ],
+      "target": [
+        77.3,
+        2.6,
+        -44.8
+      ]
+    },
+    "hall-of-columns": {
+      "label": "Hall of columns",
+      "description": "Ground floor below the great hall, with twelve columns, terrazzo floor and board-marked concrete vaults of 2008. The exhibition walls are not modelled. Sources: published plans and section, photographs.",
+      "position": [
+        -21.0,
+        0.0,
+        4.2
+      ],
+      "target": [
+        -6.0,
+        2.6,
+        -1.0
+      ]
+    },
+    "great-hall": {
+      "label": "Great hall (Ruhmeshalle)",
+      "description": "The hall on the first floor under star vaults. The paintings on the end walls are not modelled; the exhibition display is simplified. Sources: published plans and section, photographs, a plate of about 1900 for the vault ribs.",
+      "position": [
+        21.5,
+        6.055,
+        0.3
+      ],
+      "target": [
+        -5.0,
+        12.4,
+        0.3
+      ]
+    },
+    "lower-chapel": {
+      "label": "Lower chapel",
+      "description": "Chapel room of the west wing with a net vault. Sources: published plans and photographs; heights scaled.",
+      "position": [
+        -43.4,
+        0.0,
+        -22.0
+      ],
+      "target": [
+        -36.0,
+        2.4,
+        -25.2
+      ]
+    },
+    "cloister": {
+      "label": "Cloister",
+      "description": "Passage with tracery windows towards the Sihl and a painted timber ceiling. Sources: published plans and photographs.",
+      "position": [
+        -47.0,
+        2.0,
+        -39.4
+      ],
+      "target": [
+        -47.7,
+        3.8,
+        -30.0
+      ]
+    },
+    "mellingen-room": {
+      "label": "Mellingen room",
+      "description": "Council chamber from Mellingen with timber lining and beam ceiling. Sources: publications of the museum and photographs; height scaled.",
+      "position": [
+        -53.5,
+        2.0,
+        -21.9
+      ],
+      "target": [
+        -61.2,
+        3.6,
+        -25.0
+      ]
+    },
+    "fraumuenster-room": {
+      "label": "Fraumünster reception room",
+      "description": "Room from the Fraumünster abbey with carved ceiling and tiled stove. Sources: publications of the museum and photographs; carving simplified.",
+      "position": [
+        -44.0,
+        2.0,
+        -47.0
+      ],
+      "target": [
+        -38.0,
+        3.4,
+        -50.3
+      ]
+    },
+    "light-court": {
+      "label": "Light court of the west wing",
+      "description": "The well with the stair from the first floor to the family exhibition, open up to the roof since the restoration of the west wing. Sources: published plans, photographs; heights measured on the stair, roof lining assumed.",
+      "position": [
+        -47.0,
+        6.2,
+        -33.8
+      ],
+      "target": [
+        -50.8,
+        8.6,
+        -29.8
+      ]
+    },
+    "family-exhibition": {
+      "label": "Family exhibition: octagonal opening",
+      "description": "Gallery above the first-floor lobby, with a timber balustrade round the octagonal opening and light from the roof lantern. The exhibition itself is not modelled. Sources: published plans, a guide of 1908 and photographs.",
+      "position": [
+        -48.9,
+        10.4,
+        -20.1
+      ],
+      "target": [
+        -48.9,
+        11.2,
+        -27.5
+      ]
+    },
+    "cascade-stair": {
+      "label": "Cascade stair",
+      "description": "The long stair of the extension leads in one line from the ground floor to the exhibition hall on the second floor. Sources: published plans and section, photographs.",
+      "position": [
+        41.5,
+        2.34,
+        -84.7
+      ],
+      "target": [
+        31.0,
+        6.4,
+        -78.5
+      ]
+    },
+    "exhibition-hall": {
+      "label": "Exhibition hall in the extension",
+      "description": "The west end of the large hall under the folded roof, with round rooflights. The exhibition display is simplified. Sources: published plans and section, the city's roof model, photographs.",
+      "position": [
+        3.5,
+        11.7,
+        -65.7
+      ],
+      "target": [
+        -8.0,
+        14.2,
+        -67.2
+      ]
+    },
+    "library": {
+      "label": "Museum library",
+      "description": "Reading room on the first floor of the extension, with a terrace behind the glazed screen. Sources: published plans; furniture simplified.",
+      "position": [
+        44.5,
+        7.18,
+        -103.8
+      ],
+      "target": [
+        54.0,
+        8.4,
+        -99.5
+      ]
+    }
+  },
+  "pipeline": {
+    "modelIdPrefix": "landesmuseum-zuerich",
+    "title": "Landesmuseum Zürich",
+    "timeZone": "Europe/Zurich",
+    "ifcName": "Landesmuseum Zürich",
+    "profiles": {
+      "building": "profiles/building.json",
+      "surroundings": "profiles/surroundings.json"
+    },
+    "levels": [
+      {
+        "id": "ug",
+        "label": "Basement",
+        "elevation": -2.0,
+        "min": -7.0,
+        "max": 0.3
+      },
+      {
+        "id": "eg",
+        "label": "Ground floor",
+        "elevation": 1.6,
+        "min": -1.6,
+        "max": 6.6
+      },
+      {
+        "id": "og1",
+        "label": "First floor",
+        "elevation": 6.95,
+        "min": 5.5,
+        "max": 11.6
+      },
+      {
+        "id": "og2",
+        "label": "Second floor",
+        "elevation": 11.9,
+        "min": 10.05,
+        "max": 16.1
+      },
+      {
+        "id": "dach",
+        "label": "Third floor (pavilion)",
+        "elevation": 16.6,
+        "min": 16.1,
+        "max": 63.0
+      }
+    ]
+  },
+  "planLevel": "eg",
+  "studioSun": {
+    "date": "2026-05-20",
+    "time": "15:30"
+  }
+}

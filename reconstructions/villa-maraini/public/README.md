@@ -13,8 +13,9 @@ The current version is the one folder in `models/`:
 | `bim-*.json` | Product registry: products, types and storeys |
 | `viewer.json` | Saved views and object notes |
 | `model_georeference.json` | Geographic reference |
-| `*.report.json`, `*.validation.json` | Export and validation records |
+| `reference-*.ifczip` | IFC4 reference model |
+| `*.report.json` | Export records |
 
 `building.json`, `about.html` and `profiles/` configure the viewer and the export. Surroundings data: Regione Lazio and Roma Capitale (CC BY 4.0), OpenStreetMap (ODbL) and GlobalBuildingAtlas (CC BY-NC 4.0: no commercial reuse), see [THIRD_PARTY.md](../../../THIRD_PARTY.md).
 
-Everything in `public/` is published; evidence and source files stay in `../work/`.
+Everything in `public/` is published; evidence and source files are not part of it.

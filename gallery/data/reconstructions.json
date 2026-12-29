@@ -102,6 +102,55 @@
       ]
     },
     {
+      "id": "landesmuseum-zuerich",
+      "title": "Landesmuseum Zürich",
+      "place": "Zurich",
+      "summary": "Main building of the Swiss National Museum in Zurich, by Gustav Gull, built 1892–1898, with the extension by Christ & Gantenbein, opened in 2016. Modelled from published plans, photographs and open survey data.",
+      "href": "reconstructions/landesmuseum-zuerich/",
+      "preview": {
+        "src": "gallery/assets/landesmuseum-zuerich.jpg",
+        "alt": "",
+        "note": "Capture of the viewer, model v002, with its surroundings."
+      },
+      "buildingType": "museum",
+      "country": "CH",
+      "survey": "BIM",
+      "authoringTool": "BIMCraft",
+      "codingAgent": "Claude Opus 5.6",
+      "builtPeriod": [1892, 1898],
+      "federalSince": null,
+      "federalAcquisition": null,
+      "tags": [
+        "3D viewer",
+        "IFC download"
+      ],
+      "translations": {
+        "de": {
+          "place": "Zürich",
+          "summary": "Hauptgebäude des Schweizerischen Nationalmuseums in Zürich, von Gustav Gull, erbaut 1892–1898, mit dem 2016 eröffneten Erweiterungsbau von Christ & Gantenbein. Modelliert aus veröffentlichten Plänen, Fotografien und offenen Vermessungsdaten."
+        },
+        "fr": {
+          "title": "Musée national Zurich",
+          "summary": "Bâtiment principal du Musée national suisse à Zurich, de Gustav Gull, construit de 1892 à 1898, avec l’extension de Christ & Gantenbein ouverte en 2016. Modélisé à partir de plans publiés, de photographies et de données de mensuration ouvertes."
+        },
+        "it": {
+          "title": "Museo nazionale Zurigo",
+          "place": "Zurigo",
+          "summary": "Edificio principale del Museo nazionale svizzero a Zurigo, di Gustav Gull, costruito tra il 1892 e il 1898, con l’ampliamento di Christ & Gantenbein aperto nel 2016. Modellato a partire da piante pubblicate, fotografie e dati di misurazione aperti."
+        }
+      },
+      "location": {
+        "lat": 47.379024,
+        "lon": 8.540567,
+        "address": "Museumstrasse 2, 8001 Zürich",
+        "source": "swisstopo geo.admin.ch MapServer/find, GWR layer ch.bfs.gebaeude_wohnungs_register, EGID 2372933; map pin, not survey control"
+      },
+      "sources": [
+        "https://hls-dhs-dss.ch/de/articles/010350/",
+        "https://www.landesmuseum.ch/en"
+      ]
+    },
+    {
       "id": "von-wattenwyl-haus",
       "title": "Beatrice von Wattenwyl-Haus",
       "place": "Bern",
@@ -202,18 +251,19 @@
       "preview": {
         "src": "gallery/assets/villa-maraini.jpg",
         "alt": "",
-        "note": "Capture of the viewer, model v014 (native Revit LOD 300 model), with its surroundings."
+        "note": "Capture of the viewer, model v015, with its surroundings."
       },
       "buildingType": "villa",
       "country": "IT",
       "survey": "BIM",
-      "authoringTool": "Revit",
-      "codingAgent": "Claude Opus 5.5",
+      "authoringTool": "BIMCraft",
+      "codingAgent": "Claude Opus 5.6",
       "builtPeriod": [1903, 1905],
       "federalSince": 1946,
       "federalAcquisition": "donation",
       "tags": [
-        "3D viewer"
+        "3D viewer",
+        "IFC download"
       ],
       "translations": {
         "de": {
