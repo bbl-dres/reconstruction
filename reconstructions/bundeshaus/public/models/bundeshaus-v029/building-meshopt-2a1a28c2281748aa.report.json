@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "bundeshaus-building",
-  "title": "Bundeshaus v028 - building",
-  "asset": "building-meshopt-c2fcb4d0da22dd2f.glb.gz",
-  "sourceSha256": "4178098692068593a3dcae6728666a737932685f54ff3eaa9008914087676a5a",
+  "title": "Bundeshaus v029 - building",
+  "asset": "building-meshopt-2a1a28c2281748aa.glb.gz",
+  "sourceSha256": "fdacc219e46d2e6cda112b39f3f460288ee7eca736712c0df084187aad37a771",
   "source": "Native BIMCraft model",
   "coordinates": {
     "units": "metres",
@@ -444,7 +444,7 @@
   ],
   "glb": {
     "bytes": 101983536,
-    "sha256": "67b88ecdbb126ee08d19d8909199a005fba17499c5f09a2f11a4482a7bde1101",
+    "sha256": "26ecc158f2469d158fc2f2dd87011ac645980a745f68b0f8f4417231d9fe74ea",
     "nodes": 9846,
     "meshNodes": 9846,
     "uniqueMeshes": 3906,
@@ -460,7 +460,7 @@
   },
   "optimization": {
     "originalAsset": "building.glb",
-    "originalSha256": "1673ab25013a21cdcad5e2b36a25761447823faf8faa0f038b9638116fab66b7",
+    "originalSha256": "9500e9be60f313942475c0d3601fa24ffbcba41babf2bae7a2b119ecc1fb6dd6",
     "recipe": {
       "codec": "meshoptimizer-1.2.0",
       "extension": "EXT_meshopt_compression",
@@ -476,6 +476,6 @@
     "bytes": 101983536,
     "deliveryEncoding": "gzip",
     "gzipBytes": 29560874,
-    "gzipSha256": "8cd3f5ae35eeeea21df3c4c50140671e3c762e0014e25c9c8e09a9e9ad7b500b"
+    "gzipSha256": "50045650c501405760671048187e3023c2f2e4d39fd8863d5e8a138c0ed0f2d9"
   }
 }

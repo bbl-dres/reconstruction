@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "bundeshaus-surroundings",
-  "title": "Bundeshaus v028 - surroundings",
-  "asset": "surroundings-meshopt-125251b4aa54c999.glb.gz",
-  "sourceSha256": "4178098692068593a3dcae6728666a737932685f54ff3eaa9008914087676a5a",
+  "title": "Bundeshaus v029 - surroundings",
+  "asset": "surroundings-meshopt-3d4712e815bee561.glb.gz",
+  "sourceSha256": "fdacc219e46d2e6cda112b39f3f460288ee7eca736712c0df084187aad37a771",
   "source": "Native BIMCraft model",
   "coordinates": {
     "units": "metres",
@@ -13,11 +13,11 @@
     "recentered": false
   },
   "statistics": {
-    "meshes": 1096,
-    "unique triangles": 240862,
-    "triangles": 250112,
-    "nodes": 1644,
-    "elements": 1080
+    "meshes": 1084,
+    "unique triangles": 240630,
+    "triangles": 247590,
+    "nodes": 1223,
+    "elements": 659
   },
   "imageMemoryMiB": 5.3,
   "images": [
@@ -37,16 +37,16 @@
     "Artworks without cleared rights are plain surfaces."
   ],
   "glb": {
-    "bytes": 17607440,
-    "sha256": "4e7650465c14e6b2beb4c7d0e7f38819256768d239bdac5c9b36511de9bb7495",
-    "nodes": 1644,
-    "meshNodes": 1644,
-    "uniqueMeshes": 1096,
-    "renderedPrimitives": 1644,
-    "trianglesAcrossInstances": 250112,
+    "bytes": 17100576,
+    "sha256": "67e441c8daca74938a0f5d6bf28ab14da08266a4ccb840610ce2c7ee3516e849",
+    "nodes": 1223,
+    "meshNodes": 1223,
+    "uniqueMeshes": 1084,
+    "renderedPrimitives": 1223,
+    "trianglesAcrossInstances": 247590,
     "materials": 23,
     "embeddedImages": 1,
-    "taggedMeshNodes": 1644,
+    "taggedMeshNodes": 1223,
     "dollhouseHiddenMeshNodes": 0,
     "extensionsUsed": [
       "EXT_meshopt_compression"
@@ -54,7 +54,7 @@
   },
   "optimization": {
     "originalAsset": "surroundings.glb",
-    "originalSha256": "d515e9f8b704948e5abfdefdf92b1f565e7694b22c78cea4ba16c91afb99ef2c",
+    "originalSha256": "688e5fe9abeebeae249094a4a1acd473b6034db9031849cc38863128781f6c91",
     "recipe": {
       "codec": "meshoptimizer-1.2.0",
       "extension": "EXT_meshopt_compression",
@@ -62,14 +62,14 @@
       "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
       "gzipLevel": 6
     },
-    "compressedViews": 522,
-    "verifiedViews": 3310,
+    "compressedViews": 520,
+    "verifiedViews": 3274,
     "lossless": true,
     "storageStrategy": "transfer-size",
-    "originalBytes": 18260820,
-    "bytes": 17607440,
+    "originalBytes": 17750132,
+    "bytes": 17100576,
     "deliveryEncoding": "gzip",
-    "gzipBytes": 5219790,
-    "gzipSha256": "47f2820dfffecd6ac58d5bb27594d9e3a9640f429b6e715715c1d7a76431096e"
+    "gzipBytes": 5175334,
+    "gzipSha256": "10b39333c43fa0c28230f609c9af0e67c119e48d774268d59a573210080c840f"
   }
 }

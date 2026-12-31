@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "bundeshaus-v028",
-      "label": "v028",
-      "version": 28,
-      "building": "./bundeshaus-v028/building-meshopt-c2fcb4d0da22dd2f.glb.gz",
-      "surroundings": "./bundeshaus-v028/surroundings-meshopt-125251b4aa54c999.glb.gz",
-      "metadata": "./bundeshaus-v028/viewer.json",
-      "sourceSha256": "4178098692068593a3dcae6728666a737932685f54ff3eaa9008914087676a5a",
+      "id": "bundeshaus-v029",
+      "label": "v029",
+      "version": 29,
+      "building": "./bundeshaus-v029/building-meshopt-2a1a28c2281748aa.glb.gz",
+      "surroundings": "./bundeshaus-v029/surroundings-meshopt-3d4712e815bee561.glb.gz",
+      "metadata": "./bundeshaus-v029/viewer.json",
+      "sourceSha256": "fdacc219e46d2e6cda112b39f3f460288ee7eca736712c0df084187aad37a771",
       "levels": [
         "all",
         "tp",
@@ -23,10 +23,10 @@
         "longitude": 7.4442295,
         "timeZone": "Europe/Zurich",
         "enuToModelDegrees": -6.9578,
-        "source": "bundeshaus-v028/model_georeference.json; ENU rotated into the model frame"
+        "source": "bundeshaus-v029/model_georeference.json; ENU rotated into the model frame"
       },
-      "bim": "./bundeshaus-v028/bim-eec3b72e4a2924c9.json",
-      "ifc": "./bundeshaus-v028/reference-264885bdab8cae1c.ifczip",
+      "bim": "./bundeshaus-v029/bim-68bf3bbd8d11494c.json",
+      "ifc": "./bundeshaus-v029/reference-45c4293ac32ba0ab.ifczip",
       "levelDefinitions": {
         "tp": {
           "label": "Tiefparterre",
@@ -61,5 +61,5 @@
       }
     }
   ],
-  "default": "bundeshaus-v028"
+  "default": "bundeshaus-v029"
 }

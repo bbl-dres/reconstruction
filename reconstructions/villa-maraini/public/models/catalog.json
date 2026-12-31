@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "villa-maraini-v015",
-      "label": "v015",
-      "version": 15,
-      "building": "./villa-maraini-v015/building-meshopt-f69494761590c315.glb.gz",
-      "surroundings": "./villa-maraini-v015/surroundings-meshopt-71dcfb3ab5d5e71b.glb.gz",
-      "metadata": "./villa-maraini-v015/viewer.json",
-      "sourceSha256": "6915ac4d2f57fd3addd64078bf278b431210068845cbd436ac772ef52a7d1084",
+      "id": "villa-maraini-v016",
+      "label": "v016",
+      "version": 16,
+      "building": "./villa-maraini-v016/building-meshopt-284e2509ec7793b6.glb.gz",
+      "surroundings": "./villa-maraini-v016/surroundings-meshopt-216bc08f1ecd22ef.glb.gz",
+      "metadata": "./villa-maraini-v016/viewer.json",
+      "sourceSha256": "6b220e2054abeb6f67e9cf295ca2aaf164080bcf95568a31bfbf44c7466b4da0",
       "levels": [
         "all",
         "p1",
@@ -23,16 +23,16 @@
         "pt2",
         "db"
       ],
-      "meshCount": 11611,
+      "meshCount": 11638,
       "location": {
         "latitude": 41.9063479,
         "longitude": 12.4876595,
         "timeZone": "Europe/Rome",
         "enuToModelDegrees": 51.821,
-        "source": "villa-maraini-v015/model_georeference.json; ENU rotated into the model frame, approximate"
+        "source": "villa-maraini-v016/model_georeference.json; ENU rotated into the model frame, approximate"
       },
-      "bim": "./villa-maraini-v015/bim-9273c9592b65a65e.json",
-      "ifc": "./villa-maraini-v015/reference-08a3911df7bcb210.ifczip",
+      "bim": "./villa-maraini-v016/bim-86512ce0ab9eaaef.json",
+      "ifc": "./villa-maraini-v016/reference-f3adb42489b335b2.ifczip",
       "levelDefinitions": {
         "p1": {
           "label": "Piano 1 · Interrato",
@@ -103,5 +103,5 @@
       }
     }
   ],
-  "default": "villa-maraini-v015"
+  "default": "villa-maraini-v016"
 }

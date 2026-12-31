@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "villa-maraini-v015-surroundings",
-  "title": "Villa Maraini v015 - surroundings",
-  "asset": "surroundings-meshopt-71dcfb3ab5d5e71b.glb.gz",
-  "sourceSha256": "6915ac4d2f57fd3addd64078bf278b431210068845cbd436ac772ef52a7d1084",
+  "id": "villa-maraini-v016-surroundings",
+  "title": "Villa Maraini v016 - surroundings",
+  "asset": "surroundings-meshopt-216bc08f1ecd22ef.glb.gz",
+  "sourceSha256": "6b220e2054abeb6f67e9cf295ca2aaf164080bcf95568a31bfbf44c7466b4da0",
   "source": "Native BIMCraft model",
   "coordinates": {
     "units": "metres",
@@ -25,7 +25,7 @@
   ],
   "glb": {
     "bytes": 22780,
-    "sha256": "ef4542db62c22811e4da484805c86c004b30d0ebb6e163085975ad7c8a9a5ddf",
+    "sha256": "fea1f48e97d6381b9472db14344370e8ca46008e8c4edd1be434f11eeb91b186",
     "nodes": 1,
     "meshNodes": 1,
     "uniqueMeshes": 1,
@@ -41,7 +41,7 @@
   },
   "optimization": {
     "originalAsset": "surroundings.glb",
-    "originalSha256": "0fc7d9d4fa4e05688176e2f46b10d8306eebe1a44c1a6c5f8f3512db442a5f20",
+    "originalSha256": "73949ed9fb3b85fb5e0fa6ec731280ff49da7b53ffdee165803c918f4cae0284",
     "recipe": {
       "codec": "meshoptimizer-1.2.0",
       "extension": "EXT_meshopt_compression",
@@ -57,6 +57,6 @@
     "bytes": 22780,
     "deliveryEncoding": "gzip",
     "gzipBytes": 1647,
-    "gzipSha256": "9e5b54bd96732ad338b486176d46e738438a50cf027ff54d359807238ef1ab72"
+    "gzipSha256": "550408a461ab1b9102ae59411b4150c98eeef29b04d0c02328e8b2c08224ca71"
   }
 }

@@ -63,7 +63,7 @@ async function start() {
   document.body.insertAdjacentHTML('afterbegin', markup);
   translate(document.body);
   setBuilding(building);
-  await import('./main.js?v=20261228-sun');
+  await import('./main.js?v=20261229-grey');
 }
 
 // In the visitor's language once the interface text has loaded, in English before.

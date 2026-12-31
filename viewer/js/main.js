@@ -11,7 +11,8 @@ import { materialsOf } from './scene-utils.js?v=1';
 import { createRenderMerge, nearestFirst } from './render-merge.js?v=merge-1';
 import { wirePanelTabs, wireDropdowns, wireSidebar, wireResponsiveLayout, wireLanguageMenu, closeDropdowns, dropdownOpen, openDropdown, setRangeDescription } from './interface.js?v=app-tools-3';
 import { t, formatNumber, onLanguageChange } from './i18n.js?v=i18n-2';
-import { createSurroundingsStyle } from './surroundings-style.js?v=alpha-1';
+import { createSurroundingsStyle } from './surroundings-style.js?v=scope-1';
+import { modelScope } from './model-scope.js?v=site-1';
 import { parseMetadata, describeElement } from './model-metadata.js?v=start-1';
 import { wirePicking, highlightElement, highlightElements } from './inspection.js?v=clip-4';
 import { parseBimRegistry, describeProduct } from './bim-registry.js?v=redesign-1';
@@ -111,6 +112,8 @@ const createBatching = async (root, meshes, signal) => {
 let visibilityRules = null;
 // The surroundings switch the visibility was last applied with: building site meshes follow it.
 let appliedSurroundings = null;
+// The grey of the site and neighbours that come in the building file (model-scope.js).
+let siteStyle = null;
 // Shadow programs are compiled before shadows are switched on (prepareShadows).
 let shadowPreparation = null;
 let shadowsPrepared = false;
@@ -410,6 +413,7 @@ async function loadModel() {
       triangles += (mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count) / 3;
       for (const material of materialsOf(mesh)) material.clipShadows = true;
     });
+    siteStyle = createSurroundingsStyle(pendingRoot, mesh => modelScope(mesh) !== 'building');
     for (const material of materials) if (!blendGlass(material)) singlePass(material);
     model = pendingRoot;
     state.meshes = meshes;
@@ -417,6 +421,7 @@ async function loadModel() {
     releaseImagesAfterUpload(materials);
     visibilityRules = createVisibilityRules(meshes, visibleInMode, activeLevels);
     buildingInstances = await createBatching(model, meshes, signal);
+    siteStyle.setMuted($('muted-surroundings').checked); // applyVisibility below hands it to the batches.
     $('model-stats').textContent = `${state.meshes.length} meshes · ${Math.round(triangles / 1000)}k triangles · ${activeModel.label}`;
     $('model-stats').hidden = !diagnostics;
     const linkRestored = restoreLink(link);
@@ -466,6 +471,7 @@ async function loadModel() {
     invalidate();
   } catch (error) {
     buildingInstances?.dispose(); buildingInstances = null;
+    disposeSiteStyle();
     disposeAsset(pendingRoot);
     if (!assetAbort.signal.aborted) showError(error);
   }
@@ -638,6 +644,11 @@ function loadSurroundings(onProgress = () => {}) {
     // Respect the current checkbox and mode even if they changed during loading.
     if (!signal.aborted) refreshSurroundings();
   });
+}
+
+function disposeSiteStyle() {
+  siteStyle?.setMuted(false);
+  siteStyle?.dispose(); siteStyle = null;
 }
 
 function disposeSurroundings() {
@@ -1048,7 +1059,7 @@ function prepareCut() {
 // Every material the scene may draw with: the assets', Floor plan's uncut copies, the muted
 // surroundings and the render batches' copies.
 function allMaterials() {
-  return [...state.materials, ...uncutMaterials.values(), ...surroundings.materials,
+  return [...state.materials, ...uncutMaterials.values(), ...(siteStyle?.materials || []), ...surroundings.materials,
     ...(buildingInstances?.materials || []), ...(surroundings.instances?.materials || [])];
 }
 
@@ -1851,6 +1862,8 @@ function wireControls() {
     storePreference('muted-surroundings', muted);
     surroundings.style?.setMuted(muted);
     surroundings.instances?.sync();
+    siteStyle?.setMuted(muted);
+    buildingInstances?.sync();
     refreshSurroundings();
     renderer.shadowMap.needsUpdate = true;
     invalidate();
@@ -1931,7 +1944,7 @@ function wireControls() {
       assetAbort.abort(); collisionAbort.abort(); frameLoop.stop();
       clearHighlight?.();
       buildingInstances?.dispose();
-      disposeSurroundings();
+      disposeSurroundings(); disposeSiteStyle();
       disposeAsset(model); disposeAsset(daylight?.sky);
       for (const material of uncutMaterials.values()) material.dispose();
       environmentTarget?.dispose(); sun.shadow.map?.dispose();

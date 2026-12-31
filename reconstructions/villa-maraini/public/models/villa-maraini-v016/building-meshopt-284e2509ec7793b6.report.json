@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "villa-maraini-v015-building",
-  "title": "Villa Maraini v015 - building",
-  "asset": "building-meshopt-f69494761590c315.glb.gz",
-  "sourceSha256": "6915ac4d2f57fd3addd64078bf278b431210068845cbd436ac772ef52a7d1084",
+  "id": "villa-maraini-v016-building",
+  "title": "Villa Maraini v016 - building",
+  "asset": "building-meshopt-284e2509ec7793b6.glb.gz",
+  "sourceSha256": "6b220e2054abeb6f67e9cf295ca2aaf164080bcf95568a31bfbf44c7466b4da0",
   "source": "Native BIMCraft model",
   "coordinates": {
     "units": "metres",
@@ -13,13 +13,13 @@
     "recentered": false
   },
   "statistics": {
-    "meshes": 5458,
-    "unique triangles": 610290,
-    "triangles": 1195876,
-    "nodes": 11611,
-    "elements": 6800
+    "meshes": 5484,
+    "unique triangles": 614551,
+    "triangles": 1197305,
+    "nodes": 11638,
+    "elements": 6824
   },
-  "imageMemoryMiB": 227.1,
+  "imageMemoryMiB": 222.9,
   "images": [
     {
       "size": [
@@ -1080,7 +1080,7 @@
     {
       "size": [
         480,
-        267
+        250
       ]
     },
     {
@@ -1427,91 +1427,7 @@
     },
     {
       "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
         248,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
-        264
-      ]
-    },
-    {
-      "size": [
-        220,
         264
       ]
     }
@@ -1522,16 +1438,16 @@
     "Villa, Portineria, Dependance, gate, garden and the surroundings within a square of 160 m."
   ],
   "glb": {
-    "bytes": 54598656,
-    "sha256": "d2e977c1ebd03c9b9aa86bc56d4b066fed0fcd046c713ac8a93bcad730ae6030",
-    "nodes": 11611,
-    "meshNodes": 11611,
-    "uniqueMeshes": 5458,
-    "renderedPrimitives": 11611,
-    "trianglesAcrossInstances": 1195876,
+    "bytes": 54768808,
+    "sha256": "af7dae92ab5bc861d36fb7519788734386c10e4e189aa2b61c09f1706da8da6f",
+    "nodes": 11638,
+    "meshNodes": 11638,
+    "uniqueMeshes": 5484,
+    "renderedPrimitives": 11638,
+    "trianglesAcrossInstances": 1197305,
     "materials": 447,
-    "embeddedImages": 249,
-    "taggedMeshNodes": 11611,
+    "embeddedImages": 235,
+    "taggedMeshNodes": 11638,
     "dollhouseHiddenMeshNodes": 0,
     "extensionsUsed": [
       "EXT_meshopt_compression"
@@ -1539,7 +1455,7 @@
   },
   "optimization": {
     "originalAsset": "building.glb",
-    "originalSha256": "9df0fa8d1c0f3f8776b7bb5f632912ca2792cf88013c33393574dd9e297df59e",
+    "originalSha256": "39608b90c59ab401610d1523fb52bb4533db76e7f1203e629b722ef26f48b274",
     "recipe": {
       "codec": "meshoptimizer-1.2.0",
       "extension": "EXT_meshopt_compression",
@@ -1547,14 +1463,14 @@
       "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
       "gzipLevel": 6
     },
-    "compressedViews": 2306,
-    "verifiedViews": 19032,
+    "compressedViews": 2333,
+    "verifiedViews": 19098,
     "lossless": true,
     "storageStrategy": "transfer-size",
-    "originalBytes": 58174884,
-    "bytes": 54598656,
+    "originalBytes": 58389696,
+    "bytes": 54768808,
     "deliveryEncoding": "gzip",
-    "gzipBytes": 16598440,
-    "gzipSha256": "72dd2883204ce4a76a7a79983c9d24f55d8192bb0202810b09d8e79dd91e3ff4"
+    "gzipBytes": 16602222,
+    "gzipSha256": "60dc8b471dfd3641e3fabf35396d3964efe7d45f9e62572a5c03d06b920aed4e"
   }
 }

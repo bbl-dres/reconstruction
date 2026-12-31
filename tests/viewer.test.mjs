@@ -23,6 +23,7 @@ const { createCollisionWorld, Walker } = await import('../viewer/js/walking.js')
 const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
 const { captureView, restoreView, navigateView } = await import('../viewer/js/view-navigation.js');
 const { createSurroundingsStyle } = await import('../viewer/js/surroundings-style.js');
+const { modelScope } = await import('../viewer/js/model-scope.js');
 const { parseMetadata, describeElement } = await import('../viewer/js/model-metadata.js');
 const { pickElement, highlightElement } = await import('../viewer/js/inspection.js');
 const { parseCatalog, chooseModel } = await import('../viewer/js/model-catalog.js');
@@ -264,6 +265,47 @@ test('muted surroundings restore exact original materials, colors and textures',
   assert.equal(single.material, original);
   assert.equal(grouped.material, originalArray);
   assert.equal(single.material.map, texture);
+});
+
+test('the grey also reaches the site and neighbours delivered in the building file', () => {
+  const material = new THREE.MeshStandardMaterial({ color: 0x984325 });
+  const root = new THREE.Group();
+  const [wall, garden, neighbour] = ['building', 'site', 'surroundings'].map(scope => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(), material);
+    mesh.userData.viewer_model_scope = scope; root.add(mesh);
+    return mesh;
+  });
+  const style = createSurroundingsStyle(root, mesh => modelScope(mesh) !== 'building');
+  style.setMuted(true);
+  assert.equal(wall.material, material, 'the building keeps its material');
+  assert.notEqual(garden.material, material);
+  assert.equal(neighbour.material, garden.material);
+  style.setMuted(false);
+  assert.ok([wall, garden, neighbour].every(mesh => mesh.material === material));
+  style.dispose();
+});
+
+test('muted leaves keep their outline and lose their colours', () => {
+  const pixels = new Uint8ClampedArray([10, 200, 30, 0, 10, 200, 30, 255]);
+  const picture = { width: 2, height: 1 };
+  const context = { drawImage() {}, getImageData: () => ({ data: pixels }), putImageData() {} };
+  const before = globalThis.document;
+  globalThis.document = { createElement: () => ({ getContext: () => context }) };
+  try {
+    const map = Object.assign(new THREE.Texture(picture), { flipY: false, wrapS: THREE.RepeatWrapping });
+    const leaf = new THREE.MeshStandardMaterial({ map, alphaTest: 0.5, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(), leaf);
+    const style = createSurroundingsStyle(new THREE.Group().add(mesh));
+    style.setMuted(true);
+    assert.equal(mesh.material.map, null);
+    assert.equal(mesh.material.alphaTest, 0.5);
+    assert.equal(mesh.material.alphaMap.wrapS, THREE.RepeatWrapping);
+    assert.equal(mesh.material.alphaMap.flipY, false);
+    assert.deepEqual([...pixels], [0, 0, 0, 255, 255, 255, 255, 255], 'alpha in the green channel');
+    style.setMuted(false);
+    assert.equal(mesh.material, leaf);
+    style.dispose();
+  } finally { globalThis.document = before; }
 });
 
 test('metadata rejects ambiguous cameras and properties without inference evidence', () => {

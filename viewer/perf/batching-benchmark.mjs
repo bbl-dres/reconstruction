@@ -13,7 +13,7 @@ import { loadGLB, prepareStaticModel } from '../js/asset-loader.js?v=release-1';
 import { createRenderInstances } from '../js/render-instances.js?v=merge-1';
 import { createRenderMerge } from '../js/render-merge.js?v=merge-1';
 import { buildingPolicyURL } from './building-policy.mjs';
-import { createSurroundingsStyle } from '../js/surroundings-style.js?v=alpha-1';
+import { createSurroundingsStyle } from '../js/surroundings-style.js?v=scope-1';
 import { STUDIO, studioSunDirection, applyStudioLights, createSkyEnvironment } from '../js/lighting.js?v=sky-ibl-1';
 import { fitDistance } from '../js/view-navigation.js?v=near-1';
 import { visibleModelScope } from '../js/model-scope.js?v=site-1';
