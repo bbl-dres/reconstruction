@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "modelId": "landesmuseum-zuerich-v004",
+  "coordinates": "gltf-y-up-meters",
+  "views": [
+    {
+      "id": "museum",
+      "title": "Museum from the Limmat side",
+      "description": "The building of 1898 with forecourt, gate tower, courtyard and great hall; on the right the extension of 2016.",
+      "start": true,
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          174,
+          104,
+          -14
+        ],
+        "target": [
+          25,
+          -3,
+          -30
+        ]
+      }
+    },
+    {
+      "id": "great-hall-front",
+      "title": "Street front with the great hall",
+      "description": "The front towards the main station, with the great hall between its four stair turrets.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -26,
+          22,
+          64
+        ],
+        "target": [
+          3,
+          10,
+          6
+        ]
+      }
+    },
+    {
+      "id": "sihl-side",
+      "title": "Sihl side",
+      "description": "The west wing with round tower, chapel gable, cloister and oriel towards the river Sihl.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -104,
+          50,
+          34
+        ],
+        "target": [
+          -50,
+          5,
+          -22
+        ]
+      }
+    },
+    {
+      "id": "extension-park",
+      "title": "Extension from the park",
+      "description": "The folded concrete building of 2016 between the park and the old building.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          18,
+          38,
+          -172
+        ],
+        "target": [
+          22,
+          8,
+          -82
+        ]
+      }
+    },
+    {
+      "id": "surroundings",
+      "title": "The wider surroundings",
+      "description": "The museum between the main station and the rivers Sihl and Limmat, cut to a square of 250 m. Neighbouring buildings are simple volumes.",
+      "camera": {
+        "mode": "orbit",
+        "frame": "site"
+      }
+    },
+    {
+      "id": "cut-ground-floor",
+      "title": "Cutaway: ground floor",
+      "description": "Entrance and foyer, shop, hall of columns, west wing rooms and the two auditoria of the extension. Blank rooms are not public.",
+      "camera": {
+        "mode": "dollhouse",
+        "level": "eg",
+        "position": [
+          104,
+          102,
+          -169
+        ],
+        "target": [
+          19,
+          2,
+          -46
+        ]
+      }
+    },
+    {
+      "id": "cut-first-floor",
+      "title": "Cutaway: first floor",
+      "description": "Great hall, west wing rooms and school wing; in the extension the library and exhibition halls, whose floors lie up to 1.25 m higher.",
+      "camera": {
+        "mode": "dollhouse",
+        "level": "og1",
+        "position": [
+          104,
+          108,
+          -169
+        ],
+        "target": [
+          19,
+          8,
+          -46
+        ]
+      }
+    },
+    {
+      "id": "cut-second-floor",
+      "title": "Cutaway: second floor",
+      "description": "The exhibition hall of the extension, the family exhibition in the west wing and the tourism exhibition in the pavilion. Blank rooms are not public.",
+      "camera": {
+        "mode": "dollhouse",
+        "level": "og2",
+        "position": [
+          104,
+          113,
+          -169
+        ],
+        "target": [
+          19,
+          13,
+          -46
+        ]
+      }
+    },
+    {
+      "id": "cut-basement",
+      "title": "Cutaway: basement",
+      "description": "Cloakroom with its stair from the foyer, textile room and the lower room of the extension. Blank rooms are not public.",
+      "camera": {
+        "mode": "dollhouse",
+        "level": "ug",
+        "position": [
+          104,
+          98,
+          -169
+        ],
+        "target": [
+          19,
+          -2,
+          -46
+        ]
+      }
+    },
+    {
+      "id": "plan-ground-floor",
+      "title": "Floor plan: ground floor",
+      "description": "Plan of the ground floor, cut 2.6 m above the floor of the station wing, so that the higher floors of the west wing are cut too.",
+      "camera": {
+        "mode": "plan",
+        "level": "eg",
+        "frame": "level"
+      }
+    },
+    {
+      "id": "plan-first-floor",
+      "title": "Floor plan: first floor",
+      "description": "Plan of the first floor of the old building and the extension.",
+      "camera": {
+        "mode": "plan",
+        "level": "og1",
+        "frame": "level"
+      }
+    }
+  ],
+  "pointsOfInterest": [
+    {
+      "id": "forecourt",
+      "title": "In the forecourt",
+      "description": "Forecourt with the gate tower of 1898. The museum entrance lies in the curved front on the right. Sources: published plans, photographs and the city's 3D model.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          78,
+          1.562,
+          -11
+        ],
+        "target": [
+          50,
+          8,
+          -28
+        ]
+      }
+    },
+    {
+      "id": "courtyard",
+      "title": "In the courtyard",
+      "description": "The courtyard between the old building and the extension, with the north side of the great hall. Sources: published plans, a panorama and photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          12,
+          0.599,
+          -47
+        ],
+        "target": [
+          2,
+          12,
+          -9
+        ]
+      }
+    },
+    {
+      "id": "passage",
+      "title": "Under the extension",
+      "description": "The extension bridges the way from the park to the courtyard. Its underside is folded. Sources: published plans and sections, the city's 3D model; the folds are fitted to three plan cuts.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          24,
+          -0.422,
+          -92
+        ],
+        "target": [
+          18,
+          4,
+          -66
+        ]
+      }
+    },
+    {
+      "id": "entrance-foyer",
+      "title": "Entrance foyer",
+      "description": "Curved ticket and information counter in the round bay, between two columns with a ring beam. Three glazed doors lead back to the entrance hall. Sources: published plans and photographs; heights scaled.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          57.6,
+          2.2,
+          -45.4
+        ],
+        "target": [
+          53.8,
+          1.6,
+          -52.3
+        ]
+      }
+    },
+    {
+      "id": "foyer-stair",
+      "title": "Stair to the cloakroom",
+      "description": "The stair from the foyer down to the cloakroom, between two carved stone parapets. The carving is simplified. Sources: published plans, accessibility guide and photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          68.6,
+          2.2,
+          -54.0
+        ],
+        "target": [
+          63.5,
+          -0.8,
+          -49.6
+        ]
+      }
+    },
+    {
+      "id": "bistro",
+      "title": "Foyer and bistro",
+      "description": "The foyer in the former school of applied arts, with bar, benches and tables. Sources: published plans and photographs; furniture simplified.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          72.7,
+          2.2,
+          -56.5
+        ],
+        "target": [
+          77.3,
+          2.6,
+          -44.8
+        ]
+      }
+    },
+    {
+      "id": "hall-of-columns",
+      "title": "Hall of columns",
+      "description": "Ground floor below the great hall, with twelve columns, terrazzo floor and board-marked concrete vaults of 2008. The exhibition walls are not modelled. Sources: published plans and section, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -21,
+          1.6,
+          4.2
+        ],
+        "target": [
+          -6,
+          2.6,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "great-hall",
+      "title": "Great hall (Ruhmeshalle)",
+      "description": "The hall on the first floor under star vaults. The paintings on the end walls are not modelled; the exhibition display is simplified. Sources: published plans and section, photographs, a plate of about 1900 for the vault ribs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          21.5,
+          7.655,
+          0.3
+        ],
+        "target": [
+          -5,
+          12.4,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": "lower-chapel",
+      "title": "Lower chapel",
+      "description": "Chapel room of the west wing with a net vault. Sources: published plans and photographs; heights scaled.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -43.4,
+          1.6,
+          -22.0
+        ],
+        "target": [
+          -36,
+          2.4,
+          -25.2
+        ]
+      }
+    },
+    {
+      "id": "cloister",
+      "title": "Cloister",
+      "description": "Passage with tracery windows towards the Sihl and a painted timber ceiling. Sources: published plans and photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -47.0,
+          3.6,
+          -39.4
+        ],
+        "target": [
+          -47.7,
+          3.8,
+          -30
+        ]
+      }
+    },
+    {
+      "id": "mellingen-room",
+      "title": "Mellingen room",
+      "description": "Council chamber from Mellingen with timber lining and beam ceiling. Sources: publications of the museum and photographs; height scaled.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -53.5,
+          3.6,
+          -21.9
+        ],
+        "target": [
+          -61.2,
+          3.6,
+          -25.0
+        ]
+      }
+    },
+    {
+      "id": "fraumuenster-room",
+      "title": "Fraumünster reception room",
+      "description": "Room from the Fraumünster abbey with carved ceiling and tiled stove. Sources: publications of the museum and photographs; carving simplified.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -44.0,
+          3.6,
+          -47.0
+        ],
+        "target": [
+          -38,
+          3.4,
+          -50.3
+        ]
+      }
+    },
+    {
+      "id": "light-court",
+      "title": "Light court of the west wing",
+      "description": "The well with the stair from the first floor to the family exhibition, open up to the roof since the restoration of the west wing. Sources: published plans, photographs; heights measured on the stair, roof lining assumed.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -47.0,
+          7.8,
+          -33.8
+        ],
+        "target": [
+          -50.8,
+          8.6,
+          -29.8
+        ]
+      }
+    },
+    {
+      "id": "family-exhibition",
+      "title": "Family exhibition: octagonal opening",
+      "description": "Gallery above the first-floor lobby, with a timber balustrade round the octagonal opening and light from the roof lantern. The exhibition itself is not modelled. Sources: published plans, a guide of 1908 and photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -48.9,
+          12.0,
+          -20.1
+        ],
+        "target": [
+          -48.9,
+          11.2,
+          -27.5
+        ]
+      }
+    },
+    {
+      "id": "cascade-stair",
+      "title": "Cascade stair",
+      "description": "The long stair of the extension leads in one line from the ground floor to the exhibition hall on the second floor. Sources: published plans and section, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          41.5,
+          3.94,
+          -84.7
+        ],
+        "target": [
+          31,
+          6.4,
+          -78.5
+        ]
+      }
+    },
+    {
+      "id": "exhibition-hall",
+      "title": "Exhibition hall in the extension",
+      "description": "The west end of the large hall under the folded roof, with round rooflights. The exhibition display is simplified. Sources: published plans and section, the city's roof model, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          3.5,
+          13.3,
+          -65.7
+        ],
+        "target": [
+          -8,
+          14.2,
+          -67.2
+        ]
+      }
+    },
+    {
+      "id": "library",
+      "title": "Museum library",
+      "description": "Reading room on the first floor of the extension, with a terrace behind the glazed screen. Sources: published plans; furniture simplified.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          44.5,
+          8.9,
+          -103.8
+        ],
+        "target": [
+          54.0,
+          8.4,
+          -99.5
+        ]
+      }
+    }
+  ],
+  "objects": []
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "landesmuseum-zuerich-v004-surroundings",
+  "title": "Landesmuseum Zürich v004 - surroundings",
+  "asset": "surroundings-meshopt-d533d3b7d07919dc.glb.gz",
+  "sourceSha256": "0ce508e8db16c45b060478e5abb0363c4b9739124035d19707fd78f4d565760e",
+  "source": "Native BIMCraft model",
+  "exportedWith": {
+    "name": "tools/bimcraft/web_bimcraft",
+    "version": "1.4.15",
+    "sha256": "1a92f0952aa15906699244d7539e42bfdb16ac33073fa57a1386c08781078d71",
+    "materialsSha256": "c9e8c049d295b19fec3fd4f8fda145d576cddcb24a4159ce1960817a9c94803a"
+  },
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 23,
+    "unique triangles": 2422,
+    "triangles": 4798,
+    "nodes": 83
+  },
+  "imageMemoryMiB": 3.2,
+  "images": [
+    {
+      "size": [
+        768,
+        480
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    }
+  ],
+  "notes": [
+    "3D model of the existing building from published plans and sections, photographs and open survey data; not a survey, not as-built.",
+    "Rooms that are not public can be entered; they are blank and carry no name.",
+    "Neighbouring buildings and the edge of the main station. Heights: © swisstopo and City of Zurich (CC0). Outlines: cadastre, © Canton of Zurich."
+  ],
+  "glb": {
+    "bytes": 295268,
+    "sha256": "2133570aa4df3312f1d4d1b403ad3fde51c10b5af77d8a00cb92bcbf6bf9d52e",
+    "nodes": 83,
+    "meshNodes": 83,
+    "uniqueMeshes": 23,
+    "renderedPrimitives": 83,
+    "trianglesAcrossInstances": 4798,
+    "materials": 11,
+    "embeddedImages": 2,
+    "taggedMeshNodes": 83,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "surroundings.glb",
+    "originalSha256": "3a0659e3fb254cfca920eefead29deba8635f44d93c5fb4778ea95b3982f1e7c",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 6,
+    "verifiedViews": 73,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 301432,
+    "bytes": 295268,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 143643,
+    "gzipSha256": "71f536c8c51acd190a8bccf0b8a1d22198415219d6f16607bda45d4eaf4cf1bd"
+  }
+}

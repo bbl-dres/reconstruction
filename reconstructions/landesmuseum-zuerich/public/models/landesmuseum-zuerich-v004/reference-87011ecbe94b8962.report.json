@@ -1,0 +1,49 @@
+{
+  "schema": "IFC4 ADD2 TC1 / 4.0.2.1",
+  "tool": "0.9.0",
+  "scope": "registered",
+  "sourceSha256": "0ce508e8db16c45b060478e5abb0363c4b9739124035d19707fd78f4d565760e",
+  "registrySha256": "4fe7403b478a73ca2d715c4086eac7a1266640272aa74c71bfefbeca74b308b6",
+  "glbSha256": "cd35173afad2498d09ea84e35918c8bd6f9e3107938cdb69490a73dda6823727",
+  "ifcSha256": "dba404caa1f1cb2b0dc48874272a9e1f71612ade84b7461b1ff72b9e352e447b",
+  "ifcBytes": 123321370,
+  "products": 9763,
+  "types": 5291,
+  "mappedRepresentations": 5291,
+  "sourceComponents": 15651,
+  "exportedComponents": 15646,
+  "openingRelationships": 1037,
+  "spatialReferences": 387,
+  "schemaValidation": "PASS",
+  "geometryProductsChecked": 9763,
+  "maximumBoundsErrorM": 2.2203587519697976e-06,
+  "geometryErrors": [],
+  "receivingApplicationValidation": "NOT PERFORMED; receiving application unspecified",
+  "textures": "Material colors/transparency only. Keep GLB for PBR textures.",
+  "mapConversion": "Emitted from the project block of the BIM data.",
+  "elapsedSeconds": 53.21297840005718,
+  "geometryBackend": "IfcOpenShell cgal-simple; default opening handling",
+  "openingSubtractionCheck": "Source walls retain authored apertures. Opening entities have placement, exact profile/depth evidence and host/filling relationships but no second subtractive Body; not parametric voids.",
+  "typeGeometryValidation": {
+    "productsChecked": 9763,
+    "typesChecked": 5291,
+    "maximumLocalVertexDifferenceM": 2.5325361797251533e-06,
+    "toleranceM": 1e-05
+  },
+  "requirementsMapping": {
+    "requirements": "0.4.0",
+    "buildings": 2,
+    "spaces": 379,
+    "referencePoints": 6,
+    "classificationReferences": 242,
+    "materials": 206,
+    "mapConversion": 1,
+    "mapConversionLeftOut": "",
+    "objectsWithUnknownValues": 113,
+    "doorsWithoutDirection": [
+      "landesmuseum-zuerich-eg-ext-door-library"
+    ]
+  },
+  "ifczipSha256": "87011ecbe94b8962528134a5aec5e544c8db508a746f01e4f6599e28a5205f1c",
+  "ifczipBytes": 17960791
+}
