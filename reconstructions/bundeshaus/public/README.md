@@ -18,7 +18,7 @@ The current version is the one folder in `models/`:
 
 `models/catalog.json` names the published version, `models/compression.json` records the file sizes. `building.json` and `about.html` configure the viewer. `profiles/` and `policy/` belong to older versions; the tests and the older Blender importer still use them.
 
-Rooms that are not open to visitors are blank rooms called "Not public", in the web model and in the IFC file.
+Rooms that are not open to visitors are blank rooms called "Not public", in the web model and in the IFC file. Exception: rooms that a published plan and published photographs show, such as the third floor.
 
 **Data credits** (they apply to every file here, also when it is passed on alone)
 

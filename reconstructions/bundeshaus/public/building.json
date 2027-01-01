@@ -207,6 +207,34 @@
         1.4,
         27.5
       ]
+    },
+    "side-corridor": {
+      "label": "Side corridor, third floor",
+      "description": "Corridor with a sloping glass roof beside the domed hall, conversion of 2006 to 2008. Sources: floor plan published in 2008 and photographs.",
+      "position": [
+        16.6,
+        16.06,
+        5.6
+      ],
+      "target": [
+        15.3,
+        18.4,
+        -5
+      ]
+    },
+    "curved-room": {
+      "label": "Curved room in the south, third floor",
+      "description": "Work places under the ring of glass behind the parapet of the south front. Sources: floor plan published in 2008 and photographs.",
+      "position": [
+        12.8,
+        16.8,
+        31.8
+      ],
+      "target": [
+        2,
+        18.2,
+        37
+      ]
     }
   },
   "pipeline": {
