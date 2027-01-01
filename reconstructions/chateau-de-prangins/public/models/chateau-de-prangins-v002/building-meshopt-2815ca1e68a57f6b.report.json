@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "id": "chateau-de-prangins-v002-building",
+  "title": "Château de Prangins v002 - building",
+  "asset": "building-meshopt-2815ca1e68a57f6b.glb.gz",
+  "sourceSha256": "2690051917fda2e1ad0d7da8a50c2ec6a7117c7cfb185e084c93993970c71236",
+  "source": "Native BIMCraft model",
+  "exportedWith": {
+    "name": "tools/bimcraft/web_bimcraft",
+    "version": "1.4.14",
+    "sha256": "2a489cc8e4480cbbccabc602edca8ed52217cb0c7096ddac0ffab935c4c9e8cd",
+    "materialsSha256": "c9e8c049d295b19fec3fd4f8fda145d576cddcb24a4159ce1960817a9c94803a"
+  },
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 5170,
+    "unique triangles": 809327,
+    "triangles": 1147984,
+    "nodes": 8922,
+    "elements": 4888
+  },
+  "imageMemoryMiB": 56.8,
+  "images": [
+    {
+      "size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "size": [
+        1360,
+        1335
+      ]
+    },
+    {
+      "size": [
+        512,
+        1097
+      ]
+    },
+    {
+      "size": [
+        768,
+        798
+      ]
+    },
+    {
+      "size": [
+        1097,
+        512
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        256,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        307
+      ]
+    },
+    {
+      "size": [
+        512,
+        320
+      ]
+    },
+    {
+      "size": [
+        512,
+        399
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        1248,
+        957
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        768
+      ]
+    }
+  ],
+  "notes": [
+    "3D model of the existing building from drawings, photographs and open survey data; not a survey, not as-built.",
+    "Rooms that are not public can be entered; they are blank and carry no name.",
+    "The château with its rooms and roofs, the outbuildings, court, terraces and kitchen garden."
+  ],
+  "glb": {
+    "bytes": 50532472,
+    "sha256": "6e56bfd98e81060c3ff23f2e4c4177d3f115eb96dc2703f9ca55ffc5cbe7482b",
+    "nodes": 8922,
+    "meshNodes": 8922,
+    "uniqueMeshes": 5170,
+    "renderedPrimitives": 8922,
+    "trianglesAcrossInstances": 1147984,
+    "materials": 270,
+    "embeddedImages": 23,
+    "taggedMeshNodes": 8922,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "building.glb",
+    "originalSha256": "b78e81019382d51a814e0f9745011024460c31feeabbe8eb6c37f1ea837200b4",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 3058,
+    "verifiedViews": 16386,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 54229196,
+    "bytes": 50532472,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 10422081,
+    "gzipSha256": "50e197572c3c84225dbd22a6df85305389b0eee0128b968a3b1f56f23015048f"
+  }
+}
