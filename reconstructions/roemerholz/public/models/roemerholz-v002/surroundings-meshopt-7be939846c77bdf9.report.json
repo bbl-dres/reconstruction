@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "roemerholz-v002-surroundings",
+  "title": "Römerholz v002 - surroundings",
+  "asset": "surroundings-meshopt-7be939846c77bdf9.glb.gz",
+  "sourceSha256": "84437cc1a5060b50ce992c87bbb0550bdc92d21352e397b4df2759341e7e2fc6",
+  "source": "Native BIMCraft model",
+  "exportedWith": {
+    "name": "tools/bimcraft/web_bimcraft",
+    "version": "1.4.14",
+    "sha256": "bf92c0c93476f169e3ce6dc245ea2cb12dab5a55773d1c41a0fd6e04d98fc938",
+    "materialsSha256": "c9e8c049d295b19fec3fd4f8fda145d576cddcb24a4159ce1960817a9c94803a"
+  },
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 293,
+    "unique triangles": 31555,
+    "triangles": 84083,
+    "nodes": 728
+  },
+  "imageMemoryMiB": 27.3,
+  "images": [
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        396,
+        422
+      ]
+    }
+  ],
+  "notes": [
+    "3D model of the existing building from drawings, surveys and photographs; not a survey, not as-built.",
+    "Rooms that are not public can be entered; they are blank and carry no name.",
+    "Neighbourhood: ground, buildings and trees around the property, within a square of 225 m."
+  ],
+  "glb": {
+    "bytes": 4433792,
+    "sha256": "f6dd69e33656b50755f353cad11d9629ca3c84b9bb49d943ff6da04c12d51450",
+    "nodes": 728,
+    "meshNodes": 728,
+    "uniqueMeshes": 293,
+    "renderedPrimitives": 728,
+    "trianglesAcrossInstances": 84083,
+    "materials": 26,
+    "embeddedImages": 14,
+    "taggedMeshNodes": 728,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "surroundings.glb",
+    "originalSha256": "f9169bddacad6ebdfc83f22152dcffbabe83d1fec35a47480f96c81706e849fe",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 321,
+    "verifiedViews": 1147,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 4633544,
+    "bytes": 4433792,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 2226929,
+    "gzipSha256": "58ce06960d7480651f2e147a0a9bf66553db680482a427cbd01c3150a2017c4d"
+  }
+}
