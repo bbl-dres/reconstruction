@@ -85,6 +85,7 @@ Every visible object in the GLB carries these values (glTF node extras).
 | `viewer_environment` | `interior`, `exterior`, `boundary` or `unknown` |
 | `viewer_role` | How it is treated: `exterior-wall`, `interior-wall`, `floor`, `ceiling`, `roof`, `door`, `window`, `stair`, `furniture`, `decoration`, `terrain`, `context` or `collision` |
 | `viewer_cutaway_role` | `enclosure`, `overhead` or `interior` ([Dollhouse](#dollhouse)) |
+| `viewer_covered` | `true` for a ceiling with a floor above it ([Dollhouse](#dollhouse)); otherwise left out |
 | `viewer_dollhouse_hidden` | Hides a single object in Dollhouse; normally `false`, use the role above instead |
 | `viewer_element_id`, `viewer_parent_id` | Product the part belongs to |
 | `viewer_host_id`, `viewer_wall_id` | Wall or element it sits in, where known |
@@ -103,15 +104,24 @@ Every visible object in the GLB carries these values (glTF node extras).
 
 ### Dollhouse
 
+Dollhouse takes away only what stands between the viewer and the rooms. Four rules:
+
+1. **The outer shell goes:** outer walls, their windows and doors, and all cladding, lining, mouldings, curtains and pictures on them, outside and inside.
+2. **What blocks the view goes:** furniture higher than 1.6 m that stands along an outer wall, for example a cupboard, of which one would see only the back.
+3. **The lid goes:** the roof, and the ceiling, vault and hanging lamps over the level that one looks into. With all levels shown, that is the uppermost ceiling only; a ceiling with a floor above it stays.
+4. **Everything else stays:** inner walls at any height, with their doors, windows, panelling and ornaments; floors, stairs, columns, sculptures and furniture. A sculpture shows with the storey of its pedestal, also when it reaches into the next one.
+
 | `viewer_cutaway_role` | Use it for | In Dollhouse | In the other views when one storey is chosen |
 |---|---|---|---|
-| `enclosure` | Outer walls, windows and outer doors, and everything fixed to them: lining, mouldings, curtains, pictures | hidden | shown |
-| `overhead` | Roofs, ceilings, vaults, glass covers | hidden | hidden |
-| `interior` | Floors, inner walls, stairs, furniture | shown | shown |
+| `enclosure` | Rules 1 and 2 | hidden | shown |
+| `overhead` | Rule 3: roofs, ceilings, vaults, glass covers | hidden; with `viewer_covered: true` shown while all levels are shown | hidden |
+| `interior` | Rule 4 | shown | shown |
+
+What is an outer wall follows from its place, not from its name: it has a room on one side and the open air on the other. A wall with rooms on both sides is an inner wall, also when its family is called an exterior wall. The export script measures this (`envelope.py`).
 
 Terrain, garden and surroundings also get `enclosure`, so that Dollhouse shows only the building.
 
-Horizontal floors stay, outer walls and their linings go. Correct the value in the model, never with a special rule in the viewer. Check every storey and all storeys together.
+Correct a wrong value in the model or in `web_config.json`, never with a special rule in the viewer. Check every storey and all storeys together.
 
 ### Walking
 

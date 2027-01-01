@@ -59,7 +59,7 @@ It is not a survey, an as-built record, or a design or construction model. It sa
 | **Tolerance** | How far the real part may be from the model, right in 95 of 100 cases |
 | **Cadastral survey** | The official map of land parcels and building outlines |
 | **IFC, GLB** | Open file format for building models; 3D file for the web viewer |
-| **Dollhouse** | View without roof, ceilings and exterior walls |
+| **Dollhouse** | View without roof, top ceiling and exterior walls |
 
 ## 2. Ten rules
 
@@ -540,10 +540,10 @@ One material list per building. Packages take from it and add no near-equal vers
 Each part needs the right storey, room and role, for example floor or door. All fields and values: [delivery guide](delivery-guide.md#4-storeys-dollhouse-and-walking).
 
 - **Exterior** shows everything; garden and surroundings are grey at first. Judge garden colours with grey switched off.
-- **Dollhouse** hides roof, ceilings and exterior walls. Mark everything fixed to an exterior wall as part of the outer shell: linings, curtains, pictures, downpipes. Otherwise it hangs in the air or blocks the view. Mark ceiling parts as ceiling, not as decoration.
+- **Dollhouse** hides the exterior walls with their windows, doors and cladding, tall furniture along them, the roof and the ceiling over the level one looks into. Interior walls and everything on them always stay. A wall counts as exterior when it has a room on one side and the open air on the other, so room outlines must be complete. Mark everything fixed to an exterior wall as part of the outer shell: linings, curtains, pictures, downpipes. Otherwise it hangs in the air or blocks the view. Mark ceiling parts as ceiling, not as decoration.
 - **Floor plan** cuts 1 m above the floor of the storey, so the floor height must be right. Windows with a higher sill do not show.
 
-![The same small house three times. Exterior: everything is shown. Dollhouse: roof, ceilings, exterior walls and everything fixed to them are hidden, here drawn dashed; floors, interior walls, doors, stairs and furniture stay. Floor plan: cut 1 m above the floor, so a window with a higher sill does not show.](images/views-of-the-web-viewer.svg)
+![The same small house three times. Exterior: everything is shown. Dollhouse: roof, top ceiling, exterior walls and everything fixed to them are hidden, here drawn dashed; floors, interior walls, doors, stairs and furniture stay. Floor plan: cut 1 m above the floor, so a window with a higher sill does not show.](images/views-of-the-web-viewer.svg)
 *What each view shows. What is fixed to an exterior wall must disappear with it.*
 
 ### Walk

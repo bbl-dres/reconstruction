@@ -35,7 +35,7 @@ We rebuild existing, mostly historic buildings as 3D models from plans, photogra
 | **Package** | A part of the model with its own script, for example the roof |
 | **Work set** | A group of parts that can be switched on and off |
 | **Joint** | The line where two parts meet. One package owns it |
-| **Exterior, Dollhouse, Floor plan, Walk** | Views of the viewer. *Dollhouse* takes away roof, ceilings and outer walls, so that one looks into the rooms |
+| **Exterior, Dollhouse, Floor plan, Walk** | Views of the viewer. *Dollhouse* takes away roof, top ceiling and outer walls, so that one looks into the rooms |
 | **Provenance** | Where a value comes from and how sure it is |
 | **Tolerance** | How far the real part may be away from the model, right in 95 of 100 cases |
 | **Release** | A checked version with a number, for example `v003` |

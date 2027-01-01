@@ -55,7 +55,7 @@ from glb_release import (Shapes, Source, Writer, bounds, box_prim, compress, for
 from glb_release import georeference as place_on_map  # noqa: E402
 
 DEFAULTS = dict(firstVersion=None, smallBuildingFloors=False, rooms={}, closedRoomsReleased=None, retiredIds=[], methods={}, hanging={}, mixedSets=[], stairLimits=[], outdoor='(?!)', privateDoors='open', shutDoors=[], limits=[], voids=[], passable=[], shell=[], inner=[], glass={}, below=[], onGround=[], unreachable={}, provisional=False, kinds=[], roofForms=[], stairForms=[], idWords=[], twoLeaves='two leaves|double',
-                areaTypes={}, coverings=[], environment=[], acceptedDeviations=[], artworkRights=[], sources=[], sourceList={}, sourceDates={}, decisionList={}, heritageEntries=[], ownerApproved=[], releaseDate=None, licence='unknown', uses=['Base'], materialNames={}, publishedWords=[], roomNumberPrefix='', leaveOut='(?!)', picturesAtLeast={}, pictureMiB=235, picturesNear='(?!)', picturesFar='(?!)')      # what a building does not have to say
+                areaTypes={}, coverings=[], noPanel=[], environment=[], acceptedDeviations=[], artworkRights=[], sources=[], sourceList={}, sourceDates={}, decisionList={}, heritageEntries=[], ownerApproved=[], releaseDate=None, licence='unknown', uses=['Base'], materialNames={}, publishedWords=[], roomNumberPrefix='', leaveOut='(?!)', picturesAtLeast={}, pictureMiB=235, picturesNear='(?!)', picturesFar='(?!)')      # what a building does not have to say
 CFG = {**DEFAULTS, **json.loads((HERE / 'web_config.json').read_text(encoding='utf-8'))}
 MID, PRE, PFX = CFG['modelId'], CFG['namespacePrefix'], CFG['prefix']; MODEL = IN / CFG['native']
 STOREYS = OrderedDict(CFG['storeys']); SHOWN = OrderedDict((k, {**v, 'label': STOREYS[k]['name'] if k in STOREYS else v['label']}) for k, v in CFG['levels'].items()); LEVELS = list(SHOWN); SITE_LEVEL = CFG['siteLevel']; BUILDINGS = CFG['buildings']; REGION = CFG['regions']; OUTB = {k for k, v in BUILDINGS.items() if v.get('outbuilding')}
@@ -350,11 +350,12 @@ def classify(q, M):
         role = ('door' if q.shut else 'decoration') if cat == 'door' else decor; big = (q.b[0] - q.a[0]) * (q.b[1] - q.a[1]) > 4
         cut = 'overhead' if cat in ('roof', 'skylight', 'canopy', 'chimney', 'gutter', 'light-fixture', 'ceiling', 'vault', 'ceiling-ornament') or cat == 'slab' and 'roof' in low else 'interior' if cat in ('slab', 'landing', 'stair') and big and 'balcony' not in low else 'enclosure'      # a balcony goes with its wall; terraces, loggia floor and outer stairs stay in Dollhouse as every floor does
         if cut == 'interior' and any(re.search(k, q.key + ' ' + low) for k in CFG['shell']): cut = 'enclosure'      # e.g. the floors of a lantern on a dome: they go with it
+        if any(re.search(k, q.key + ' ' + low) for k in CFG['inner']): cut = 'interior'      # e.g. a glass shaft in a light court
         return cat, thing, role, cut, 'boundary' if cat in ('window', 'door', 'exterior-wall') else 'exterior', ifc, 'building', where
     if q.region == 'roof': return cat, thing, 'decoration' if cat == 'door' else decor, 'enclosure' if cat in ('window', 'door', 'exterior-wall') else 'overhead', 'exterior', ifc, 'building', where
     role = ('door' if q.shut and 'lift' not in low else 'decoration') if cat == 'door' else decor; role = 'door' if 'lift door' in low else 'decoration' if cat == 'floor-finish' and nat == 'component' else 'floor' if kind == 'base slab' else role      # the base slab carries, a footing does not
     cut = 'overhead' if cat in ('ceiling', 'vault', 'ceiling-ornament', 'beam', 'roof') or cat == 'light-fixture' and (q.a[2] > base + 1.2 or not q.rooms) else 'interior'
-    if cut == 'interior' and q.a[2] > base + 2.35 and cat not in ('foundation', 'slab', 'landing', 'floor-finish', 'stair', 'balustrade', 'lift') and not (cat == 'interior-wall' and nat == 'wall'): cut = 'overhead'      # what hangs or sits above the heads goes with the ceiling
+    if cut == 'interior' and q.a[2] > base + 2.35 and cat not in ('foundation', 'slab', 'landing', 'floor-finish', 'stair', 'balustrade', 'lift', *hanging.WALLS): cut = 'overhead'      # what hangs or sits above the heads goes with the ceiling; an inner wall stays, with its lintels, doors and linings
     if cut == 'interior' and cat in ('slab', 'floor-finish') and q.a[2] > STOREYS[q.storey]['elevation'] + 2.35: cut = 'overhead'      # the floor of a loft that has no storey of its own would cover the rooms below it
     if cut == 'interior' and (q.outer or cat == 'shading-device' or any(re.search(k, q.key + ' ' + low) for k in CFG['shell'])): cut = 'enclosure'
     if cat in ('window', 'door') and not q.through and 'lift' not in low: cut = 'enclosure'      # before the open air
@@ -558,20 +559,38 @@ def floors_of(q):
     refs = storeys(q); return [SITE_LEVEL] if q.show is None else [q.show] + [show(k) for k in refs if show(k) and show(k) != q.show and q.inside and (q.c[0] in ('stair', 'balustrade') or min(q.b[2] - STOREYS[k]['elevation'], q.b[2] - q.a[2]) > 1.5)]
 
 
+def on_pedestals(L, st):
+    """A sculpture belongs to the storey of the pedestal it stands on, also where its foot is higher than the next floor, as in a hall over two storeys."""
+    feet = [p for p in L if p.inside and p.show and p.c[0] in ('sculpture', 'ornament')]
+    for q in L:
+        if q.c[0] != 'sculpture' or not q.inside or not q.show: continue
+        mid = [(q.a[i] + q.b[i]) / 2 for i in (0, 1)]; under = [p for p in feet if p is not q and abs(p.b[2] - q.a[2]) < .08 and all(p.a[i] < mid[i] < p.b[i] for i in (0, 1)) and STOREYS[p.storey]['elevation'] < STOREYS[q.storey]['elevation'] and p.show != q.show]
+        if under: foot = min(under, key=lambda p: STOREYS[p.storey]['elevation']); q.storey, q.show = foot.storey, foot.show; st['sculptures shown with their pedestal'] += 1
+
+
+def rings(g):
+    """Outlines of an area: outer ring, then holes, of every piece."""
+    return [np.round(np.array(r.coords), 3).tolist() for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' for r in (p.exterior, *p.interiors) if len(r.coords)]
+
+
 def fixed_parts(M, L, st, notes):
     """Dollhouse: what is fixed to an outer wall or hangs on something hidden goes with it (hanging.py). A lining along several walls is judged piece by piece."""
     B = []
     for q in L:
         if q.c[6] != 'building': continue
-        own = dict(id=q.key, category=q.c[0], floors=floors_of(q), text=q.key + ' ' + q.text, q=q)
+        own = dict(id=q.key, category=q.c[0], floors=floors_of(q), text=q.key + ' ' + q.text, inside=q.inside and q.c[4] == 'interior', said=any(re.search(k, q.key + ' ' + q.low) for k in CFG['shell'] + CFG['inner']), q=q)
+        if not q.cuts and (q.c[3] == 'interior' or q.c[3] == 'enclosure' and own['inside'] and not own['said']) and q.c[0] in hanging.LINES | {'interior-wall'} and hanging.pieces(np.concatenate([p[1][p[4]] for p in q.prims])).max() > 0: q.cuts = [q.c[3]] * len(q.prims)      # masonry of several corners of a room, or a lining along several walls, in one body
         for i, p in enumerate(q.prims if q.cuts else ()):
             T = p[1][p[4]].astype('f8')
-            if q.cuts[i] == 'interior' and q.c[0] in hanging.LINES: k = hanging.pieces(T); B += [dict(own, role='interior', tri=T[k == j], at=(i, k == j)) for j in range(k.max() + 1)]
+            if (q.cuts[i] == 'interior' or q.cuts[i] == 'enclosure' and own['inside'] and not own['said']) and q.c[0] in hanging.LINES | {'interior-wall'}: k = hanging.pieces(T); B += [dict(own, role=q.cuts[i], tri=T[k == j], at=(i, k == j)) for j in range(k.max() + 1)]
             else: B.append(dict(own, role=q.cuts[i], tri=T, at=(i, None)))
         if not q.cuts: B.append(dict(own, role=q.c[3], tri=np.concatenate([p[1][p[4]] for p in q.prims]).astype('f8'), at=None))
-    moved, left = hanging.settle(B, [dict(level=r['level'], floor=r['z0'], inside=not r['open'], rings=[list(p.exterior.coords)]) for r in M.rooms if r['area'] and r['level'] and not r['void'] for p in getattr(r['g'], 'geoms', [r['g']])]); go = defaultdict(dict)
+    zones = [dict(level=r['level'], floor=r['z0'], inside=not r['open'], rings=[list(p.exterior.coords)]) for r in M.rooms if r['area'] and r['level'] and not r['void'] for p in getattr(r['g'], 'geoms', [r['g']])]
+    moved, left = hanging.settle(B, zones, (R := [dict(level=r['level'], floor=r['z0'], top=r['z1'], gap=r['void'], rings=rings(p)) for r in M.rooms if r['level'] and not r['open'] for p in getattr(r['g'], 'geoms', [r['g']])])); go = defaultdict(dict)
+    lids = defaultdict(list); [lids[id(b['q'])].append(b) for b in B if b['role'] == 'overhead' and b['category'] not in ('roof', 'skylight', 'chimney', 'gutter', 'canopy')]
+    for k in lids.values(): k[0]['q'].covered = all(hanging.envelope.covered(b, R) for b in k); st['ceilings with a floor above'] += k[0]['q'].covered
     for b, role, why in moved:
-        q = b['q']; st['fixed parts hidden with ' + ('outer walls' if role == 'enclosure' else 'ceilings')] += 1; notes['goes with %s in Dollhouse' % ('the outer wall' if role == 'enclosure' else 'the ceiling')].append('%s: %s' % (q.key, why))
+        q = b['q']; st[{'enclosure': 'parts hidden with outer walls', 'overhead': 'parts hidden with ceilings', 'interior': 'inner parts shown again'}[role]] += 1; notes[{'enclosure': 'goes with the outer wall in Dollhouse', 'overhead': 'goes with the ceiling in Dollhouse', 'interior': 'an inner part, shown in Dollhouse'}[role]].append('%s: %s' % (q.key, why))
         if b['at'] is None: q.c = (*q.c[:3], role, *q.c[4:])
         else: i, k = b['at']; g = go[id(q)]; g['q'] = q; F = g.setdefault((i, role), np.zeros(len(q.prims[i][4]), bool)); F |= True if k is None else k
     for g in go.values():
@@ -582,7 +601,35 @@ def fixed_parts(M, L, st, notes):
                 if j == i: prims.append((*p[:4], p[4][k])); cuts.append(role); rest &= ~k
             if rest.any(): prims.append((*p[:4], p[4][rest])); cuts.append(q.cuts[i])
         q.prims, q.cuts = prims, cuts
-    notes['still hangs in the air in Dollhouse'] = ['%s (%s)' % (b['q'].key, b['floors'][0]) for b in left]; print('  Dollhouse: %d parts go with the wall or ceiling they are fixed to; still in the air: %d' % (len(moved), len(left)), [b['q'].key for b in left[:8]])
+    last_pieces(L, zones, st)
+    notes['still hangs in the air in Dollhouse'] = ['%s (%s)' % (b['q'].key, b['floors'][0]) for b in left]; print('  Dollhouse: %d changes of role by the place of the part; still in the air: %d' % (len(moved), len(left)), [b['q'].key for b in left[:8]])
+
+
+def last_pieces(L, zones, st):
+    """Looks at the parts once more as they stand in the finished file, where all faces of an element with one role are joined: a piece of a lining that hangs in the air beside something hidden goes with it."""
+    for _ in range(3):
+        B = []
+        for q in L:
+            if q.c[6] != 'building': continue
+            roles = q.cuts or [q.c[3]] * len(q.prims); own = dict(id=q.key, category=q.c[0], floors=floors_of(q), text=q.key + ' ' + q.text, inside=q.inside and q.c[4] == 'interior', q=q)
+            for role in dict.fromkeys(roles):
+                at = [i for i, k in enumerate(roles) if k == role]; T = np.concatenate([q.prims[i][1][q.prims[i][4]] for i in at]).astype('f8'); n = np.repeat(at, [len(q.prims[i][4]) for i in at])
+                k = hanging.pieces(T) if role == 'interior' and q.c[0] in hanging.LINES else np.zeros(len(T), int); B += [dict(own, role=role, tri=T[k == j], at=[(i, (k == j)[n == i]) for i in at if (k == j)[n == i].any()]) for j in range(k.max() + 1)]
+        hanging.ready(B); lo, hi = np.array([b['lo'] for b in B]), np.array([b['hi'] for b in B]); found = defaultdict(list)
+        for b in hanging.hanging(B, zones):
+            if b['category'] not in hanging.LINES or any(re.search(k, b['id']) for k in CFG['hanging']): continue
+            near = min(((hanging.distance(b, B[k], hanging.NEAR, 0), B[k]['role'] == 'overhead', k) for k in hanging.neighbours(b, lo, hi, hanging.NEAR) if B[k]['role'] != 'interior'), default=(np.inf, 0, 0))
+            if near[0] <= hanging.NEAR: found[id(b['q'])].append((b, B[near[2]]['role']))
+        if not found: return
+        for F in found.values():
+            q = F[0][0]['q']; roles = q.cuts or [q.c[3]] * len(q.prims); prims, cuts = [], []; st['last pieces hidden in Dollhouse'] += len(F)
+            for i, p in enumerate(q.prims):
+                rest = np.ones(len(p[4]), bool)
+                for b, role in F:
+                    for j, m in b['at']:
+                        if j == i: prims.append((*p[:4], p[4][m])); cuts.append(role); rest &= ~m
+                if rest.any(): prims.append((*p[:4], p[4][rest])); cuts.append(roles[i])
+            q.prims, q.cuts = prims, cuts
 
 
 def walking_limits(L, limits, st):
@@ -592,6 +639,7 @@ def walking_limits(L, limits, st):
         if q.k != 'building':                                                # walls of the neighbourhood: the ground has a slot under them, and of surroundings.glb only the ground is solid
             if q.c[2] == 'exterior-wall': limits['site'] += q.prims; st['limits: walls of the neighbourhood'] += 1
             continue
+        if any(re.search(k, q.key) for k in CFG['noPanel']): continue            # a winding stair hardly wider than the visitor: panels along its railing would close it, `limits` has its own
         if q.c[0] in ('balustrade', 'fence'): rails[q.storey] += q.prims
         elif q.c[0] == 'water-feature': limits[q.storey].append(walk_limits.basin(q.prims)); st['limits: basins'] += 1
         elif q.c[2] == 'terrain': ground += q.prims
@@ -789,13 +837,14 @@ def build():
     spaces = rooms_block(M, L); known = {r['id'] for r in spaces}
     for q in L:
         cat, _, _, cut = q.c[:4]; comp = q.e['category'] == 'component'
+        if any(re.search(k, q.key + ' ' + q.low) for k in CFG['inner']): continue      # the settings of the building win
         if cut == 'interior' and q.inside and not outline[q.show].is_empty and (cat in ('wall-finish', 'ornament', 'wall-ornament', 'skirting', 'cabinet', 'shelving') and (comp or q.e['category'] == 'wall') or comp and cat in ('column', 'interior-wall')):
             deep = LINING if cat in ('wall-finish', 'ornament', 'wall-ornament', 'skirting') else .05
             if cat in ('column', 'interior-wall'):                          # half columns and piers at an outer wall go with it as a whole, free ones stay
                 P = np.concatenate([p[1][np.unique(p[4])] for p in q.prims]); q.c = (*q.c[:3], 'enclosure' if float(np.median(behind(q.show)(P))) < .45 else cut, *q.c[4:]); continue
             if cat in ('cabinet', 'shelving'): continue                     # furniture stays
             T = lining(q.prims, behind(q.show), deep, (q.rooms[0]['z1'] if len(q.rooms) == 1 else STOREYS[q.storey]['elevation'] + 5) - .5); q.prims, q.cuts = [a for a, _ in T], ['enclosure' if b else 'interior' for _, b in T]
-    fixed_parts(M, L, st, notes)
+    on_pedestals(L, st); fixed_parts(M, L, st, notes)
     G = Counter(re.sub(r'[\d.,]+', '#', q.part) for q in L if q.guess); notes['class only from the last rule of elements.py'] = ['%d %s' % (n, k) for k, n in G.most_common()]; print('  class only from the last rule of elements.py: %d of %d elements' % (sum(G.values()), len(L)), [k for k, _ in G.most_common(6)])
     odd = ['%s: stated %.2f x %.2f m, body %.2f x %.2f m' % (q.key, w, h, x, y) for q in L if q.e['category'] in ('door', 'window') and None not in (s := M.size(q.e)) for (w, h), x, y in [(s, float(np.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1])), q.b[2] - q.a[2])] if y > h + .5 or w > x + .1 or h > y + .1]; notes['size of a door or window that does not fit its body'] = odd; print('  doors and windows whose size does not fit the body:', len(odd), odd[:4])
     lap('classes'); print('floors opened under their finish', covered(L)); lap('floors')
@@ -850,7 +899,7 @@ def build():
         floors = floors_of(q)
         for (m, j) in g['meshes']:
             if m is None: continue
-            vid = '%s--%d' % (rid, len(comps)); x = dict(viewer_id=vid, viewer_element_id=rid, viewer_parent_id=rid, viewer_category=cat, viewer_role=role, viewer_cutaway_role=cuts[j] if cuts else cut, viewer_dollhouse_hidden=False, viewer_floor_ids=floors, viewer_room_ids=rooms, viewer_family_id=fid, viewer_family_name=F, viewer_type_id=tid, viewer_type_name=Y,
+            vid = '%s--%d' % (rid, len(comps)); x = dict(viewer_id=vid, viewer_element_id=rid, viewer_parent_id=rid, viewer_category=cat, viewer_role=role, viewer_cutaway_role=cuts[j] if cuts else cut, viewer_dollhouse_hidden=False, **({'viewer_covered': True} if getattr(q, 'covered', False) and (cuts[j] if cuts else cut) == 'overhead' else {}), viewer_floor_ids=floors, viewer_room_ids=rooms, viewer_family_id=fid, viewer_family_name=F, viewer_type_id=tid, viewer_type_name=Y,
                  viewer_building_id=BUILDINGS[q.p['Building']]['viewerId'], viewer_model_scope=scope, viewer_environment=env, viewer_classification_basis=basis, viewer_classification_confidence=conf, viewer_classification_source=src, viewer_source_name=name)
             if q.k == 'context': [x.pop(i) for i in ('viewer_element_id', 'viewer_parent_id', 'viewer_type_id', 'viewer_family_id')]
             W[file].node(vid, m[0], x, mat); comps.append(dict(id=vid, localMatrix=inner, slot=len(comps))); st['triangles ' + file] += m[1]; st['nodes ' + file] += 1
@@ -882,7 +931,6 @@ def build():
     write_json(TMP / 'shut.json', shut)
     why, lost = room_rules.reasons(CFG['unreachable'], [(r['id'], r['rid']) for r in M.rooms] + [(r['rid'], r['rid']) for R in M.small.values() for r in R]); write_json(TMP / 'unreachable.json', why)      # for walk_check.py; stays in work/
     if lost: print('  NOTE: "unreachable" in web_config.json names rooms that the model does not have:', lost); notes['unreachable: no such room'] = lost
-    rings = lambda g: [np.round(np.array(r.coords), 3).tolist() for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' for r in (p.exterior, *p.interiors) if len(r.coords)]
     write_json(TMP / 'zones.json', [dict(level=r['level'], floor=r['z0'], public=r['public'], inside=not r['open'], landing=False, unreachable=why.get(r['rid']), number=r['name'], id=r['id'], rings=rings(r['g'].buffer(-.3))) for r in M.rooms if r['area'] and r['level'] and not r['void']] + [dict(level=show(s) or SITE_LEVEL, floor=r['z0'], public=False, inside=False, landing=False, unreachable=why.get(r['rid']), number=texts.CLOSED, id=r['rid'], rings=rings(r['g'].buffer(-.3))) for s, R in M.small.items() for r in R if r['g']])      # for the walk through the whole house (stays in web_build/)
     # The neighbourhood is in surroundings.glb. The garden stays in building.glb: only there does the viewer find elements of bim.json, pick them, and take anything but ground as solid. The file must exist: a house without a neighbourhood gets one 2 cm plate inside a slab, never seen
     if not st['nodes surroundings']: hidden_plate(L, W['surroundings'], st)

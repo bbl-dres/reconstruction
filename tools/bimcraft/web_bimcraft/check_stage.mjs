@@ -30,7 +30,7 @@ ok('mesh count of the catalog', nodes.length === entry.meshCount, String(nodes.l
 const metadata = parseMetadata(await json(new URL(entry.metadata, models)), entry.levels); ok('views and places', metadata.issues.length === 0, metadata.issues.join('; '));
 for (const floor of entry.levels) {
   const shown = objects.filter(object => visibleInMode(object, 'dollhouse', floor, entry.levelDefinitions));
-  ok(`Dollhouse ${floor}`, shown.some(o => o.userData.viewer_role === 'floor') && shown.every(o => o.userData.viewer_cutaway_role === 'interior'), `${shown.length} meshes`);
+  ok(`Dollhouse ${floor}`, shown.some(o => o.userData.viewer_role === 'floor') && shown.every(o => o.userData.viewer_cutaway_role === 'interior' || floor === 'all' && o.userData.viewer_covered), `${shown.length} meshes`);
 }
 const loose = new Set(registry.unresolvedComponents.map(c => c.id)), bare = nodes.filter(n => loose.has(n.extras.viewer_id));
 ok('plain bodies carry no room', bare.every(n => n.extras.viewer_room_ids.length === 0 && !n.extras.viewer_element_id), `${bare.length} bodies`);

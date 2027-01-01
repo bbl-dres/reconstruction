@@ -35,6 +35,7 @@ The scripts for a new building model, with a tiny invented example house that pa
 | `type_ids.py` | Keeps the ids of families and types when names change |
 | `element_ids.py` | Keeps the ids of elements when a room or a word changes |
 | `hanging.py` | Dollhouse: finds what is fixed to a hidden wall |
+| `envelope.py` | Dollhouse: finds the outer walls and what lines them, from the rooms and the open air |
 | `limits.py` | Invisible limits for Walk |
 | `elements.py` | One table: what a part is, its element code and IFC class. Found by code, then by element word, then by patterns |
 | `glb_release.py`, `mesh_clean.py` | Writing GLB files, cleaning surfaces |
@@ -115,7 +116,7 @@ A building keeps these files in `work/build/web_bimcraft/`:
 | Free and retaining walls of the neighbourhood | the wall itself, because the ground is open under it. Buildings of the neighbourhood are not solid |
 | Basins, fountains, ponds | a closed body over the whole outline: a high rim stops the visitor, a low one can be crossed |
 
-Set by hand in `web_config.json`: `"limits": [{"storey": "dg", "z": 10.31, "line": [[x, y], [x, y]], "height": 1.2}]` for open edges that are right in the model, such as an attic floor that ends under the slope of the roof; `"shutDoors": ["id"]` for doors with nothing modelled behind them. Holes in the ground, lift doors without a floor behind them and edges where a railing is missing are mistakes of the model: `walk_check.py` finds them.
+Set by hand in `web_config.json`: `"limits": [{"storey": "dg", "z": 10.31, "line": [[x, y], [x, y]], "height": 1.2}]` for open edges that are right in the model, such as an attic floor that ends under the slope of the roof; `"shutDoors": ["id"]` for doors with nothing modelled behind them; `"noPanel": ["pattern of the id"]` for the railing of a winding stair so narrow that the panel would close it: give it its own line in `limits`. Holes in the ground, lift doors without a floor behind them and edges where a railing is missing are mistakes of the model: `walk_check.py` finds them.
 
 **Method and level of detail:** `<PREFIX>_Method` takes a word of the list *Method* ("Drawn dimensions") or of the kit (`measured-vector`). The export stops with a list at any other word, and at elements without id, work set, building, part or method. An empty level of detail is taken from the sheet *Elements*.
 
@@ -123,7 +124,7 @@ Set by hand in `web_config.json`: `"limits": [{"storey": "dg", "z": 10.31, "line
 
 **Thickness:** a wall body that is not a native wall can carry the parameter `<PREFIX>_Thickness` in mm. Without it the export measures the body.
 
-**Dollhouse:** small buildings are left out. Where they stand close to the house, `"smallBuildingFloors": true` in `web_config.json` shows their floors; far from it, bare slabs would float beside a house that looks smaller. Parts fixed to an outer wall (pictures, mirrors, curtains, wall lamps, consoles) are hidden with it, and so is everything without a way to a floor. `model_notes.json` lists them. The check fails if something still hangs in the air. If that is right for one part, add it to `web_config.json`: `"hanging": {"pattern of the id": "reason"}`. Parts that should go with the outer walls although the script takes them for inner parts, such as the floors of a lantern on a dome, are listed in `"shell"` (a pattern on the element key or name).
+**Dollhouse:** the rules are in the [delivery guide](../../docs/delivery-guide.md#dollhouse). The script finds the outer walls by their place: a room on one side, open air on the other. Small buildings are left out. Where they stand close to the house, `"smallBuildingFloors": true` in `web_config.json` shows their floors; far from it, bare slabs would float beside a house that looks smaller. Parts fixed to an outer wall (pictures, mirrors, curtains, wall lamps, consoles) are hidden with it, and so is everything without a way to a floor. `model_notes.json` lists them. The check fails if something still hangs in the air. If that is right for one part, add it to `web_config.json`: `"hanging": {"pattern of the id": "reason"}`. Parts that should go with the outer walls although the script takes them for inner parts, such as the floors of a lantern on a dome, are listed in `"shell"` (a pattern on the element key or name). A sculpture gets the storey of its pedestal. Where the rules cannot know better, `"shell"` and `"inner"` in `web_config.json` name parts that go or stay; they win over every rule.
 
 **Position:** from `reference_points.json` of the workspace or of `work/build/web_bimcraft/`, else from `GEOREF` and `REFERENCE_POINTS` in `house.py`. The export stops if it differs from `web_config.json`, or if a measured point is more than 0.30 m off. A point read from a map of 1:5000 or coarser (`mapScale`) may be off by the stated accuracy of the position, as in rule R35; the run then prints a note.
 

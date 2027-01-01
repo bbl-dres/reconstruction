@@ -6,12 +6,15 @@ from collections import defaultdict, deque
 
 import numpy as np
 
+import envelope
+
 TOUCH = .03                                                                 # m: closer than this counts as contact
 NEAR = .40                                                                  # m: how far the wall may be that a part belongs to (reveals, linings between them)
 CARRY = {'slab', 'landing', 'floor-finish', 'stair', 'foundation'}          # large level bodies of these carry all others
 GROUND = {'slab', 'floor-finish', 'foundation'}                             # large ones are the ground of their storey at any height: wings of one storey may lie metres apart
 LINES = {'wall-finish', 'ornament', 'wall-ornament', 'skirting'}            # long bodies along several walls: each connected piece counts for itself
 FIXED = re.compile(r'mirror|sconce|wall[- ](lamp|light|clock|candle|shelf|bracket)|curtain|pelmet|valance|canopy|bell pull|tapestry|picture|painting', re.I)      # goes with the wall behind it, even if it touches the floor
+WALLS = {'interior-wall', 'column', 'door', 'window', 'wall-finish', 'wall-ornament', 'skirting'}      # inner walls and what belongs to them: shown at any height
 LOOSE = re.compile(r'\b(table|floor|standing|longcase|carpet|rug|runner|mat|console|chest|commode|sideboard|cabinet|desk|bed|sofa)\b|easel|on (a |the )?(table|chest|console|desk)', re.I)      # words of things that stand; what is named first counts (console under a mirror)
 STANDS = {'furniture', 'chair', 'table', 'bench', 'desk', 'cabinet', 'shelving', 'sculpture', 'light-fixture', 'painting', 'curtain', 'plant', 'sign-or-clock', 'ceiling', 'ceiling-ornament', 'balustrade', 'floor-finish', 'slab', 'landing', 'stair'}      # no wall to hang something on
 
@@ -21,7 +24,14 @@ def pieces(tri):
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     _, w = np.unique(np.round(tri.reshape(-1, 3) * 1000).astype('i8'), axis=0, return_inverse=True); T = w.reshape(-1, 3)
-    c = connected_components(coo_matrix((np.ones(2 * len(T)), (np.r_[T[:, 0], T[:, 1]], np.r_[T[:, 1], T[:, 2]])), shape=(T.max() + 1,) * 2), directed=False)[1]; return np.unique(c[T[:, 0]], return_inverse=True)[1]
+    c = connected_components(coo_matrix((np.ones(2 * len(T)), (np.r_[T[:, 0], T[:, 1]], np.r_[T[:, 1], T[:, 2]])), shape=(T.max() + 1,) * 2), directed=False)[1]; k = np.unique(c[T[:, 0]], return_inverse=True)[1]; n = k.max() + 1
+    if n == 1: return k
+    N = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]); N = N / np.maximum(np.linalg.norm(N, axis=1), 1e-15)[:, None]; order = np.argsort(k, kind='stable'); planes = defaultdict(list); join = []      # a level or upright face whose triangles share no corners is still one piece
+    for i, own in enumerate(np.split(order, np.cumsum(np.bincount(k))[:-1])):
+        if len(own) < 9 and (N[own] @ N[own[0]]).min() > .999: d = float(tri[own[0], 0] @ N[own[0]]); planes[tuple(np.round(N[own[0]], 2) + 0.) + (round(d, 2),)].append((i, tri[own].min((0, 1)) - .002, tri[own].max((0, 1)) + .002))
+    for L in planes.values(): join += [(a[0], b[0]) for x, a in enumerate(L) for b in L[x + 1:] if (a[1] <= b[2]).all() and (b[1] <= a[2]).all()]
+    if not join: return k
+    a, b = np.array(join).T; return np.unique(connected_components(coo_matrix((np.ones(len(a)), (a, b)), shape=(n, n)), directed=False)[1][k], return_inverse=True)[1]
 
 
 def point_triangle(p, t):
@@ -145,9 +155,9 @@ def fixed(b):
     x, y = FIXED.search(b['text']), LOOSE.search(b['text']); return not (y and y.start() < x.start()) if x else b['category'] == 'painting' and not y
 
 
-def settle(bodies, zones=()):
-    """Changes the role of kept bodies that would hang in the air. Returns ([(body, new role, why)], bodies that still hang)."""
-    ready(bodies); lo, hi = np.array([b['lo'] for b in bodies]), np.array([b['hi'] for b in bodies]); moved = []
+def settle(bodies, zones=(), rooms=()):
+    """Changes the role of kept bodies that would hang in the air. First come the outer walls themselves: envelope.py looks at both sides of every upright part (rooms: see there). Returns ([(body, new role, why)], bodies that still hang)."""
+    ready(bodies); before = {id(b): b['role'] for b in bodies}; told = envelope.sides(bodies, rooms) if rooms else []; lo, hi = np.array([b['lo'] for b in bodies]), np.array([b['hi'] for b in bodies]); moved = told
     def turn(b, role, why): moved.append((b, role, why)); b['role'] = role
     for b in bodies:                                                        # 1. fixed to a wall
         if b['role'] != 'interior' or not fixed(b): continue
@@ -159,7 +169,9 @@ def settle(bodies, zones=()):
             near = min(((distance(b, h, NEAR, 0), h['role'] == 'overhead', k) for k in neighbours(b, lo, hi, NEAR) if (h := bodies[k])['role'] != 'interior'), default=(np.inf, 0, 0))
             if near[0] <= NEAR: turn(b, bodies[near[2]]['role'], 'hangs on ' + bodies[near[2]]['id'])
         if len(moved) == n: break
-    return moved, L
+    for b in L:                                                             # 3. nothing shown carries a part that envelope.py wanted to show: it stays hidden after all
+        if (was := before.get(id(b), 'interior')) != 'interior': turn(b, was, 'nothing shown carries it')
+    return moved, [b for b in L if b['role'] == 'interior']
 
 
 def from_glb(path):
@@ -178,7 +190,7 @@ def from_glb(path):
         if 'mesh' not in q or x.get('viewer_model_scope') != 'building' or x.get('viewer_role') == 'collision': continue
         T = mesh(q['mesh'])
         if 'matrix' in q: m = np.array(q['matrix']).reshape(4, 4).T; T = T @ m[:3, :3].T + m[:3, 3]
-        own = dict(id=x.get('viewer_element_id') or x['viewer_id'], role=x['viewer_cutaway_role'], category=x['viewer_category'], floors=x['viewer_floor_ids'], text='%s %s' % (x.get('viewer_source_name'), x.get('viewer_type_name')))
+        own = dict(id=x.get('viewer_element_id') or x['viewer_id'], role=x['viewer_cutaway_role'], category=x['viewer_category'], floors=x['viewer_floor_ids'], inside=x.get('viewer_environment') == 'interior', text='%s %s' % (x.get('viewer_source_name'), x.get('viewer_type_name')))
         if x['viewer_category'] in LINES and x['viewer_cutaway_role'] == 'interior': k = pieces(T); out += [dict(own, tri=T[k == i]) for i in range(k.max() + 1)]
         else: whole[own['id'], own['role']].append(dict(own, tri=T))
     return ready(out + [dict(v[0], tri=np.concatenate([b['tri'] for b in v])) for v in whole.values()])      # an element is one body

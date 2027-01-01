@@ -235,6 +235,8 @@ def lining(prims, distance, deep, top=1e9):
         _, w = np.unique(np.round(P.astype('f8') * 1000).astype('i8'), axis=0, return_inverse=True); T = w.reshape(-1)[F]; c = connected_components(coo_matrix((np.ones(2 * len(T)), (np.r_[T[:, 0], T[:, 1]], np.r_[T[:, 1], T[:, 2]])), shape=(T.max() + 1,) * 2), directed=False)[1][T[:, 0]]
         far = np.zeros(c.max() + 1); np.maximum.at(far, c, b.max(1)); foot = np.full(c.max() + 1, 1e9); np.minimum.at(foot, c, P[F][..., 1].min(1)); size = np.linalg.norm(np.ptp(P[F][..., [0, 2]], axis=1), axis=1); long = size > 2 * deep      # longer than the zone is deep: runs along the outer wall
         off = (size > 3.3 * deep) & (distance(P[F].mean(1)) <= deep) | (far[c] <= deep) | (foot[c] > top) | ((b.max(1) <= deep) & (long | (np.ptp(b, axis=1) <= .15)))
+        n = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]).astype('f8'); a = np.linalg.norm(n, axis=1); n /= np.maximum(a, 1e-15)[:, None]; key = np.c_[c, np.round(n, 2), np.round((P[F[:, 0]] * n).sum(1), 2)] + 0.
+        face = np.unique(key, axis=0, return_inverse=True)[1].reshape(-1); few = np.bincount(face) <= 8; part = np.bincount(face, a * off) > .5 * np.bincount(face, a) + 1e-9; off = np.where(few[face], part[face], off)      # a plain face goes or stays as a whole, never one triangle of it
         for s, f in ((~off, False), (off, True)):
             if s.any(): out.append(((m, P, N, U, F[s]), f))
     return out

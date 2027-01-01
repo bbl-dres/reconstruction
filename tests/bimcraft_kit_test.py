@@ -347,6 +347,35 @@ class Dollhouse(unittest.TestCase):
         ring = lambda x0, x1: [[[x0, -5], [x1, -5], [x1, -1], [x0, -1]]]; Z = [dict(level='eg', inside=True, rings=ring(1, 3)), dict(level='eg', inside=True, rings=ring(11, 15)), dict(level='eg', inside=False, rings=ring(30, 40))]
         B = hanging.ready(self.wings()); self.assertAlmostEqual(hanging.floors_shown(B, Z)['eg'], 1); next(b for b in B if b['id'] == 'high')['role'] = 'enclosure'; self.assertAlmostEqual(hanging.floors_shown(B, Z)['eg'], 1 / 3, 2)
 
+    def house(self):
+        """Two rooms of 5 x 6 m side by side, outer walls .5 m, an inner wall between them with a door; y up, rooms in x and -z."""
+        wall = lambda k, lo, hi, role='enclosure', cat='exterior-wall': dict(block(k, lo, hi, role, cat, cat.replace('-', ' ')), inside=cat != 'exterior-wall')
+        B = [block('floor', (-.5, -.3, -.5), (10.7, 0, 6.5), category='slab'), wall('north', (-.5, 0, -.5), (10.7, 3, 0)), wall('south', (-.5, 0, 6), (10.7, 3, 6.5)), wall('west', (-.5, 0, 0), (0, 3, 6)), wall('east', (10.2, 0, 0), (10.7, 3, 6))]
+        B += [wall('inner', (5, 0, 0), (5.2, 3, 4), 'interior', 'interior-wall'), wall('lost', (5, 0, 5), (5.2, 3, 6), 'enclosure', 'interior-wall'), wall('door', (5.05, 0, 4), (5.1, 2.1, 5), 'enclosure', 'door')]
+        B += [wall('lining', (1, 0, 0), (4, 2.5, .03), 'interior', 'wall-finish'), wall('inner frame', (2, .8, .05), (3, 2.2, .1), 'interior', 'window'), wall('panel', (5.2, 0, 1), (5.23, 2.5, 3), 'interior', 'wall-finish'), wall('cupboard', (.05, 0, 2), (.5, 2, 3), 'interior', 'cabinet')]
+        B += [wall('pedestal', (7, 0, 2), (8, 2.6, 3), 'interior', 'ornament'), wall('statue', (7.2, 2.6, 2.2), (7.8, 4.5, 2.8), 'overhead', 'sculpture'), wall('hanging figure', (2, 2.6, 2.2), (2.5, 2.9, 2.8), 'overhead', 'sculpture')]
+        ring = lambda x0, x1: [[[x0, 0], [x1, 0], [x1, -6], [x0, -6]]]; return B, [dict(level='eg', floor=0., top=3., inside=True, rings=r) for r in (ring(0, 5), ring(5.2, 10.2))]
+
+    def test_what_stands_between_room_and_open_air_goes(self):
+        B, rooms = self.house(); hanging.settle(B, rooms, rooms); role = {b['id']: b['role'] for b in B}
+        self.assertEqual({k for k, r in role.items() if r == 'enclosure'}, {'north', 'south', 'west', 'east', 'lining', 'inner frame', 'cupboard'}); self.assertEqual(role['hanging figure'], 'overhead')
+        self.assertEqual({k for k, r in role.items() if r == 'interior'}, {'floor', 'inner', 'lost', 'door', 'panel', 'pedestal', 'statue'})
+
+    def test_parts_high_in_a_hall_and_through_storeys_are_judged(self):
+        B, rooms = self.house(); wall = lambda k, lo, hi, floors: B.append(dict(block(k, lo, hi, 'enclosure', 'wall-ornament', 'ornament'), inside=True, floors=floors))
+        wall('cornice inside', (4.9, 7, 1), (5, 8, 5), ['eg']); wall('frame from the cellar', (4.8, .2, 1), (5, 6, 3), ['ug', 'eg']); wall('cornice at the outer wall', (1, 7, 0), (4, 8, .1), ['eg']); rooms += [dict(r, level='ug', floor=-3., top=-.3) for r in rooms[1:]]
+        hanging.envelope.sides(hanging.ready(B), rooms); role = {b['id']: b['role'] for b in B}; self.assertEqual([role[k] for k in ('cornice inside', 'frame from the cellar', 'cornice at the outer wall')], ['interior', 'interior', 'enclosure'])
+
+    def test_the_settings_of_a_building_win(self):
+        B, rooms = self.house(); [b.update(said=True) for b in B if b['id'] in ('lining', 'statue')]; hanging.settle(B, rooms, rooms); role = {b['id']: b['role'] for b in B}; self.assertEqual((role['lining'], role['statue']), ('interior', 'overhead'))
+
+    def test_only_the_lid_of_the_uppermost_rooms_comes_off(self):
+        lid = hanging.ready([block('ceiling', (0, 2.9, 0), (5, 3, 6), 'overhead', 'ceiling')])[0]; room = lambda x, **k: dict(level='og', floor=3.4, top=6., rings=[[[0, 0], [x, 0], [x, -6], [0, -6]]], **k)
+        self.assertTrue(hanging.envelope.covered(lid, [room(5)])); self.assertFalse(hanging.envelope.covered(lid, [room(1)])); self.assertFalse(hanging.envelope.covered(lid, [room(5, gap=True)])); self.assertFalse(hanging.envelope.covered(lid, []))
+
+    def test_a_face_cut_into_loose_triangles_is_one_piece(self):
+        q = np.array([[[0, 0, 0], [2, 0, 0], [2, 3, 0]], [[0, .0005, 0], [2, 3.001, 0], [0, 3, 0]], [[5, 0, 0], [6, 0, 0], [6, 1, 0]], [[0, 0, 0.5], [0, 0, 1], [0, 1, 1]]], 'f8'); k = hanging.pieces(q); self.assertEqual((k[0], len(set(k))), (k[1], 3))
+
     def test_floor_of_a_picture_gallery_is_no_picture(self):
         self.assertFalse(hanging.fixed(block('f', (0, 0, 0), (1, 1, 1), category='floor-finish', text='Picture gallery floor')))
 

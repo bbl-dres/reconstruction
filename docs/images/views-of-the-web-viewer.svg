@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 416" role="img" aria-labelledby="t d">
 <title id="t">The same house in three views</title>
-<desc id="d">The same small house three times. Exterior: everything is shown. Dollhouse: roof, ceilings, exterior walls and everything fixed to them are hidden, here drawn dashed; floors, interior walls, doors, stairs and furniture stay. Floor plan: cut 1 m above the floor, so a window with a higher sill does not show.</desc>
+<desc id="d">The same small house three times. Exterior: everything is shown. Dollhouse: roof, top ceiling, exterior walls and everything fixed to them are hidden, here drawn dashed; floors, interior walls, doors, stairs and furniture stay. Floor plan: cut 1 m above the floor, so a window with a higher sill does not show.</desc>
 <defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
 .a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
 path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
@@ -142,7 +142,7 @@ path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none
 <text x="340" y="312" class="b">Kept</text>
 <text x="340" y="332">floors, interior walls, doors, stairs, furniture</text>
 <text x="340" y="360" class="b">Hidden, drawn dashed here</text>
-<text x="340" y="380">roof, ceilings, exterior walls with windows,</text>
+<text x="340" y="380">roof, top ceiling, exterior walls with windows,</text>
 <text x="340" y="400">and everything fixed to them</text>
 <text x="690" y="312">Cut 1 m above the floor. The small</text>
 <text x="690" y="332">high window on the right does not</text>
