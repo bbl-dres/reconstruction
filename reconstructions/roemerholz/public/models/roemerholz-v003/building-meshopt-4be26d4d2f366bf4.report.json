@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "id": "roemerholz-v003-building",
+  "title": "Römerholz v003 - building",
+  "asset": "building-meshopt-4be26d4d2f366bf4.glb.gz",
+  "sourceSha256": "84437cc1a5060b50ce992c87bbb0550bdc92d21352e397b4df2759341e7e2fc6",
+  "source": "Native BIMCraft model",
+  "exportedWith": {
+    "name": "tools/bimcraft/web_bimcraft",
+    "version": "1.4.15",
+    "sha256": "553058687a4fe170da032f66ee2b0a9e249868df2047fb2a3909adcb53d3a9df",
+    "materialsSha256": "c9e8c049d295b19fec3fd4f8fda145d576cddcb24a4159ce1960817a9c94803a"
+  },
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 4555,
+    "unique triangles": 452492,
+    "triangles": 703518,
+    "nodes": 6774,
+    "elements": 3487
+  },
+  "imageMemoryMiB": 226.9,
+  "images": [
+    {
+      "size": [
+        323,
+        422
+      ]
+    },
+    {
+      "size": [
+        323,
+        422
+      ]
+    },
+    {
+      "size": [
+        768,
+        706
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        588,
+        768
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        768,
+        706
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        384
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        1254,
+        1280
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        731,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        205,
+        768
+      ]
+    },
+    {
+      "size": [
+        1255,
+        1280
+      ]
+    },
+    {
+      "size": [
+        422,
+        211
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        614,
+        768
+      ]
+    },
+    {
+      "size": [
+        614,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        211
+      ]
+    },
+    {
+      "size": [
+        1009,
+        1024
+      ]
+    },
+    {
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        512,
+        480
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        1024,
+        338
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        694,
+        1024
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        256,
+        64
+      ]
+    },
+    {
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        211
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        384
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        422,
+        422
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        384
+      ]
+    },
+    {
+      "size": [
+        768,
+        384
+      ]
+    },
+    {
+      "size": [
+        768,
+        384
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        384
+      ]
+    },
+    {
+      "size": [
+        422,
+        211
+      ]
+    }
+  ],
+  "notes": [
+    "3D model of the existing building from drawings, surveys and photographs; not a survey, not as-built.",
+    "Rooms that are not public can be entered; they are blank and carry no name.",
+    "Villa, gallery, additions of 1998 and the garden of the property."
+  ],
+  "glb": {
+    "bytes": 38796556,
+    "sha256": "72ddd55e5c7903efc5c02a60b48670f4ea5ee0ba9c46b48cd87dfb3ff937ef27",
+    "nodes": 6774,
+    "meshNodes": 6774,
+    "uniqueMeshes": 4555,
+    "renderedPrimitives": 6774,
+    "trianglesAcrossInstances": 703518,
+    "materials": 237,
+    "embeddedImages": 100,
+    "taggedMeshNodes": 6774,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "building.glb",
+    "originalSha256": "e564f700c0f95de93e65c34a800a30e9e42cf5212a9c07631158bc8f3512757d",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 2396,
+    "verifiedViews": 15430,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 42067420,
+    "bytes": 38796556,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 12778997,
+    "gzipSha256": "e39be296a32979aaf5fa6a12dea8079b5be41fba4b0556a41794acb8d32dd390"
+  }
+}

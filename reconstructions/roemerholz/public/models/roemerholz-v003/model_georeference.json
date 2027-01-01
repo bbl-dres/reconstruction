@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "modelId": "roemerholz-v003",
+  "status": "Plans of 2025 fitted to the cadastral survey (about 0.10 m); not survey control. LN02 is assumed.",
+  "frame": "East, North, Up (ENU)",
+  "origin_wgs84": [
+    8.731763,
+    47.511246,
+    495.82
+  ],
+  "architectural_rotation_degrees": 27.3949,
+  "projected": {
+    "crs": "EPSG:2056",
+    "crs_name": "CH1903+ / LV95",
+    "origin_E": 2697410.0,
+    "origin_N": 1263080.0,
+    "model_x_from_grid_east_degrees": -26.4506
+  },
+  "vertical": {
+    "datum": "LN02",
+    "origin_height_m": 495.82
+  },
+  "control_points": [
+    {
+      "name": "model origin",
+      "gltf": [
+        0,
+        0,
+        0
+      ],
+      "projected": [
+        2697410.0,
+        1263080.0
+      ],
+      "height_m": 495.82
+    },
+    {
+      "name": "20 m along model x",
+      "gltf": [
+        20,
+        0,
+        0
+      ],
+      "projected": [
+        2697427.906,
+        1263071.091
+      ],
+      "height_m": 495.82
+    },
+    {
+      "name": "20 m along model y (glTF -z)",
+      "gltf": [
+        0,
+        0,
+        -20
+      ],
+      "projected": [
+        2697418.909,
+        1263097.906
+      ],
+      "height_m": 495.82
+    },
+    {
+      "name": "10 m above the origin",
+      "gltf": [
+        0,
+        10,
+        0
+      ],
+      "projected": [
+        2697410.0,
+        1263080.0
+      ],
+      "height_m": 505.82
+    }
+  ],
+  "accuracy": {
+    "horizontal_m": "about 0.10",
+    "vertical": "LN02 assumed: the drawings only say metres above sea level; the roofs fit the surface model of 2024 in LN02; no levelled height",
+    "basis": "Fit to the cadastral outline"
+  },
+  "sources": [
+    "Drawings of 2025",
+    "Official cadastral survey",
+    "swisstopo, swissALTI3D"
+  ],
+  "reference_points": [
+    {
+      "id": "P0",
+      "role": "origin",
+      "place": "Inside the villa, on the finished floor of the entrance hall",
+      "model": [
+        0,
+        0,
+        0
+      ],
+      "source": "Position: official cadastral survey, building outlines; height: level written on the drawings of 2025, not levelled",
+      "calculated": [
+        2697410.0,
+        1263080.0,
+        495.82
+      ]
+    },
+    {
+      "id": "P1",
+      "role": "frame",
+      "place": "Villa, left corner of the entrance front seen from the court, corner buttress 1 m above the entrance floor",
+      "model": [
+        19.068,
+        8.238,
+        1.0
+      ],
+      "measured": [
+        2697430.802,
+        1263078.966
+      ],
+      "source": "Official cadastral survey, building outline",
+      "calculated": [
+        2697430.741,
+        1263078.882,
+        496.82
+      ],
+      "differenceM": 0.103
+    },
+    {
+      "id": "P2",
+      "role": "frame",
+      "place": "Gallery, west wing, north-west corner, wall above the plinth",
+      "model": [
+        -50.905,
+        19.976,
+        1.0
+      ],
+      "measured": [
+        2697373.303,
+        1263120.737
+      ],
+      "source": "Official cadastral survey, building outline",
+      "calculated": [
+        2697373.322,
+        1263120.559,
+        496.82
+      ],
+      "differenceM": 0.179
+    },
+    {
+      "id": "P3",
+      "role": "check",
+      "place": "Villa, left corner of the garden front, corner buttress 1 m above the entrance floor",
+      "model": [
+        -16.185,
+        -7.579,
+        1.0
+      ],
+      "measured": [
+        2697392.173,
+        1263080.406
+      ],
+      "source": "Official cadastral survey, building outline",
+      "calculated": [
+        2697392.133,
+        1263080.424,
+        496.82
+      ],
+      "differenceM": 0.043
+    }
+  ]
+}

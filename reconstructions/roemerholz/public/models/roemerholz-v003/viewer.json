@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "modelId": "roemerholz-v003",
+  "coordinates": "gltf-y-up-meters",
+  "views": [
+    {
+      "id": "exterior",
+      "title": "Exterior",
+      "description": "The villa garden front with the gallery behind, seen from the south-east over the parterre.",
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          40,
+          40,
+          50
+        ],
+        "target": [
+          -15,
+          0,
+          -2
+        ]
+      },
+      "start": true
+    },
+    {
+      "id": "site",
+      "title": "Site",
+      "description": "Parcel, garden and surrounding buildings.",
+      "camera": {
+        "mode": "orbit",
+        "frame": "site"
+      }
+    },
+    {
+      "id": "dollhouse-ug",
+      "title": "Cutaway: basement",
+      "description": "The storey seen from above, without ceilings and outer walls.",
+      "camera": {
+        "mode": "dollhouse",
+        "level": "ug",
+        "frame": "level"
+      }
+    },
+    {
+      "id": "dollhouse-eg",
+      "title": "Cutaway: ground floor",
+      "description": "The storey seen from above, without ceilings and outer walls.",
+      "camera": {
+        "mode": "dollhouse",
+        "level": "eg",
+        "frame": "level"
+      }
+    },
+    {
+      "id": "dollhouse-og1",
+      "title": "Cutaway: first floor",
+      "description": "The storey seen from above, without ceilings and outer walls.",
+      "camera": {
+        "mode": "dollhouse",
+        "level": "og1",
+        "frame": "level"
+      }
+    },
+    {
+      "id": "dollhouse-og2",
+      "title": "Cutaway: second floor",
+      "description": "The storey seen from above, without ceilings and outer walls.",
+      "camera": {
+        "mode": "dollhouse",
+        "level": "og2",
+        "frame": "level"
+      }
+    },
+    {
+      "id": "dollhouse-dg",
+      "title": "Cutaway: attic",
+      "description": "The storey seen from above, without ceilings and outer walls.",
+      "camera": {
+        "mode": "dollhouse",
+        "level": "dg",
+        "frame": "level"
+      }
+    }
+  ],
+  "pointsOfInterest": [
+    {
+      "id": "entrance-court",
+      "title": "Entrance court",
+      "description": "The court side of the villa with the stone portal. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          3,
+          1.129,
+          -14
+        ],
+        "target": [
+          3,
+          1.8,
+          -7.5
+        ]
+      }
+    },
+    {
+      "id": "garden-front",
+      "title": "Garden front",
+      "description": "The villa above the parterre, seen from the south. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          2,
+          0.25,
+          28
+        ],
+        "target": [
+          0,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "id": "eingangshalle",
+      "title": "Entrance hall",
+      "description": "The vaulted entrance hall of the villa. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          5,
+          1.653,
+          -5
+        ],
+        "target": [
+          -1.5,
+          1.6,
+          -4.5
+        ]
+      }
+    },
+    {
+      "id": "skulpturengang",
+      "title": "Sculpture gallery",
+      "description": "The passage behind the garden front, with plain bodies in place of the sculptures. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          0,
+          1.653,
+          -1
+        ],
+        "target": [
+          7,
+          1.5,
+          -0.8
+        ]
+      }
+    },
+    {
+      "id": "speisezimmer",
+      "title": "Former dining room",
+      "description": "The former dining room on the garden side. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          4.5,
+          1.653,
+          3.5
+        ],
+        "target": [
+          1,
+          1.5,
+          5.5
+        ]
+      }
+    },
+    {
+      "id": "salon",
+      "title": "Louis XVI salon",
+      "description": "Panelled salon with stucco ceiling and crystal chandelier. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -5,
+          1.653,
+          3
+        ],
+        "target": [
+          -6.5,
+          1.6,
+          6.5
+        ]
+      }
+    },
+    {
+      "id": "renaissance-raum",
+      "title": "Renaissance room",
+      "description": "Room with a coffered timber ceiling. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -11.5,
+          1.653,
+          1.5
+        ],
+        "target": [
+          -14.5,
+          1.8,
+          5.5
+        ]
+      }
+    },
+    {
+      "id": "bibliothek",
+      "title": "Former library",
+      "description": "The former library with its fireplace. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -12,
+          1.653,
+          -6
+        ],
+        "target": [
+          -14.8,
+          1.5,
+          -4
+        ]
+      }
+    },
+    {
+      "id": "veranda",
+      "title": "Veranda",
+      "description": "The glazed room at the west end of the villa. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -17.5,
+          1.653,
+          -5
+        ],
+        "target": [
+          -17.5,
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "id": "cafe",
+      "title": "Café",
+      "description": "The café in the east wing. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          13,
+          1.653,
+          0.5
+        ],
+        "target": [
+          17.5,
+          1.4,
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "ostsaal",
+      "title": "East room",
+      "description": "First room of the additions of 1998, lit from above. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -16.5,
+          1.673,
+          -13
+        ],
+        "target": [
+          -16.5,
+          1.8,
+          -20
+        ]
+      }
+    },
+    {
+      "id": "nordsaal",
+      "title": "North room",
+      "description": "North hall of the gallery under its laylight. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -30,
+          0.873,
+          -24.5
+        ],
+        "target": [
+          -42,
+          1.2,
+          -24.5
+        ]
+      }
+    },
+    {
+      "id": "galeriesaal",
+      "title": "Large gallery",
+      "description": "Main hall of 1924/25 with its lantern; the pictures are left blank. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -30,
+          0.873,
+          -16
+        ],
+        "target": [
+          -43,
+          1.8,
+          -15.5
+        ]
+      }
+    },
+    {
+      "id": "westsaal",
+      "title": "West room",
+      "description": "The small west hall of the gallery. Sources: drawings of 2025, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -47,
+          0.873,
+          -13
+        ],
+        "target": [
+          -47,
+          1.2,
+          -19
+        ]
+      }
+    }
+  ],
+  "objects": []
+}
