@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "bundeshaus-v032-surroundings",
+  "title": "Bundeshaus v032 - surroundings",
+  "asset": "surroundings-meshopt-7bdf6acc48e50abb.glb.gz",
+  "sourceSha256": "ae1331e8ab3e734a96c94080f0aa790380f8eba82c8299804bf7c69e08a289de",
+  "source": "Native BIMCraft model",
+  "exportedWith": {
+    "name": "tools/bimcraft/web_bimcraft",
+    "version": "1.4.15",
+    "sha256": "db249d5b1d041fc723452e5b70db5f16cd307bdf32cf39b17db8652c6765c46c",
+    "materialsSha256": "c9e8c049d295b19fec3fd4f8fda145d576cddcb24a4159ce1960817a9c94803a"
+  },
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 1026,
+    "unique triangles": 203206,
+    "triangles": 205732,
+    "nodes": 1099
+  },
+  "imageMemoryMiB": 5.3,
+  "images": [
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "notes": [
+    "3D model of the existing building from drawings, photographs, the public tour and open survey data; not a survey, not as-built.",
+    "Rooms that are not public can be entered; they are blank and carry no name, unless a published plan or photograph shows them.",
+    "Holds the two wings of the Federal Palace and the neighbouring buildings as simple volumes, streets and the slope to the river."
+  ],
+  "glb": {
+    "bytes": 13531988,
+    "sha256": "9b0206e5ef9f454e475d18ddef2f8a956a1ba2111e867a7087ecfed2f4ad9d58",
+    "nodes": 1099,
+    "meshNodes": 1099,
+    "uniqueMeshes": 1026,
+    "renderedPrimitives": 1099,
+    "trianglesAcrossInstances": 205732,
+    "materials": 17,
+    "embeddedImages": 1,
+    "taggedMeshNodes": 1099,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "surroundings.glb",
+    "originalSha256": "f98e52c953a587ac533848b9f2f8a4c3ead84da2e04d98e90dfaccba28258c10",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 426,
+    "verifiedViews": 3087,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 14056696,
+    "bytes": 13531988,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 3101962,
+    "gzipSha256": "4d541f237bd2c6f09ca8e66d563430007d899654a8f80a68fa9df342cd2d34ce"
+  }
+}
