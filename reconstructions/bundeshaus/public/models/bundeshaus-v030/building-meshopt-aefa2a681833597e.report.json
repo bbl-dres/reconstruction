@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "id": "bundeshaus-v030-building",
+  "title": "Bundeshaus v030 - building",
+  "asset": "building-meshopt-aefa2a681833597e.glb.gz",
+  "sourceSha256": "3dab8e094d57955cb889a042a08373f994309fd7659546180c183c5e7b213139",
+  "source": "Native BIMCraft model",
+  "exportedWith": {
+    "name": "tools/bimcraft/web_bimcraft",
+    "version": "1.4.15",
+    "sha256": "64d1d37a6b8cbcfcfe39eb089d0130d24f29e03840c17dfedc23ef741b2983b2",
+    "materialsSha256": "c9e8c049d295b19fec3fd4f8fda145d576cddcb24a4159ce1960817a9c94803a"
+  },
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 4370,
+    "unique triangles": 1395926,
+    "triangles": 2392249,
+    "nodes": 11198,
+    "elements": 7103
+  },
+  "imageMemoryMiB": 204.8,
+  "images": [
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        320,
+        320
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        1252,
+        1536
+      ]
+    },
+    {
+      "size": [
+        1536,
+        872
+      ]
+    },
+    {
+      "size": [
+        600,
+        600
+      ]
+    },
+    {
+      "size": [
+        1536,
+        712
+      ]
+    },
+    {
+      "size": [
+        1536,
+        712
+      ]
+    },
+    {
+      "size": [
+        1536,
+        712
+      ]
+    },
+    {
+      "size": [
+        1536,
+        712
+      ]
+    },
+    {
+      "size": [
+        600,
+        600
+      ]
+    },
+    {
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        480,
+        480
+      ]
+    },
+    {
+      "size": [
+        520,
+        520
+      ]
+    },
+    {
+      "size": [
+        520,
+        520
+      ]
+    },
+    {
+      "size": [
+        828,
+        828
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        532,
+        532
+      ]
+    },
+    {
+      "size": [
+        152,
+        152
+      ]
+    },
+    {
+      "size": [
+        176,
+        176
+      ]
+    },
+    {
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "size": [
+        180,
+        180
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        248,
+        248
+      ]
+    },
+    {
+      "size": [
+        520,
+        520
+      ]
+    },
+    {
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "size": [
+        448,
+        448
+      ]
+    },
+    {
+      "size": [
+        480,
+        480
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        528,
+        528
+      ]
+    },
+    {
+      "size": [
+        456,
+        456
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        568,
+        568
+      ]
+    },
+    {
+      "size": [
+        100,
+        100
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        600,
+        600
+      ]
+    },
+    {
+      "size": [
+        560,
+        560
+      ]
+    },
+    {
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "size": [
+        1064,
+        1536
+      ]
+    },
+    {
+      "size": [
+        1064,
+        1536
+      ]
+    },
+    {
+      "size": [
+        1536,
+        1536
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        3277,
+        1158
+      ]
+    },
+    {
+      "size": [
+        2049,
+        1038
+      ]
+    },
+    {
+      "size": [
+        2048,
+        1843
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        880,
+        880
+      ]
+    },
+    {
+      "size": [
+        416,
+        416
+      ]
+    },
+    {
+      "size": [
+        560,
+        560
+      ]
+    }
+  ],
+  "notes": [
+    "3D model of the existing building from drawings, photographs, the public tour and open survey data; not a survey, not as-built.",
+    "Rooms that are not public can be entered; they are blank and carry no name.",
+    "The Parliament Building with its rooms, roofs and dome, the open galleries to the two wings, the square in front and the terrace behind it."
+  ],
+  "glb": {
+    "bytes": 89623572,
+    "sha256": "5c84589c67cddefc0481f36bfcb52fc401205274fd5ae35919bfe2e38a2f6a22",
+    "nodes": 11198,
+    "meshNodes": 11198,
+    "uniqueMeshes": 4370,
+    "renderedPrimitives": 11198,
+    "trianglesAcrossInstances": 2392249,
+    "materials": 358,
+    "embeddedImages": 61,
+    "taggedMeshNodes": 11198,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "building.glb",
+    "originalSha256": "2289ee8ffd16a379b1e1f5c58287dda1e366fe991a954df445928addb539e6f1",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 2527,
+    "verifiedViews": 15127,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 97251596,
+    "bytes": 89623572,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 22602209,
+    "gzipSha256": "9f13dd0d8d79fa22b334ee2b0a3f87f9365b161091901a2f060a2ac172ee567e"
+  }
+}
