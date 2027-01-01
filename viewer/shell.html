@@ -87,7 +87,7 @@
         <div id="daylight-options" hidden>
           <div class="field-grid">
             <label><span data-i18n="lighting.date">Date</span><input id="daylight-date" type="date" min="1900-01-01" max="2100-12-31" required aria-describedby="daylight-status"></label>
-            <label><span data-i18n="lighting.hour">Hour in Bern</span><input id="daylight-hour" type="time" step="60" value="12:00" required></label>
+            <label><span data-i18n="lighting.hour">Local time</span><input id="daylight-hour" type="time" step="60" value="12:00" required></label>
           </div>
           <div class="sun-row"><span id="daylight-sun-times" class="panel-note"></span><button id="daylight-now" class="small-button" data-i18n="lighting.now">Now</button></div>
           <p id="daylight-status" class="panel-note" role="status" hidden></p>
@@ -103,7 +103,7 @@
         <label class="switch-row"><span data-i18n="surroundings.show">Show surroundings</span><input id="surroundings" type="checkbox" role="switch" checked autofocus><span class="switch" aria-hidden="true"></span></label>
         <label id="muted-row" class="switch-row"><span data-i18n="surroundings.grey">Grey</span><input id="muted-surroundings" type="checkbox" role="switch" aria-describedby="muted-description" checked><span class="switch" aria-hidden="true"></span></label>
         <p id="muted-description" class="sr-only" data-i18n="surroundings.greyDescription">Grey keeps the site quiet behind the building; turn it off to show the surroundings in colour.</p>
-        <p id="surroundings-status" class="panel-note" role="status" data-i18n="surroundings.planHides">Floor plan always hides the site.</p>
+        <p id="surroundings-status" class="panel-note" role="status" data-i18n="surroundings.planHides">Dollhouse and Floor plan show the building alone.</p>
         <button id="retry-surroundings" class="small-button" data-i18n="surroundings.retry" hidden>Retry surroundings</button>
       </section>
 

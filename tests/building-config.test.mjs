@@ -9,6 +9,7 @@ const root = new URL('../', import.meta.url);
 const mesh = (userData, name = 'part') => ({ name, userData });
 
 test('every reconstruction with a shared-viewer page has a valid building.json and catalog folder', async () => {
+  const gallery = JSON.stringify(JSON.parse(await readFile(new URL('gallery/data/reconstructions.json', root), 'utf8')));
   for (const entry of await readdir(new URL('reconstructions/', root), { withFileTypes: true })) {
     if (!entry.isDirectory() || entry.name.startsWith('_')) continue; // _template is the placeholder, not a building
     const page = new URL(`reconstructions/${entry.name}/index.html`, root);
@@ -17,7 +18,8 @@ test('every reconstruction with a shared-viewer page has a valid building.json a
     const configUrl = new URL(`reconstructions/${entry.name}/public/building.json`, root);
     const config = parseBuilding(JSON.parse(await readFile(configUrl, 'utf8')), configUrl);
     assert.equal(config.id, entry.name, 'building id matches its folder');
-    await access(new URL(config.models + 'catalog.json', configUrl));
+    const started = !gallery.includes(`"id":"${entry.name}"`) && !await access(new URL(config.models, configUrl)).then(() => true, () => false); // just set up: no model and not in the gallery yet
+    if (!started) await access(new URL(config.models + 'catalog.json', configUrl));
     if (config.about) await access(new URL(config.about, configUrl));
     assert.match(html, /"building-policy":"[^"]+"/, 'page maps building-policy in its import map');
   }

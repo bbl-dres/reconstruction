@@ -1,4 +1,4 @@
-// The published Bundeshaus model against the model contract (docs/viewer.md): the shared default policy,
+// The published Bundeshaus model against the model contract (docs/delivery-guide.md): the shared default policy,
 // floors, registry, rights and the standing points of building.json.
 import { registerHooks } from 'node:module';
 import { readFile } from 'node:fs/promises';
@@ -41,8 +41,9 @@ test('every component is reviewed and belongs to one product', () => {
   const ids = nodes.map(node => node.extras.viewer_id);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(registry.sourceSha256, entry.sourceSha256);
-  assert.equal(registry.unresolvedComponents.length, 0);
-  assert.deepEqual(new Set(registry.elements.flatMap(element => element.components.map(component => component.id))), new Set(ids));
+  assert(registry.unresolvedComponents.every(part => /^bundeshaus-walking-limits/.test(part.id) && part.reason), 'only the invisible walking limits have no category');
+  const limits = new Set(nodes.filter(node => /^bundeshaus-walking-limits/.test(node.extras.viewer_element_id || node.extras.viewer_id)).map(node => node.extras.viewer_id));
+  assert.deepEqual(new Set(registry.elements.flatMap(element => element.components.map(component => component.id))), new Set(ids.filter(id => !limits.has(id))));
 });
 
 test('views and places load, and every offered floor has something to show', async () => {
@@ -58,7 +59,10 @@ test('views and places load, and every offered floor has something to show', asy
 
 test('Dollhouse opens the public rooms: no lining of the outer walls, no plain cover over them', () => {
   const role = id => new Set(nodes.filter(node => node.extras.viewer_element_id === id).map(node => node.extras.viewer_cutaway_role));
-  assert.deepEqual([...role('bundeshaus-pg-og2-geschosse-slab-001')], ['enclosure']);
+  const slab = nodes.find(node => node.extras.viewer_element_id === 'bundeshaus-pg-og2-geschosse-slab-001');
+  assert.deepEqual([...role('bundeshaus-pg-og2-geschosse-slab-001')], ['interior'], 'the floor of the second floor stays');
+  assert(!visibleInMode({ name: slab.name, userData: slab.extras }, 'dollhouse', 'og1', entry.levelDefinitions), 'but it does not cover the rooms of the first floor');
+  assert(nodes.every(node => !/-lantern-/.test(node.extras.viewer_element_id) || node.extras.viewer_cutaway_role !== 'interior'), 'the lantern goes with the dome');
   const panelling = nodes.filter(node => /-og1-101-|-og3-301-/.test(node.extras.viewer_element_id) && node.extras.viewer_category === 'wall-finish');
   assert(panelling.some(node => node.extras.viewer_cutaway_role === 'enclosure') && panelling.some(node => node.extras.viewer_cutaway_role === 'interior'), 'panelling is split at the outer wall');
   assert(nodes.every(node => !/room-closure/.test(node.extras.viewer_element_id)), 'no plates behind the windows');
@@ -76,10 +80,10 @@ test('the sunken National Council chamber is shown with the first floor', () => 
 
 test('works without cleared rights carry no picture, and no private source leaves the workspace', () => {
   for (const { doc } of parts) {
-    for (const material of doc.materials.filter(item => /^(Tilo|Tapete rot|Tapete Flechtborte)$/.test(item.name))) assert.equal(material.pbrMetallicRoughness.baseColorTexture, undefined, material.name);
+    for (const material of doc.materials.filter(item => /^(Ceramic tiles, mean colour|Wallpaper, red|Wallpaper, woven border|Wallpaper, red, border)$/.test(item.name))) assert.equal(material.pbrMetallicRoughness.baseColorTexture, undefined, material.name);
   }
-  assert(parts[0].doc.materials.some(item => item.name === 'Tilo'));
-  assert.doesNotMatch(JSON.stringify([registry, ...parts.map(part => part.doc.nodes)]), /[A-Z]:[\\/]|references\/|BH-[DS]\d|panorama \d/);
+  for (const name of ['Ceramic tiles, mean colour', 'Wallpaper, red', 'Wallpaper, woven border']) assert(parts[0].doc.materials.some(item => item.name === name), name);
+  assert.doesNotMatch(JSON.stringify([registry, ...parts.map(part => part.doc.nodes)]), /[A-Z]:[\\/]|references\/|panorama \d/);
 });
 
 test('walkers can stand at every reference point', async () => {

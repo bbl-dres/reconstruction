@@ -8,7 +8,7 @@ const source = JSON.parse(await readFile(new URL('catalog.json', root), 'utf8'))
 const catalog = parseCatalog(source);
 
 test('the public catalog publishes only the latest version, selected by default', () => {
-  assert.equal(catalog.length, 1, 'Move retired versions to work/archive/models/ (see docs/viewer.md, Conversion and imports)');
+  assert.equal(catalog.length, 1, 'Move retired versions to work/archive/models/ (see docs/delivery-guide.md, Tools and older Blender models)');
   assert.equal(source.models.length, catalog.length, 'Every published entry must parse');
   assert.equal(source.default, catalog[0].id);
   assert.equal(chooseModel(catalog).id, source.default);

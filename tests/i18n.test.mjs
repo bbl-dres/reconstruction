@@ -37,7 +37,8 @@ test('every key the shell and the viewer ask for exists, and every key is used',
   // Keys also appear in conditionals, t(open ? 'a' : 'b'), or are built from a value.
   const used = new Set(requested);
   for (const source of scripts) for (const [, key] of source.matchAll(/'([a-z]+\.[A-Za-z]+)'/g)) used.add(key);
-  for (const [prefix, values] of Object.entries({ 'mode.': ['orbit', 'dollhouse', 'plan'], 'quality.': ['auto', 'high', 'low'], 'confidence.': ['low', 'medium', 'high'] })) {
+  for (const [prefix, values] of Object.entries({ 'mode.': ['orbit', 'dollhouse', 'plan'], 'quality.': ['auto', 'high', 'low'], 'confidence.': ['low', 'medium', 'high'],
+    'quantity.': ['openingArea', 'outerFrameArea', 'netGlazingArea', 'floorArea', 'length', 'grossSideArea', 'netSideArea', 'netVolume', 'netArea', 'projectedArea', 'surfaceArea', 'glassShare', 'width', 'count'] })) {
     for (const value of values) used.add(prefix + value);
   }
   for (const key of Object.keys(tables.en)) assert.ok(used.has(key), `unused key ${key}`);

@@ -1,0 +1,17 @@
+{
+  "recipe": {
+    "codec": "meshoptimizer-1.2.0",
+    "extension": "EXT_meshopt_compression",
+    "lossless": true,
+    "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+    "gzipLevel": 6
+  },
+  "models": [
+    {
+      "version": "v009",
+      "originalBytes": 50618220,
+      "meshoptBytes": 46324404,
+      "transferBytes": 17485241
+    }
+  ]
+}

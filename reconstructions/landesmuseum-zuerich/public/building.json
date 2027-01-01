@@ -17,42 +17,42 @@
       "label": "In the forecourt",
       "description": "Forecourt with the gate tower of 1898. The museum entrance lies in the curved front on the right. Sources: published plans, photographs and the city's 3D model.",
       "position": [
-        78.0,
+        78,
         -0.038,
-        -11.0
+        -11
       ],
       "target": [
-        50.0,
-        8.0,
-        -28.0
+        50,
+        8,
+        -28
       ]
     },
     "courtyard": {
       "label": "In the courtyard",
       "description": "The courtyard between the old building and the extension, with the north side of the great hall. Sources: published plans, a panorama and photographs.",
       "position": [
-        12.0,
+        12,
         -1.001,
-        -47.0
+        -47
       ],
       "target": [
-        2.0,
-        12.0,
-        -9.0
+        2,
+        12,
+        -9
       ]
     },
     "passage": {
       "label": "Under the extension",
       "description": "The extension bridges the way from the park to the courtyard. Its underside is folded. Sources: published plans and sections, the city's 3D model; the folds are fitted to three plan cuts.",
       "position": [
-        24.0,
+        24,
         -2.022,
-        -92.0
+        -92
       ],
       "target": [
-        18.0,
-        4.0,
-        -66.0
+        18,
+        4,
+        -66
       ]
     },
     "entrance-foyer": {
@@ -101,12 +101,12 @@
       "label": "Hall of columns",
       "description": "Ground floor below the great hall, with twelve columns, terrazzo floor and board-marked concrete vaults of 2008. The exhibition walls are not modelled. Sources: published plans and section, photographs.",
       "position": [
-        -21.0,
+        -21,
         0.0,
         4.2
       ],
       "target": [
-        -6.0,
+        -6,
         2.6,
         -1.0
       ]
@@ -120,7 +120,7 @@
         0.3
       ],
       "target": [
-        -5.0,
+        -5,
         12.4,
         0.3
       ]
@@ -134,7 +134,7 @@
         -22.0
       ],
       "target": [
-        -36.0,
+        -36,
         2.4,
         -25.2
       ]
@@ -150,7 +150,7 @@
       "target": [
         -47.7,
         3.8,
-        -30.0
+        -30
       ]
     },
     "mellingen-room": {
@@ -176,7 +176,7 @@
         -47.0
       ],
       "target": [
-        -38.0,
+        -38,
         3.4,
         -50.3
       ]
@@ -218,7 +218,7 @@
         -84.7
       ],
       "target": [
-        31.0,
+        31,
         6.4,
         -78.5
       ]
@@ -232,7 +232,7 @@
         -65.7
       ],
       "target": [
-        -8.0,
+        -8,
         14.2,
         -67.2
       ]
@@ -242,7 +242,7 @@
       "description": "Reading room on the first floor of the extension, with a terrace behind the glazed screen. Sources: published plans; furniture simplified.",
       "position": [
         44.5,
-        7.18,
+        7.3,
         -103.8
       ],
       "target": [
@@ -292,7 +292,7 @@
       },
       {
         "id": "dach",
-        "label": "Third floor (pavilion)",
+        "label": "Attic",
         "elevation": 16.6,
         "min": 16.1,
         "max": 63.0

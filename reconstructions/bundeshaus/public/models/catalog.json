@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "bundeshaus-v029",
-      "label": "v029",
-      "version": 29,
-      "building": "./bundeshaus-v029/building-meshopt-2a1a28c2281748aa.glb.gz",
-      "surroundings": "./bundeshaus-v029/surroundings-meshopt-3d4712e815bee561.glb.gz",
-      "metadata": "./bundeshaus-v029/viewer.json",
-      "sourceSha256": "fdacc219e46d2e6cda112b39f3f460288ee7eca736712c0df084187aad37a771",
+      "id": "bundeshaus-v030",
+      "label": "v030",
+      "version": 30,
+      "building": "./bundeshaus-v030/building-meshopt-aefa2a681833597e.glb.gz",
+      "surroundings": "./bundeshaus-v030/surroundings-meshopt-606c828cce9617e3.glb.gz",
+      "metadata": "./bundeshaus-v030/viewer.json",
+      "sourceSha256": "3dab8e094d57955cb889a042a08373f994309fd7659546180c183c5e7b213139",
       "levels": [
         "all",
         "tp",
@@ -17,43 +17,43 @@
         "og2",
         "og3"
       ],
-      "meshCount": 9846,
+      "meshCount": 11198,
       "location": {
-        "latitude": 46.9465553,
-        "longitude": 7.4442295,
+        "latitude": 46.946555,
+        "longitude": 7.444229,
         "timeZone": "Europe/Zurich",
-        "enuToModelDegrees": -6.9578,
-        "source": "bundeshaus-v029/model_georeference.json; ENU rotated into the model frame"
+        "enuToModelDegrees": -6.9585,
+        "source": "bundeshaus-v030/model_georeference.json; ENU rotated into the model frame, approximate"
       },
-      "bim": "./bundeshaus-v029/bim-68bf3bbd8d11494c.json",
-      "ifc": "./bundeshaus-v029/reference-45c4293ac32ba0ab.ifczip",
+      "bim": "./bundeshaus-v030/bim-49c2a4a3a7c196b4.json",
+      "ifc": "./bundeshaus-v030/reference-b5e633af92db422d.ifczip",
       "levelDefinitions": {
         "tp": {
-          "label": "Tiefparterre",
+          "label": "Lower ground floor",
           "elevation": -4.3,
           "min": -7.0,
           "max": -2.2
         },
         "hp": {
-          "label": "Hochparterre",
+          "label": "Raised ground floor",
           "elevation": 0.0,
           "min": -2.2,
           "max": 4.7
         },
         "og1": {
-          "label": "1. Obergeschoss",
+          "label": "First floor",
           "elevation": 5.0,
           "min": 3.85,
           "max": 10.5
         },
         "og2": {
-          "label": "2. Obergeschoss",
+          "label": "Second floor",
           "elevation": 11.15,
           "min": 10.5,
           "max": 15.5
         },
         "og3": {
-          "label": "3. Obergeschoss",
+          "label": "Third floor",
           "elevation": 15.95,
           "min": 15.5,
           "max": 19.5
@@ -61,5 +61,5 @@
       }
     }
   ],
-  "default": "bundeshaus-v029"
+  "default": "bundeshaus-v030"
 }

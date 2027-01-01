@@ -17,7 +17,7 @@
 // With plausible albedos (painted white ~0.80, lime plaster ~0.70, stone 0.4-0.5, clay tile ~0.26, grass
 // ~0.15) a sunlit plaster facade lands just below the tone-mapping shoulder and a facade in shade at about
 // 40 % of it - the contrast of a sunny photograph - while roofs and lawns keep their colour. Models author
-// base colours in those ranges (docs/viewer.md, Model contract); the lighting does not compensate for bright albedo.
+// base colours in those ranges (docs/delivery-guide.md, Base colours); the lighting does not compensate for bright albedo.
 import { BackSide, Color, Float32BufferAttribute, MathUtils, Mesh, MeshBasicMaterial, NeutralToneMapping, PMREMGenerator,
   Scene, SphereGeometry, Vector3 } from 'three';
 

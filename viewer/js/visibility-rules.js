@@ -1,5 +1,11 @@
 import { modelScope } from './model-scope.js?v=site-1';
 
+// Whether the surroundings file is shown: the switch is on, and the view is not Floor plan or Dollhouse,
+// which show the building alone. `view` is what the scene shows, also while walking or flying.
+export function surroundingsShown(enabled, view) {
+  return enabled && view !== 'plan' && view !== 'dollhouse';
+}
+
 // The parts of a mesh's visibility that depend only on authored data: its model scope, and the
 // building policy's answer for a view and level. Both are worked out once per mesh and remembered,
 // so a mode or level change reads answers instead of re-running the policy's name and collection

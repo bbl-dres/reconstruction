@@ -3,19 +3,28 @@
 [← Bundeshaus](../README.md)
 
 > [!WARNING]
-> **Experiment – for viewing only.** Built from publicly available data. Not survey-grade and not accurate: do not use it for measurements, planning or any other purpose.
+> **Experiment – for viewing only.** Built from drawings, photographs and open data; the sources are listed in the viewer. Not survey-grade and not accurate: do not use it for measurements, planning or any other purpose.
 
 The current version is the one folder in `models/`:
 
 | File | Content |
 |---|---|
+| `building-*.glb.gz`, `surroundings-*.glb.gz` | Building and surroundings as glTF, compressed with Meshopt and gzip |
+| `bim-*.json` | BIM data: elements, types, storeys, rooms, buildings and the project with its map reference |
 | `reference-*.ifczip` | IFC4 reference model, zipped (rename to `.zip` if your tool needs it) |
-| `building-*.glb.gz`, `surroundings-*.glb.gz` | Building and surroundings as glTF, Meshopt-compressed and gzipped |
-| `bim-*.json` | Product registry: products, types and storeys |
 | `viewer.json` | Saved views and places |
-| `model_georeference.json` | Geographic reference |
-| `*.report.json` | Export records |
+| `model_georeference.json` | Position on the map: origin, height, rotation and reference points |
+| `*.report.json` | Export records: checksums, sizes, versions |
 
-`building.json` and `about.html` configure the viewer; `models/compression.json` records delivery sizes. `profiles/` and `policy/` belong to the versions up to v027 and are kept for the tests that read them. Surroundings data: © swisstopo. Photographs behind the paintings and stained glass: several are CC BY-SA 4.0, so reuse of these pictures needs the credits in [THIRD_PARTY.md](../../../THIRD_PARTY.md#artworks-in-the-bundeshaus).
+`models/catalog.json` names the published version, `models/compression.json` records the file sizes. `building.json` and `about.html` configure the viewer. `profiles/` and `policy/` belong to older versions; the tests and the older Blender importer still use them.
 
-Everything in `public/` is published; evidence and source files stay in `../work/`.
+Rooms that are not open to visitors are blank rooms called "Not public", in the web model and in the IFC file.
+
+**Data credits** (they apply to every file here, also when it is passed on alone)
+
+- Terrain, heights and neighbouring buildings: © swisstopo.
+- Cadastral survey: © Canton of Bern.
+- Streets contain data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/).
+- Paintings and stained glass: photographs from Wikimedia Commons, several under CC BY-SA 4.0. Reuse needs the credits in [THIRD_PARTY.md](../../../THIRD_PARTY.md#artworks-in-the-bundeshaus).
+
+Everything in this folder is published; evidence and source files are not part of it.

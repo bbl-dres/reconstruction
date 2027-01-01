@@ -5,6 +5,7 @@
   "place": "Rome, Italy",
   "models": "models/",
   "about": "about.html",
+  "downloads": "https://github.com/bbl-dres/reconstruction/tree/main/reconstructions/villa-maraini/public",
   "links": [
     {
       "label": "Istituto Svizzero",
@@ -17,8 +18,8 @@
   ],
   "walkStarts": {
     "rialzato": {
-      "label": "Salone",
-      "description": "Salone of the piano rialzato, with herringbone oak and the doors to the atrio. Sources: plans of the storeys and rooms, photographs.",
+      "label": "Drawing room",
+      "description": "Drawing room of the raised ground floor, with herringbone oak and the doors to the atrium. Sources: plans of the storeys and rooms, photographs.",
       "position": [
         0,
         0.003,
@@ -31,8 +32,8 @@
       ]
     },
     "atrio": {
-      "label": "Atrio",
-      "description": "Vaulted hall between the entrance and the ceremonial stair. Sources: plans of the storeys and rooms, photographs.",
+      "label": "Atrium",
+      "description": "Vaulted hall between the entrance and the main stair. Sources: plans of the storeys and rooms, photographs.",
       "position": [
         0,
         0.0,
@@ -45,7 +46,7 @@
       ]
     },
     "sala-ricevimenti": {
-      "label": "Sala ricevimenti",
+      "label": "Reception room",
       "description": "Reception room with breccia columns, stucco arches and parquet. Sources: plans of the storeys and rooms, photographs.",
       "position": [
         -8,
@@ -74,7 +75,7 @@
     },
     "gallery": {
       "label": "Gallery of the first floor",
-      "description": "Gallery round the ceremonial stair. Sources: plans of the storeys and rooms, photographs.",
+      "description": "Gallery round the main stair. Sources: plans of the storeys and rooms, photographs.",
       "position": [
         0,
         5.72,
@@ -84,6 +85,20 @@
         0,
         4.8,
         -9
+      ]
+    },
+    "street-gate": {
+      "label": "Entrance gate",
+      "description": "Gate at the street, the way into the garden. Sources: plans of the garden and site, photographs.",
+      "position": [
+        -21.3,
+        -13.13,
+        -38.6
+      ],
+      "target": [
+        -18,
+        -11,
+        -32
       ]
     },
     "forecourt": {
@@ -104,19 +119,19 @@
       "label": "Garden",
       "description": "Lawn before the garden front. Sources: plans of the garden and site, aerial views.",
       "position": [
-        0,
-        -2.875,
-        24
+        6.5,
+        -2.882,
+        25
       ],
       "target": [
-        0,
-        5,
+        -1,
+        2.5,
         10
       ]
     },
     "sala-lettura": {
-      "label": "Reading room of the library",
-      "description": "Reading room of the library in the lower storey. Sources: plans of the storeys and rooms, photographs.",
+      "label": "Reading room",
+      "description": "Reading room of the library in the lower ground floor. Sources: plans of the storeys and rooms, photographs.",
       "position": [
         9,
         -3.992,
@@ -129,36 +144,36 @@
       ]
     },
     "portineria-ingresso": {
-      "label": "Portineria",
-      "description": "Entrance of the lodge at the street. Sources: building survey of the lodge, photographs.",
+      "label": "Gatehouse, entrance",
+      "description": "Entrance of the gatehouse at the street. Sources: building survey of the lodge, photographs.",
       "position": [
-        -25.2,
+        -25.6,
         -12.637,
-        -24
+        -25.6
       ],
       "target": [
-        -25,
-        -11.2,
-        -20
+        -21,
+        -11.4,
+        -23
       ]
     },
     "saletta": {
-      "label": "Saletta of the Portineria",
-      "description": "Upper room of the lodge round the void over the Sala. Sources: building survey of the lodge, photographs.",
+      "label": "Gatehouse, upper room",
+      "description": "Upper room of the gatehouse round the open middle. Sources: building survey of the lodge, photographs.",
       "position": [
-        -26.5,
+        -26.6,
         -8.747,
-        -17.5
+        -22.6
       ],
       "target": [
-        -24,
-        -7.6,
-        -20
+        -22,
+        -7.5,
+        -22
       ]
     },
     "altana": {
-      "label": "Altana of the Portineria",
-      "description": "Open altana of the lodge with a view of the villa. Sources: building survey of the lodge, photographs.",
+      "label": "Gatehouse, roof loggia",
+      "description": "Open roof loggia of the gatehouse with a view of the villa. Sources: building survey of the lodge, photographs.",
       "position": [
         -24.2,
         -5.457,
@@ -168,6 +183,20 @@
         -10,
         2,
         -5
+      ]
+    },
+    "sala-elvetica": {
+      "label": "Annexe, Sala Elvetica",
+      "description": "Hall for events in the basement of the annexe. Sources: plan of 2006, photographs.",
+      "position": [
+        31,
+        -20.05,
+        46.5
+      ],
+      "target": [
+        39,
+        -18.9,
+        56
       ]
     }
   },
@@ -182,80 +211,101 @@
     "levels": [
       {
         "id": "p1",
-        "label": "Piano 1 · Interrato",
+        "label": "Basement",
         "elevation": -7.55,
         "min": -8.5,
         "max": -4.26
       },
       {
         "id": "p2",
-        "label": "Piano 2 · Seminterrato",
+        "label": "Lower ground floor",
         "elevation": -4.0,
         "min": -4.65,
         "max": -0.31
       },
       {
         "id": "p3",
-        "label": "Piano 3 · Rialzato",
+        "label": "Raised ground floor",
         "elevation": 0.0,
         "min": -1.95,
         "max": 5.31
       },
       {
         "id": "p4",
-        "label": "Piano 4 · Primo",
+        "label": "First floor",
         "elevation": 5.72,
         "min": 5.07,
         "max": 10.51
       },
       {
         "id": "p5",
-        "label": "Piano 5 · Secondo",
+        "label": "Second floor",
         "elevation": 11.12,
         "min": 10.47,
         "max": 15.06
       },
       {
         "id": "p6",
-        "label": "Piano 6 · Torretta inferiore",
+        "label": "Turret, lower level",
         "elevation": 15.32,
         "min": 14.67,
         "max": 17.87
       },
       {
         "id": "p7",
-        "label": "Piano 7 · Torretta superiore",
+        "label": "Turret, upper level",
         "elevation": 18.16,
         "min": 17.51,
         "max": 26.4
       },
       {
         "id": "pt0",
-        "label": "Portineria · Piano terra",
+        "label": "Ground floor, gatehouse",
         "elevation": -12.637,
         "min": -13.2,
         "max": -8.8
       },
       {
         "id": "pt1",
-        "label": "Portineria · Primo piano",
+        "label": "First floor, gatehouse",
         "elevation": -8.747,
         "min": -9.3,
         "max": -5.5
       },
       {
         "id": "pt2",
-        "label": "Portineria · Altana e terrazza",
+        "label": "Roof terrace, gatehouse",
         "elevation": -5.457,
         "min": -6.0,
         "max": 3.4
       },
       {
         "id": "db",
-        "label": "Dependance · Sala Elvetica",
-        "elevation": -19.85,
+        "label": "Basement, annexe",
+        "elevation": -20.05,
         "min": -20.6,
-        "max": -15.6
+        "max": -15.9
+      },
+      {
+        "id": "d0",
+        "label": "Ground floor, annexe",
+        "elevation": -15.55,
+        "min": -16.9,
+        "max": -12.1
+      },
+      {
+        "id": "d1",
+        "label": "First floor, annexe",
+        "elevation": -12.05,
+        "min": -12.6,
+        "max": -8.55
+      },
+      {
+        "id": "d2",
+        "label": "Roof terrace, annexe",
+        "elevation": -8.5,
+        "min": -9.0,
+        "max": -3.0
       }
     ]
   },

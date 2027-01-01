@@ -11,7 +11,7 @@ export function localParts(date, timeZone = 'Europe/Zurich') {
 export const daysInYear = year => (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86400000;
 export const dayOfYear = ({ year, month, day }) => Math.round((Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 1)) / 86400000) + 1;
 
-// Date inputs describe a calendar day in Bern, never a browser-local instant.
+// Date inputs describe a calendar day at the site, never a browser-local instant.
 export function calendarSelection(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const [year, month, day] = value.split('-').map(Number);

@@ -1,4 +1,4 @@
-// Default presentation policy for buildings authored to the model contract (docs/viewer.md, Model contract).
+// Default presentation policy for buildings authored to the model contract (docs/delivery-guide.md).
 // It relies only on exported properties: viewer_cutaway_role, viewer_role, viewer_floor_ids and bounds.
 // A building with legacy geometry can supply its own module with the same exports through the
 // "building-policy" entry of its page's import map (see reconstructions/bundeshaus/public/policy/).

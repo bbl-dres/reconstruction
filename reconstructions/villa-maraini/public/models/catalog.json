@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "villa-maraini-v016",
-      "label": "v016",
-      "version": 16,
-      "building": "./villa-maraini-v016/building-meshopt-284e2509ec7793b6.glb.gz",
-      "surroundings": "./villa-maraini-v016/surroundings-meshopt-216bc08f1ecd22ef.glb.gz",
-      "metadata": "./villa-maraini-v016/viewer.json",
-      "sourceSha256": "6b220e2054abeb6f67e9cf295ca2aaf164080bcf95568a31bfbf44c7466b4da0",
+      "id": "villa-maraini-v017",
+      "label": "v017",
+      "version": 17,
+      "building": "./villa-maraini-v017/building-meshopt-a48ea0ea142c495b.glb.gz",
+      "surroundings": "./villa-maraini-v017/surroundings-meshopt-fbb3da438a353818.glb.gz",
+      "metadata": "./villa-maraini-v017/viewer.json",
+      "sourceSha256": "b86daf97abda37accf9d258414a11783698cad3c0c79bf37ae7dd3ecc88dc8e1",
       "levels": [
         "all",
         "p1",
@@ -21,87 +21,108 @@
         "pt0",
         "pt1",
         "pt2",
-        "db"
+        "db",
+        "d0",
+        "d1",
+        "d2"
       ],
-      "meshCount": 11638,
+      "meshCount": 10221,
       "location": {
-        "latitude": 41.9063479,
-        "longitude": 12.4876595,
+        "latitude": 41.906348,
+        "longitude": 12.487659,
         "timeZone": "Europe/Rome",
-        "enuToModelDegrees": 51.821,
-        "source": "villa-maraini-v016/model_georeference.json; ENU rotated into the model frame, approximate"
+        "enuToModelDegrees": 51.8211,
+        "source": "villa-maraini-v017/model_georeference.json; ENU rotated into the model frame, approximate"
       },
-      "bim": "./villa-maraini-v016/bim-86512ce0ab9eaaef.json",
-      "ifc": "./villa-maraini-v016/reference-f3adb42489b335b2.ifczip",
+      "bim": "./villa-maraini-v017/bim-b0d8903f6ef86a79.json",
+      "ifc": "./villa-maraini-v017/reference-02120c10d0cb67ce.ifczip",
       "levelDefinitions": {
         "p1": {
-          "label": "Piano 1 · Interrato",
+          "label": "Basement",
           "elevation": -7.55,
           "min": -8.5,
           "max": -4.26
         },
         "p2": {
-          "label": "Piano 2 · Seminterrato",
+          "label": "Lower ground floor",
           "elevation": -4.0,
           "min": -4.65,
           "max": -0.31
         },
         "p3": {
-          "label": "Piano 3 · Rialzato",
+          "label": "Raised ground floor",
           "elevation": 0.0,
           "min": -1.95,
           "max": 5.31
         },
         "p4": {
-          "label": "Piano 4 · Primo",
+          "label": "First floor",
           "elevation": 5.72,
           "min": 5.07,
           "max": 10.51
         },
         "p5": {
-          "label": "Piano 5 · Secondo",
+          "label": "Second floor",
           "elevation": 11.12,
           "min": 10.47,
           "max": 15.06
         },
         "p6": {
-          "label": "Piano 6 · Torretta inferiore",
+          "label": "Turret, lower level",
           "elevation": 15.32,
           "min": 14.67,
           "max": 17.87
         },
         "p7": {
-          "label": "Piano 7 · Torretta superiore",
+          "label": "Turret, upper level",
           "elevation": 18.16,
           "min": 17.51,
           "max": 26.4
         },
         "pt0": {
-          "label": "Portineria · Piano terra",
+          "label": "Ground floor, gatehouse",
           "elevation": -12.637,
           "min": -13.2,
           "max": -8.8
         },
         "pt1": {
-          "label": "Portineria · Primo piano",
+          "label": "First floor, gatehouse",
           "elevation": -8.747,
           "min": -9.3,
           "max": -5.5
         },
         "pt2": {
-          "label": "Portineria · Altana e terrazza",
+          "label": "Roof terrace, gatehouse",
           "elevation": -5.457,
           "min": -6.0,
           "max": 3.4
         },
         "db": {
-          "label": "Dependance · Sala Elvetica",
-          "elevation": -19.85,
+          "label": "Basement, annexe",
+          "elevation": -20.05,
           "min": -20.6,
-          "max": -15.6
+          "max": -15.9
+        },
+        "d0": {
+          "label": "Ground floor, annexe",
+          "elevation": -15.55,
+          "min": -16.9,
+          "max": -12.1
+        },
+        "d1": {
+          "label": "First floor, annexe",
+          "elevation": -12.05,
+          "min": -12.6,
+          "max": -8.55
+        },
+        "d2": {
+          "label": "Roof terrace, annexe",
+          "elevation": -8.5,
+          "min": -9.0,
+          "max": -3.0
         }
       }
     }
   ],
-  "default": "villa-maraini-v016"
+  "default": "villa-maraini-v017"
 }

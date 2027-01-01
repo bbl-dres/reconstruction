@@ -2,49 +2,50 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "landgut-lohn-v008",
-      "label": "v008",
-      "version": 8,
-      "building": "./landgut-lohn-v008/building-meshopt-16e7cf5ca965133d.glb",
-      "surroundings": "./landgut-lohn-v008/surroundings-meshopt-2a85a72e1755d514.glb",
-      "metadata": "./landgut-lohn-v008/viewer.json",
-      "sourceSha256": "6e7a20ed1a8eba0837c4451700a74ee3a489e719602747266e6136563773fb27",
+      "id": "landgut-lohn-v009",
+      "label": "v009",
+      "version": 9,
+      "building": "./landgut-lohn-v009/building-meshopt-081c9bc60c9432c9.glb.gz",
+      "surroundings": "./landgut-lohn-v009/surroundings-meshopt-35fc77838258b8af.glb.gz",
+      "metadata": "./landgut-lohn-v009/viewer.json",
+      "sourceSha256": "6bcbef414a0bd10c23c34ce84030ee430199ac5352435fa3b1c751a8a5878663",
       "levels": [
         "all",
         "eg",
         "og1",
         "dg"
       ],
-      "meshCount": 1414,
+      "meshCount": 5835,
       "location": {
-        "latitude": 46.90861792676888,
-        "longitude": 7.4747328725895095,
+        "latitude": 46.90862,
+        "longitude": 7.474729,
         "timeZone": "Europe/Zurich",
-        "enuToModelDegrees": 34.84847491739849,
-        "source": "research/model_georeference.json; ENU rotated into Blender XY"
+        "enuToModelDegrees": 34.8742,
+        "source": "landgut-lohn-v009/model_georeference.json; ENU rotated into the model frame, approximate"
       },
+      "bim": "./landgut-lohn-v009/bim-2e7d0ed9d61e6087.json",
+      "ifc": "./landgut-lohn-v009/reference-65d2c339bcf27493.ifczip",
       "levelDefinitions": {
         "eg": {
-          "label": "EG",
-          "elevation": 1.45,
+          "label": "Ground floor",
+          "elevation": 1.35,
           "min": -0.6,
-          "max": 5.35
+          "max": 5.3
         },
         "og1": {
-          "label": "1. OG",
-          "elevation": 5.54,
+          "label": "First floor",
+          "elevation": 5.46,
           "min": 3.9,
-          "max": 8.8
+          "max": 8.6
         },
         "dg": {
-          "label": "Dachgeschoss",
-          "elevation": 8.84,
-          "min": 8.8,
+          "label": "Attic",
+          "elevation": 8.62,
+          "min": 8.6,
           "max": 18.0
         }
-      },
-      "bim": "./landgut-lohn-v008/bim-f967abce862d6cbe.json",
-      "ifc": "./landgut-lohn-v008/reference-b664fefb68193fd1.ifczip"
+      }
     }
-  ]
+  ],
+  "default": "landgut-lohn-v009"
 }

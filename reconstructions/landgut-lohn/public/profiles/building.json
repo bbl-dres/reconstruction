@@ -1,14 +1,14 @@
 {
-  "id": "landgut-lohn",
-  "title": "Landgut Lohn",
-  "includeCollectionPrefixes": [
-    "Site",
-    "Main_House",
-    "Dependency",
-    "Passage"
-  ],
-  "notes": [
-    "Every exported object carries authored viewer_id, viewer_role, viewer_cutaway_role and viewer_floor_ids (docs/model-contract.md); the default viewer policy needs nothing else.",
-    "Types (shared prototypes) and Reference (panorama camera rigs) are deliberately excluded."
-  ]
+ "id": "landgut-lohn",
+ "title": "Landgut Lohn",
+ "includeCollectionPrefixes": [
+  "Site",
+  "Main_House",
+  "Dependency",
+  "Passage"
+ ],
+ "notes": [
+  "From v009 on the model is written by the BIMCraft web export: every node carries its roles and storeys, the default viewer policy needs nothing else (docs/delivery-guide.md).",
+  "includeCollectionPrefixes belongs to the export of the versions up to v008."
+ ]
 }

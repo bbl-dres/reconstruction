@@ -19,9 +19,10 @@
   "walkStarts": {
     "entrance": {
       "label": "West loggia (entrance)",
+      "description": "Entrance between the four sandstone piers. Sources: floor plan 2005, photographs.",
       "position": [
         -17.48,
-        3.05,
+        1.35,
         -3.99
       ],
       "target": [
@@ -31,10 +32,11 @@
       ]
     },
     "halle": {
-      "label": "Halle (Vestibül)",
+      "label": "Hall",
+      "description": "Octagonal hall in the middle of the house, with niches in its slanting corners. Sources: floor plan 2005, tour 2019.",
       "position": [
         -7.78,
-        3.05,
+        1.35,
         -3.98
       ],
       "target": [
@@ -44,23 +46,67 @@
       ]
     },
     "salon": {
-      "label": "Grosser Salon",
+      "label": "Large salon",
+      "description": "The principal reception room behind the garden front, with its round tiled stove. Sources: floor plan 2005, tour 2019.",
       "position": [
         -7.78,
-        3.05,
+        1.35,
         -0.04
       ],
       "target": [
-        -7.78,
-        2.85,
-        2.66
+        -5,
+        2.7,
+        2.4
+      ]
+    },
+    "rauchzimmer": {
+      "label": "Smoking room",
+      "description": "The smoking room (Fumoir) with its seat furniture in pink damask, as furnished in 2019. Sources: floor plan 2005, tour 2019.",
+      "position": [
+        -13.5,
+        1.35,
+        0.5
+      ],
+      "target": [
+        -17,
+        2.5,
+        1.5
+      ]
+    },
+    "kleines-esszimmer": {
+      "label": "Small dining room",
+      "description": "Small dining room with a turquoise tiled stove and a built-in china cabinet. Sources: floor plan 2005, tour 2019.",
+      "position": [
+        -1.8,
+        1.35,
+        2.0
+      ],
+      "target": [
+        1.5,
+        2.6,
+        -0.5
+      ]
+    },
+    "stair-hall": {
+      "label": "Stair hall",
+      "description": "Stone stair behind the Tuscan columns of the hall. Sources: floor plan 2005, tour 2019.",
+      "position": [
+        -6.78,
+        1.35,
+        -6.1
+      ],
+      "target": [
+        -9.5,
+        3.6,
+        -10
       ]
     },
     "peristyl": {
-      "label": "Peristyl",
+      "label": "Peristyle",
+      "description": "The glazed passage of 1959/60 between the main house and the annexe. Sources: floor plan 2005, tour 2019.",
       "position": [
         4.92,
-        2.2,
+        0.485,
         -3.99
       ],
       "target": [
@@ -70,10 +116,11 @@
       ]
     },
     "speisesaal": {
-      "label": "Speisesaal",
+      "label": "Dining room",
+      "description": "The dining hall in the former stables, today the annexe. Sources: floor plan 2005, tour 2019.",
       "position": [
         22.32,
-        2.2,
+        0.485,
         -4.24
       ],
       "target": [
@@ -83,16 +130,73 @@
       ]
     },
     "obere-halle": {
-      "label": "Obere Halle (1. OG)",
+      "label": "Upper hall",
+      "description": "Upper hall with its arcade towards the stair. Sources: floor plan 2005, tour 2019.",
       "position": [
         -9.08,
-        7.14,
+        5.46,
         -3.94
       ],
       "target": [
         -3.08,
         7.04,
         -4.04
+      ]
+    },
+    "churchill-zimmer": {
+      "label": "Churchill room",
+      "description": "The large guest room in the north-east corner (Churchill stayed at Lohn in 1946). Sources: floor plan 2005, tour 2019.",
+      "position": [
+        -2.5,
+        5.46,
+        -6.5
+      ],
+      "target": [
+        2,
+        6.8,
+        -9
+      ]
+    },
+    "west-portico": {
+      "label": "West portico",
+      "description": "Entrance front with four giant sandstone piers, the balustrade of the upper loggia and the segmental pediment. Sources: plan of the front 1960, photographs.",
+      "position": [
+        -30.58,
+        0.397,
+        -3.99
+      ],
+      "target": [
+        -19.08,
+        5.5,
+        -3.99
+      ]
+    },
+    "garden-front": {
+      "label": "Garden front",
+      "description": "South front with the central pediment and the terrace before the large salon. Sources: drawings of the front, photographs.",
+      "position": [
+        -7.78,
+        -0.163,
+        21.0
+      ],
+      "target": [
+        -7.78,
+        5,
+        1.16
+      ]
+    },
+    "peristyl-courtyard": {
+      "label": "Peristyle from the garden",
+      "description": "The glazed passage between the two houses. Sources: photographs, laser scan 2023.",
+      "position": [
+        9.92,
+        0.48,
+        9.16
+      ],
+      "target": [
+        9.92,
+        2,
+        -3.99
       ]
     }
   },
@@ -107,25 +211,26 @@
     "levels": [
       {
         "id": "eg",
-        "label": "EG",
-        "elevation": 1.45,
+        "label": "Ground floor",
+        "elevation": 1.35,
         "min": -0.6,
-        "max": 5.35
+        "max": 5.3
       },
       {
         "id": "og1",
-        "label": "1. OG",
-        "elevation": 5.54,
+        "label": "First floor",
+        "elevation": 5.46,
         "min": 3.9,
-        "max": 8.8
+        "max": 8.6
       },
       {
         "id": "dg",
-        "label": "Dachgeschoss",
-        "elevation": 8.84,
-        "min": 8.8,
+        "label": "Attic",
+        "elevation": 8.62,
+        "min": 8.6,
         "max": 18.0
       }
     ]
-  }
+  },
+  "planLevel": "eg"
 }

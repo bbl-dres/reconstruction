@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "chateau-de-prangins-v001",
-      "label": "v001",
-      "version": 1,
-      "building": "./chateau-de-prangins-v001/building-meshopt-393a62ddfb42bba3.glb.gz",
-      "surroundings": "./chateau-de-prangins-v001/surroundings-meshopt-9bda0e61cc4d0d30.glb.gz",
-      "metadata": "./chateau-de-prangins-v001/viewer.json",
-      "sourceSha256": "393b35650c0e7da738c2a1096cdf583753409d21b0701ab010af83af61ed64eb",
+      "id": "chateau-de-prangins-v002",
+      "label": "v002",
+      "version": 2,
+      "building": "./chateau-de-prangins-v002/building-meshopt-2815ca1e68a57f6b.glb.gz",
+      "surroundings": "./chateau-de-prangins-v002/surroundings-meshopt-65d4dc275eb1eac4.glb.gz",
+      "metadata": "./chateau-de-prangins-v002/viewer.json",
+      "sourceSha256": "2690051917fda2e1ad0d7da8a50c2ec6a7117c7cfb185e084c93993970c71236",
       "levels": [
         "all",
         "ss",
@@ -16,19 +16,19 @@
         "e1",
         "e2"
       ],
-      "meshCount": 8219,
+      "meshCount": 8922,
       "location": {
-        "latitude": 46.394167,
-        "longitude": 6.251508,
+        "latitude": 46.394154,
+        "longitude": 6.251519,
         "timeZone": "Europe/Zurich",
         "enuToModelDegrees": -62.9192,
-        "source": "chateau-de-prangins-v001/model_georeference.json; ENU rotated into the model frame"
+        "source": "chateau-de-prangins-v002/model_georeference.json; ENU rotated into the model frame, approximate"
       },
-      "bim": "./chateau-de-prangins-v001/bim-7721f4973ecfc1d5.json",
-      "ifc": "./chateau-de-prangins-v001/reference-86b99b64149060c9.ifczip",
+      "bim": "./chateau-de-prangins-v002/bim-3015d411c709504b.json",
+      "ifc": "./chateau-de-prangins-v002/reference-9ab2318453c68c92.ifczip",
       "levelDefinitions": {
         "ss": {
-          "label": "Cellar",
+          "label": "Basement",
           "elevation": -4.43,
           "min": -6.6,
           "max": -1.1
@@ -54,5 +54,5 @@
       }
     }
   ],
-  "default": "chateau-de-prangins-v001"
+  "default": "chateau-de-prangins-v002"
 }

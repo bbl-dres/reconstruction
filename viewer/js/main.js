@@ -3,7 +3,7 @@ import { loadGLB, paintOpportunity, prepareStaticModel, releaseImagesAfterUpload
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { LEVELS, visibleInMode, collisionCandidate } from 'building-policy';
 import { building } from './building-config.js?v=studio-1';
-import { Walker, combineWorlds } from './walking.js?v=ground-1';
+import { Walker, combineWorlds } from './walking.js?v=duck-1';
 import { prepareCollisionWorld } from './collision-loader.js?v=terrain-2';
 import { restoreView, navigateView, settle, toPlan, fromPlan, copyPerspective, eyeLevelFov, fitDistance, nearLimit } from './view-navigation.js?v=near-1';
 import { readViewURL, writeViewURL, defaultPlanLevel } from './view-url.js?v=plan-2';
@@ -15,7 +15,7 @@ import { createSurroundingsStyle } from './surroundings-style.js?v=scope-1';
 import { modelScope } from './model-scope.js?v=site-1';
 import { parseMetadata, describeElement } from './model-metadata.js?v=start-1';
 import { wirePicking, highlightElement, highlightElements } from './inspection.js?v=clip-4';
-import { parseBimRegistry, describeProduct } from './bim-registry.js?v=redesign-1';
+import { parseBimRegistry, describeProduct } from './bim-registry.js?v=source-1';
 import { parseCatalog, chooseModel } from './model-catalog.js?v=archive-levels-1';
 import { Daylight } from './daylight.js?v=studio-1';
 import { STUDIO, studioSunDirection, applyStudioLights, createSkyEnvironment } from './lighting.js?v=sky-ibl-1';
@@ -25,7 +25,7 @@ import { wireTouchWalk } from './touch-walk.js';
 import { createFrameLoop } from './frame-loop.js';
 import { fitDirectionalShadow, shadowCoverage } from './shadow-fit.js?v=near-1';
 import { buildModelTree, filterTree, hiddenBy, hiddenMeshes, ancestors, elementsUnder, humanize, cleanName } from './model-tree.js?v=redesign-1';
-import { createVisibilityRules } from './visibility-rules.js?v=rules-1';
+import { createVisibilityRules, surroundingsShown } from './visibility-rules.js?v=rules-2';
 import { createCutPlanes } from './plan-cut.js?v=attach-1';
 import { blendGlass, singlePass } from './glass.js?v=blend-2';
 import { compileScene, compileVariants } from './shader-warmup.js?v=warmup-2';
@@ -536,7 +536,7 @@ function applyVisibility() {
 
 function refreshSurroundings() {
   const enabled = $('surroundings').checked;
-  const visible = enabled && state.mode !== 'plan';
+  const visible = surroundingsShown(enabled, displayMode());
   if (surroundings.root) {
     const display = visible && surroundings.prepared;
     const changed = surroundings.root.visible !== display;
@@ -554,7 +554,7 @@ function refreshSurroundings() {
   if (state.ready && enabled !== appliedSurroundings) applyVisibility();
   $('retry-surroundings').hidden = !surroundings.error;
   setText('surroundings-status', surroundings.error ? t('surroundings.unavailable')
-    : enabled && state.mode === 'plan' ? t('surroundings.pausedInPlan')
+    : enabled && !visible ? t(state.mode === 'plan' ? 'surroundings.pausedInPlan' : 'surroundings.pausedInDollhouse')
       : enabled && surroundings.loading ? (surroundings.phase !== 'download' ? t('surroundings.preparing') : surroundings.progress === null ? t('surroundings.starting') : t('surroundings.downloading', { percent: surroundings.progress }))
         : t('surroundings.planHides'));
   $('muted-row').classList.toggle('dimmed', !enabled);
@@ -629,7 +629,7 @@ function loadSurroundings(onProgress = () => {}) {
     if (pendingSiteView && $('surroundings').checked && state.mode === 'orbit') frameView(true);
     pendingSiteView = false;
     // Loaded with the building, they are announced with it.
-    if (state.presented && $('surroundings').checked && state.mode !== 'plan') $('announcer').textContent = t('surroundings.ready');
+    if (state.presented && surroundingsShown($('surroundings').checked, displayMode())) $('announcer').textContent = t('surroundings.ready');
   }).catch(error => {
     disposeSurroundings();
     disposeAsset(pendingRoot);
@@ -1659,6 +1659,16 @@ function tidyProperty(label, text) {
   return unit ? [label.slice(0, -unit.length - 1), `${number} ${unit === 'm2' ? 'm²' : 'm'}`] : [label, number];
 }
 
+// Quantities of the BIM data, with their own unit: 66.6 m², 40.93 m³, 70 %, 12 pieces.
+function quantityText({ quantity, unit, number }) {
+  const label = t(`quantity.${quantity}`);
+  if (number === null) return [label, t('quantity.unknown')];
+  if (unit === 'ratio') return [label, `${formatNumber(number * 100)} %`];
+  if (unit === 'count') return [label, t('quantity.pieces', { number: formatNumber(number) })];
+  const digits = Math.min(3, (String(number).split('.')[1] || '').length);
+  return [label, `${formatNumber(number, digits)} ${{ m: 'm', m2: 'm²', m3: 'm³' }[unit]}`];
+}
+
 function renderElementInfo(mesh) {
   const info = elementDescription(mesh);
   const node = tree.model?.elementOf.get(mesh);
@@ -1677,7 +1687,8 @@ function renderElementInfo(mesh) {
   const type = property('Type');
   if (type) { shown.add(type); if (cleanName(type.value) !== info.title) summary.push(row(t('inspector.type'), type, cleanName(type.value))); }
   const rooms = property('Rooms');
-  if (rooms) summary.push(row(t('inspector.room'), rooms, rooms.value === 'Not assigned' ? t('inspector.notAssigned') : rooms.value.split(/,\s*/).map(humanize).join(', ')));
+  if (rooms) summary.push(row(t('inspector.room'), rooms, rooms.value === 'Not assigned' ? t('inspector.notAssigned')
+    : (rooms.rooms || rooms.value.split(/,\s*/).map(name => ({ name, isId: true }))).map(r => r.isId ? humanize(r.name) : r.name).join(', ')));
   if (property('IFC class')) summary.push(row(t('inspector.class'), property('IFC class')));
   if (!summary.length && property('Placement')) summary.push(row(t('inspector.placement'), property('Placement'), humanize(property('Placement').value)));
   const extent = info.properties.find(p => p.basis === 'measured' && p.label.startsWith('Model extent'));
@@ -1695,7 +1706,7 @@ function renderElementInfo(mesh) {
   }));
   facts($('element-summary'), summary);
   const details = info.properties.filter(p => !shown.has(p)).map(p => {
-    const [label, text] = tidyProperty(p.label.startsWith('Model extent') ? t('inspector.size') : p.label, p.value);
+    const [label, text] = p.quantity ? quantityText(p) : tidyProperty(p.label.startsWith('Model extent') ? t('inspector.size') : p.label, p.value);
     return [...row(label, p, text), /\bID$/.test(label)];
   });
   if (info.sourceName && info.sourceName !== info.title) details.push([t('inspector.modelName'), info.sourceName]);
@@ -1990,7 +2001,7 @@ function render(time) {
   if (plan.enabled && plan.update()) invalidate();
   if (isWalking() && state.walker) {
     walkPose.position.copy(camera.position); walkPose.quaternion.copy(camera.quaternion);
-    if (state.walker.update(delta, keys)) notify(t('walk.returned'));
+    if (state.walker.update(delta, keys)) { releaseMovement(); notify(t('walk.returned')); }
     if (!camera.position.equals(walkPose.position) || !camera.quaternion.equals(walkPose.quaternion)) invalidate();
   }
   // Nothing is drawn before the building and its surroundings are presented together.

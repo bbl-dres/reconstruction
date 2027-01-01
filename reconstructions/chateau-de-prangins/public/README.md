@@ -3,15 +3,26 @@
 [← Château de Prangins](../README.md)
 
 > [!WARNING]
-> **Experiment – for viewing only.** Built from architects' drawings, photographs and open survey data. Partly assumed, not survey-grade and not an official publication of the museum: do not use it for measurements, planning or any other purpose.
+> **Experiment – for viewing only.** Built from drawings, photographs and open data; the sources are listed in the viewer. Not survey-grade and not accurate: do not use it for measurements, planning or any other purpose.
 
-`models/catalog.json` lists the published version. Each version folder holds the building and its surroundings (GLB, Meshopt and gzip), the BIM data, the views and tour, the position on the map and an IFC4 reference model. `building.json`, `about.html` and `profiles/` configure the viewer and the export.
+The current version is the one folder in `models/`:
 
-Rooms that are not open to visitors, or whose use could not be confirmed, are plain bodies in the viewer files, without name or data; the IFC model leaves them out.
+| File | Content |
+|---|---|
+| `building-*.glb.gz`, `surroundings-*.glb.gz` | Building and surroundings as glTF, compressed with Meshopt and gzip |
+| `bim-*.json` | BIM data: elements, types, storeys, rooms, buildings and the project with its map reference |
+| `reference-*.ifczip` | IFC4 reference model, zipped (rename to `.zip` if your tool needs it) |
+| `viewer.json` | Saved views and places |
+| `model_georeference.json` | Position on the map: origin, height, rotation and reference points |
+| `*.report.json` | Export records: checksums, sizes, versions |
+
+`models/catalog.json` names the published version, `models/compression.json` records the file sizes. `building.json` and `about.html` configure the viewer. `profiles/` holds settings of the older Blender importer.
+
+Rooms that are not open to visitors are blank rooms called "Not public", in the web model and in the IFC file.
 
 **Data credits** (they apply to every file here, also when it is passed on alone)
 
 - Terrain, tree heights and neighbouring buildings: © swisstopo.
 - Ground surfaces, paths, roads and two neighbouring buildings contain data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/).
 
-Everything in `public/` is published; evidence and source files stay in the private workspace.
+Everything in this folder is published; evidence and source files are not part of it.

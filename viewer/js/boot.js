@@ -49,8 +49,8 @@ async function start() {
   const configUrl = new URL(document.documentElement.dataset.building || 'public/building.json', location.href);
   const [config, shell] = await Promise.all([
     fetch(configUrl).then(r => { if (!r.ok) throw new Error('The building configuration could not be loaded.'); return r.json(); }),
-    text(new URL('../shell.html?v=20261006-plan', import.meta.url)),
-    loadLanguages(new URL('../data/i18n.json?v=20261006-plan', import.meta.url)),
+    text(new URL('../shell.html?v=20261231-walk', import.meta.url)),
+    loadLanguages(new URL('../data/i18n.json?v=20261231-walk', import.meta.url)),
   ]);
   const building = parseBuilding(config, configUrl);
   // The about page is optional content: without it the viewer still opens.
@@ -63,7 +63,7 @@ async function start() {
   document.body.insertAdjacentHTML('afterbegin', markup);
   translate(document.body);
   setBuilding(building);
-  await import('./main.js?v=20261229-grey');
+  await import('./main.js?v=20270101-duck');
 }
 
 // In the visitor's language once the interface text has loaded, in English before.

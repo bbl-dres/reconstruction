@@ -21,37 +21,192 @@
   ],
   "downloads": "https://github.com/bbl-dres/reconstruction/tree/main/reconstructions/bundeshaus/public",
   "planLevel": "og1",
-  "studioSun": { "date": "2026-04-20", "time": "10:30" },
+  "studioSun": {
+    "date": "2026-04-20",
+    "time": "10:30"
+  },
   "walkStarts": {
     "platz": {
       "label": "Bundesplatz",
-      "position": [0, -1.2, -60.4],
-      "target": [0, -1.2, -30]
+      "description": "The square in front of the north front with its 26 water jets. Sources: cadastral survey, terrain model, photographs.",
+      "position": [
+        0,
+        -2.835,
+        -60.4
+      ],
+      "target": [
+        0,
+        1.5,
+        -30
+      ]
     },
-    "eingang": {
-      "label": "North entrance hall",
-      "position": [0, -0.4, -17.2],
-      "target": [0, 0.6, -8]
+    "north-entrance-hall": {
+      "label": "Entrance hall, north",
+      "description": "Vaulted entrance hall behind the main portals. Sources: public tour, plans and sections.",
+      "position": [
+        0,
+        -1.993,
+        -21.5
+      ],
+      "target": [
+        0,
+        0.4,
+        -12
+      ]
+    },
+    "dome-hall": {
+      "label": "Domed hall",
+      "description": "The hall with the main stairs and the monument of the Three Confederates. Sources: public tour, plans and sections.",
+      "position": [
+        0,
+        -1.0,
+        -9.6
+      ],
+      "target": [
+        0,
+        7.5,
+        6
+      ]
     },
     "kuppelhalle": {
-      "label": "Dome hall, landing",
-      "position": [0, 3.2, 0.3],
-      "target": [0, 3.2, 8]
+      "label": "Domed hall, landing",
+      "description": "The landing of the main stairs under the glass dome. Sources: public tour, plans and sections.",
+      "position": [
+        0,
+        1.57,
+        0.3
+      ],
+      "target": [
+        0,
+        4.2,
+        8
+      ]
+    },
+    "dome-hall-upper": {
+      "label": "Domed hall, upper level",
+      "description": "View across the hall from the upper gallery. Sources: public tour, plans and sections.",
+      "position": [
+        5.7,
+        11.125,
+        8.1
+      ],
+      "target": [
+        -1,
+        12.9,
+        -8
+      ]
     },
     "seitenhalle": {
-      "label": "Upper side hall of the dome hall",
-      "position": [16, 6.6, 2],
-      "target": [16, 6.7, 10]
+      "label": "Side hall, first floor",
+      "description": "Side hall beside the domed hall, in brown and light marble. Sources: public tour, plans and sections.",
+      "position": [
+        16,
+        5.0,
+        2
+      ],
+      "target": [
+        16,
+        6.7,
+        10
+      ]
+    },
+    "national-council": {
+      "label": "National Council chamber",
+      "description": "The chamber with the presidium and the mural by Charles Giron. Sources: public tour, plans and sections, seating plan.",
+      "position": [
+        0.3,
+        4.97,
+        31.3
+      ],
+      "target": [
+        0,
+        8.2,
+        15
+      ]
+    },
+    "council-of-states": {
+      "label": "Council of States chamber",
+      "description": "The chamber with the mural of the Landsgemeinde. Sources: public tour, plans and sections, seating plan.",
+      "position": [
+        -8.3,
+        5.58,
+        -20.3
+      ],
+      "target": [
+        3,
+        8.6,
+        -12.5
+      ]
     },
     "wandelhalle": {
-      "label": "Wandelhalle",
-      "position": [-2.8, 6.7, 35.5],
-      "target": [-14, 6.7, 30.5]
+      "label": "Lobby (Wandelhalle)",
+      "description": "The curved lobby along the south front with its painted ceiling. Sources: public tour, plans and sections.",
+      "position": [
+        -2.8,
+        5.0,
+        36.3
+      ],
+      "target": [
+        -13.5,
+        7.6,
+        31.5
+      ]
     },
-    "nationalrat": {
-      "label": "National Council",
-      "position": [0, 6.4, 26.9],
-      "target": [0, 6.4, 18]
+    "federal-council-room": {
+      "label": "Federal Council room",
+      "description": "Reception room in the south-west tower. Sources: public tour, plans and sections.",
+      "position": [
+        -20.4,
+        4.999,
+        27
+      ],
+      "target": [
+        -26.5,
+        7,
+        32.2
+      ]
+    },
+    "cafe-vallotton": {
+      "label": "Café Vallotton",
+      "description": "The café of the parliament. Sources: public tour, plans and sections.",
+      "position": [
+        25,
+        5.0,
+        3.9
+      ],
+      "target": [
+        18.7,
+        6.6,
+        -0.8
+      ]
+    },
+    "galerie-des-alpes": {
+      "label": "Galerie des Alpes",
+      "description": "The restaurant on the south side. Sources: public tour, plans and sections.",
+      "position": [
+        3.1,
+        0.0,
+        35.9
+      ],
+      "target": [
+        13,
+        1.8,
+        31
+      ]
+    },
+    "room-7": {
+      "label": "Brienz room",
+      "description": "Panelled room on the south-east side, with carvings from Brienz. Sources: public tour, plans and sections.",
+      "position": [
+        20.6,
+        -0.001,
+        31.5
+      ],
+      "target": [
+        25,
+        1.4,
+        27.5
+      ]
     }
   },
   "pipeline": {
@@ -62,6 +217,43 @@
     "profiles": {
       "building": "profiles/bundeshaus-v003.json",
       "surroundings": "profiles/bundeshaus-v003-surroundings.json"
-    }
+    },
+    "levels": [
+      {
+        "id": "tp",
+        "label": "Lower ground floor",
+        "elevation": -4.3,
+        "min": -7.0,
+        "max": -2.2
+      },
+      {
+        "id": "hp",
+        "label": "Raised ground floor",
+        "elevation": 0.0,
+        "min": -2.2,
+        "max": 4.7
+      },
+      {
+        "id": "og1",
+        "label": "First floor",
+        "elevation": 5.0,
+        "min": 3.85,
+        "max": 10.5
+      },
+      {
+        "id": "og2",
+        "label": "Second floor",
+        "elevation": 11.15,
+        "min": 10.5,
+        "max": 15.5
+      },
+      {
+        "id": "og3",
+        "label": "Third floor",
+        "elevation": 15.95,
+        "min": 15.5,
+        "max": 19.5
+      }
+    ]
   }
 }

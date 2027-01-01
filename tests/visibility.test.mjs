@@ -1,6 +1,7 @@
 // Visibility answers remembered per mesh, Floor plan's parked cut planes and background shader
 // compilation (viewer/js/visibility-rules.js, plan-cut.js, shader-warmup.js).
 import { registerHooks } from 'node:module';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 registerHooks({ resolve(specifier, context, next) {
@@ -9,13 +10,22 @@ registerHooks({ resolve(specifier, context, next) {
   return next(specifier, context);
 } });
 const THREE = await import('three');
-const { createVisibilityRules } = await import('../viewer/js/visibility-rules.js');
+const { createVisibilityRules, surroundingsShown } = await import('../viewer/js/visibility-rules.js');
 const { createCutPlanes, PARKED } = await import('../viewer/js/plan-cut.js');
 const { representatives, compileScene, compileVariants, depthStandIn } = await import('../viewer/js/shader-warmup.js');
 const { visibleModelScope } = await import('../viewer/js/model-scope.js');
 const { pickHit } = await import('../viewer/js/inspection.js');
 const bundeshaus = await import('../reconstructions/bundeshaus/public/policy/model-policy.js');
 const defaults = await import('../viewer/js/policy-default.js');
+
+test('Dollhouse and Floor plan hide the surroundings file; leaving them brings the old state back', async () => {
+  const shown = (enabled, ...views) => views.map(view => surroundingsShown(enabled, view));
+  assert.deepEqual(shown(true, 'orbit', 'dollhouse', 'orbit', 'plan', 'orbit'), [true, false, true, false, true]);
+  assert.deepEqual(shown(false, 'orbit', 'dollhouse', 'orbit'), [false, false, false], 'switched off stays off');
+  // Walking in Dollhouse shows what Dollhouse shows: main.js asks for the view, not for the camera mode.
+  const main = await readFile(new URL('../viewer/js/main.js', import.meta.url), 'utf8');
+  assert.match(main, /const visible = surroundingsShown\(enabled, displayMode\(\)\);/);
+});
 
 const levels = {
   lower: { label: 'Lower', elevation: 0, min: -0.5, max: 7 },

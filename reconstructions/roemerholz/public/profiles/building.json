@@ -1,13 +1,11 @@
 {
-  "id": "roemerholz",
-  "title": "Römerholz",
-  "includeCollectionPrefixes": [
-    "Site",
-    "Building"
-  ],
-  "notes": [
-    "Prepared for a future model; no geometry released.",
-    "Exported objects require stable viewer_id, viewer_role, viewer_cutaway_role and viewer_floor_ids properties."
-  ]
+ "id": "roemerholz",
+ "title": "Römerholz",
+ "includeCollectionPrefixes": [
+  "Site",
+  "Building"
+ ],
+ "notes": [
+  "From v002 on the model is written by the BIMCraft web export: every node carries its roles and storeys, the default viewer policy needs nothing else (docs/delivery-guide.md)."
+ ]
 }
-

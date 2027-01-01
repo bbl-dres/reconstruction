@@ -9,12 +9,12 @@
       "id": "bundeshaus",
       "title": "Bundeshaus",
       "place": "Bern",
-      "summary": "The Swiss Parliament Building in Bern, built 1894–1902. Modelled from publicly available data: photographs, plans (Swiss Federal Archives or on request) and the public virtual tour.",
+      "summary": "The Swiss Parliament Building in Bern, built 1894–1902. Modelled from drawings, photographs and open data.",
       "href": "reconstructions/bundeshaus/",
       "preview": {
         "src": "gallery/assets/bundeshaus.jpg",
         "alt": "",
-        "note": "Capture of the viewer, model v029, with its surroundings."
+        "note": "Capture of the viewer, model v030, with its surroundings."
       },
       "buildingType": "parliament-building",
       "country": "CH",
@@ -30,17 +30,17 @@
       ],
       "translations": {
         "de": {
-          "summary": "Das Parlamentsgebäude in Bern, erbaut 1894–1902. Modelliert aus öffentlich zugänglichen Daten: Fotografien, Pläne (Schweizerisches Bundesarchiv oder auf Anfrage) und der öffentliche virtuelle Rundgang."
+          "summary": "Das Parlamentsgebäude in Bern, erbaut 1894–1902. Modelliert nach Plänen, Fotografien und offenen Daten."
         },
         "fr": {
           "title": "Palais fédéral",
           "place": "Berne",
-          "summary": "Le Palais du Parlement à Berne, construit de 1894 à 1902. Modélisé à partir de données accessibles au public : photographies, plans (Archives fédérales suisses ou sur demande) et visite virtuelle publique."
+          "summary": "Le Palais du Parlement à Berne, construit de 1894 à 1902. Modélisé à partir de plans, de photographies et de données ouvertes."
         },
         "it": {
           "title": "Palazzo federale",
           "place": "Berna",
-          "summary": "Il Palazzo del Parlamento a Berna, costruito tra il 1894 e il 1902. Modellato a partire da dati accessibili al pubblico: fotografie, piante (Archivio federale svizzero o su richiesta) e il tour virtuale pubblico."
+          "summary": "Il Palazzo del Parlamento a Berna, costruito tra il 1894 e il 1902. Modellato a partire da disegni, fotografie e dati aperti."
         }
       },
       "location": {
@@ -58,12 +58,12 @@
       "id": "chateau-de-prangins",
       "title": "Château de Prangins",
       "place": "Prangins",
-      "summary": "Château above Lake Geneva, built 1732–1739, home of the Swiss National Museum in French-speaking Switzerland since 1998; federal property since 1975. Modelled from architects’ drawings, photographs, the museum’s public virtual tour and open geodata.",
+      "summary": "Château above Lake Geneva, built 1732–1739, home of the Swiss National Museum in French-speaking Switzerland since 1998; federal property since 1975. Modelled from drawings, photographs and open data.",
       "href": "reconstructions/chateau-de-prangins/",
       "preview": {
         "src": "gallery/assets/chateau-de-prangins.jpg",
         "alt": "",
-        "note": "Capture of the viewer, model v001, with its surroundings."
+        "note": "Capture of the viewer, model v002, with its surroundings."
       },
       "buildingType": "museum",
       "country": "CH",
@@ -80,14 +80,14 @@
       "translations": {
         "de": {
           "title": "Schloss Prangins",
-          "summary": "Schloss über dem Genfersee, erbaut 1732–1739, seit 1998 Sitz des Schweizerischen Nationalmuseums in der Westschweiz; seit 1975 im Besitz des Bundes. Modelliert aus Architektenplänen, Fotografien, dem öffentlichen virtuellen Rundgang des Museums und offenen Geodaten."
+          "summary": "Schloss über dem Genfersee, erbaut 1732–1739, seit 1998 Sitz des Schweizerischen Nationalmuseums in der Westschweiz; seit 1975 im Besitz des Bundes. Modelliert nach Plänen, Fotografien und offenen Daten."
         },
         "fr": {
-          "summary": "Château dominant le lac Léman, construit de 1732 à 1739, siège romand du Musée national suisse depuis 1998 ; propriété fédérale depuis 1975. Modélisé à partir de plans d’architectes, de photographies, de la visite virtuelle publique du musée et de géodonnées ouvertes."
+          "summary": "Château dominant le lac Léman, construit de 1732 à 1739, siège romand du Musée national suisse depuis 1998 ; propriété fédérale depuis 1975. Modélisé à partir de plans, de photographies et de données ouvertes."
         },
         "it": {
           "title": "Castello di Prangins",
-          "summary": "Castello sopra il lago Lemano, costruito tra il 1732 e il 1739, dal 1998 sede del Museo nazionale svizzero nella Svizzera romanda; proprietà federale dal 1975. Modellato a partire da disegni di architetti, fotografie, il tour virtuale pubblico del museo e geodati aperti."
+          "summary": "Castello sopra il lago Lemano, costruito tra il 1732 e il 1739, dal 1998 sede del Museo nazionale svizzero nella Svizzera romanda; proprietà federale dal 1975. Modellato a partire da disegni, fotografie e dati aperti."
         }
       },
       "location": {
@@ -105,12 +105,12 @@
       "id": "landesmuseum-zuerich",
       "title": "Landesmuseum Zürich",
       "place": "Zurich",
-      "summary": "Main building of the Swiss National Museum in Zurich, by Gustav Gull, built 1892–1898, with the extension by Christ & Gantenbein, opened in 2016. Modelled from published plans, photographs and open survey data.",
+      "summary": "Main building of the Swiss National Museum in Zurich, by Gustav Gull, built 1892–1898, with the extension by Christ & Gantenbein, opened in 2016. Modelled from drawings, photographs and open data.",
       "href": "reconstructions/landesmuseum-zuerich/",
       "preview": {
         "src": "gallery/assets/landesmuseum-zuerich.jpg",
         "alt": "",
-        "note": "Capture of the viewer, model v002, with its surroundings."
+        "note": "Capture of the viewer, model v003, with its surroundings."
       },
       "buildingType": "museum",
       "country": "CH",
@@ -127,16 +127,16 @@
       "translations": {
         "de": {
           "place": "Zürich",
-          "summary": "Hauptgebäude des Schweizerischen Nationalmuseums in Zürich, von Gustav Gull, erbaut 1892–1898, mit dem 2016 eröffneten Erweiterungsbau von Christ & Gantenbein. Modelliert aus veröffentlichten Plänen, Fotografien und offenen Vermessungsdaten."
+          "summary": "Hauptgebäude des Schweizerischen Nationalmuseums in Zürich, von Gustav Gull, erbaut 1892–1898, mit dem 2016 eröffneten Erweiterungsbau von Christ & Gantenbein. Modelliert nach Plänen, Fotografien und offenen Daten."
         },
         "fr": {
           "title": "Musée national Zurich",
-          "summary": "Bâtiment principal du Musée national suisse à Zurich, de Gustav Gull, construit de 1892 à 1898, avec l’extension de Christ & Gantenbein ouverte en 2016. Modélisé à partir de plans publiés, de photographies et de données de mensuration ouvertes."
+          "summary": "Bâtiment principal du Musée national suisse à Zurich, de Gustav Gull, construit de 1892 à 1898, avec l’extension de Christ & Gantenbein ouverte en 2016. Modélisé à partir de plans, de photographies et de données ouvertes."
         },
         "it": {
           "title": "Museo nazionale Zurigo",
           "place": "Zurigo",
-          "summary": "Edificio principale del Museo nazionale svizzero a Zurigo, di Gustav Gull, costruito tra il 1892 e il 1898, con l’ampliamento di Christ & Gantenbein aperto nel 2016. Modellato a partire da piante pubblicate, fotografie e dati di misurazione aperti."
+          "summary": "Edificio principale del Museo nazionale svizzero a Zurigo, di Gustav Gull, costruito tra il 1892 e il 1898, con l’ampliamento di Christ & Gantenbein aperto nel 2016. Modellato a partire da disegni, fotografie e dati aperti."
         }
       },
       "location": {
@@ -167,7 +167,10 @@
       "survey": "Splat",
       "authoringTool": "LichtFeld Studio",
       "codingAgent": null,
-      "builtPeriod": [1446, null],
+      "builtPeriod": [
+        1446,
+        null
+      ],
       "federalSince": 1934,
       "federalAcquisition": "bequest",
       "tags": [
@@ -202,18 +205,18 @@
       "id": "landgut-lohn",
       "title": "Landgut Lohn",
       "place": "Kehrsatz",
-      "summary": "The Federal Council’s country residence in Kehrsatz, built 1782/83; federal property since 1942. Modelled from publicly available data: plans (Swiss Federal Archives or on request), swisstopo LiDAR and the public 360° tour.",
+      "summary": "The Federal Council’s country residence in Kehrsatz, built 1782/83; federal property since 1942. Modelled from drawings, photographs and open data.",
       "href": "reconstructions/landgut-lohn/",
       "preview": {
         "src": "gallery/assets/landgut-lohn.jpg",
         "alt": "",
-        "note": "Capture of the viewer, model v008, with its surroundings."
+        "note": "Capture of the viewer, model v009, with its surroundings."
       },
       "buildingType": "country-residence",
       "country": "CH",
       "survey": "BIM",
-      "authoringTool": "Blender",
-      "codingAgent": null,
+      "authoringTool": "BIMCraft",
+      "codingAgent": "Claude Opus 5.6",
       "builtPeriod": [1782, 1783],
       "federalSince": 1942,
       "federalAcquisition": "bequest",
@@ -223,13 +226,13 @@
       ],
       "translations": {
         "de": {
-          "summary": "Der Landsitz des Bundesrats in Kehrsatz, erbaut 1782/83; seit 1942 im Besitz des Bundes. Modelliert aus öffentlich zugänglichen Daten: Pläne (Schweizerisches Bundesarchiv oder auf Anfrage), swisstopo-LiDAR und der öffentliche 360°-Rundgang."
+          "summary": "Der Landsitz des Bundesrats in Kehrsatz, erbaut 1782/83; seit 1942 im Besitz des Bundes. Modelliert nach Plänen, Fotografien und offenen Daten."
         },
         "fr": {
-          "summary": "La résidence de campagne du Conseil fédéral à Kehrsatz, construite en 1782/83 ; propriété fédérale depuis 1942. Modélisée à partir de données accessibles au public : plans (Archives fédérales suisses ou sur demande), LiDAR de swisstopo et visite publique à 360°."
+          "summary": "La résidence de campagne du Conseil fédéral à Kehrsatz, construite en 1782/83 ; propriété fédérale depuis 1942. Modélisée à partir de plans, de photographies et de données ouvertes."
         },
         "it": {
-          "summary": "La residenza di campagna del Consiglio federale a Kehrsatz, costruita nel 1782/83; proprietà federale dal 1942. Modellata a partire da dati accessibili al pubblico: piante (Archivio federale svizzero o su richiesta), LiDAR di swisstopo e il tour pubblico a 360°."
+          "summary": "La residenza di campagna del Consiglio federale a Kehrsatz, costruita nel 1782/83; proprietà federale dal 1942. Modellata a partire da disegni, fotografie e dati aperti."
         }
       },
       "location": {
@@ -246,12 +249,12 @@
       "id": "villa-maraini",
       "title": "Villa Maraini",
       "place": "Rome",
-      "summary": "Villa on the Pincio in Rome, built 1903–1905, seat of the Swiss Institute; federal property since 1946. Modelled from publicly available data: plans from the Swiss Federal Archives, photographs and open geodata.",
+      "summary": "Villa on the Pincio in Rome, built 1903–1905, seat of the Swiss Institute; federal property since 1946. Modelled from drawings, photographs and open data.",
       "href": "reconstructions/villa-maraini/",
       "preview": {
         "src": "gallery/assets/villa-maraini.jpg",
         "alt": "",
-        "note": "Capture of the viewer, model v016, with its surroundings."
+        "note": "Capture of the viewer, model v017, with its surroundings."
       },
       "buildingType": "villa",
       "country": "IT",
@@ -268,15 +271,15 @@
       "translations": {
         "de": {
           "place": "Rom",
-          "summary": "Villa auf dem Pincio in Rom, erbaut 1903–1905, Sitz des Schweizerischen Instituts; seit 1946 im Besitz des Bundes. Modelliert aus öffentlich zugänglichen Daten: Pläne aus dem Schweizerischen Bundesarchiv, Fotografien und offene Geodaten."
+          "summary": "Villa auf dem Pincio in Rom, erbaut 1903–1905, Sitz des Schweizerischen Instituts; seit 1946 im Besitz des Bundes. Modelliert nach Plänen, Fotografien und offenen Daten."
         },
         "fr": {
           "place": "Rome",
-          "summary": "Villa sur le Pincio à Rome, construite de 1903 à 1905, siège de l’Institut suisse ; propriété fédérale depuis 1946. Modélisée à partir de données accessibles au public : plans des Archives fédérales suisses, photographies et géodonnées ouvertes."
+          "summary": "Villa sur le Pincio à Rome, construite de 1903 à 1905, siège de l’Institut suisse ; propriété fédérale depuis 1946. Modélisée à partir de plans, de photographies et de données ouvertes."
         },
         "it": {
           "place": "Roma",
-          "summary": "Villa sul Pincio a Roma, costruita tra il 1903 e il 1905, sede dell’Istituto Svizzero; proprietà federale dal 1946. Modellata a partire da dati accessibili al pubblico: piante dell’Archivio federale svizzero, fotografie e geodati aperti."
+          "summary": "Villa sul Pincio a Roma, costruita tra il 1903 e il 1905, sede dell’Istituto Svizzero; proprietà federale dal 1946. Modellata a partire da disegni, fotografie e dati aperti."
         }
       },
       "location": {
@@ -293,35 +296,37 @@
       "id": "roemerholz",
       "title": "Sammlung Oskar Reinhart «Am Römerholz»",
       "place": "Winterthur",
-      "summary": "Oskar Reinhart’s villa in Winterthur (1915–1918) with its picture gallery, a museum since 1970; federal property since 1966. Research phase, modelled from publicly available data: plans (Swiss Federal Archives or on request) and open geodata.",
+      "summary": "Oskar Reinhart’s villa in Winterthur (1915–1918) with its picture gallery, a museum since 1970; federal property since 1966. Modelled from drawings, photographs and open data.",
       "href": "reconstructions/roemerholz/",
       "preview": {
         "src": "gallery/assets/roemerholz.jpg",
-        "alt": ""
+        "alt": "",
+        "note": "Capture of the viewer, model v002, with its surroundings."
       },
       "buildingType": "museum",
       "country": "CH",
       "survey": "BIM",
-      "authoringTool": "Revit",
-      "codingAgent": "Claude Opus 5.5",
+      "authoringTool": "BIMCraft",
+      "codingAgent": "Claude Opus 5.6",
       "builtPeriod": [1915, 1918],
       "federalSince": 1966,
       "federalAcquisition": "bequest",
       "tags": [
-        "Research phase"
+        "3D viewer",
+        "IFC download"
       ],
       "translations": {
         "de": {
-          "summary": "Oskar Reinharts Villa in Winterthur (1915–1918) mit Bildergalerie, seit 1970 Museum; seit 1966 im Besitz des Bundes. Recherchephase, modelliert aus öffentlich zugänglichen Daten: Pläne (Schweizerisches Bundesarchiv oder auf Anfrage) und offene Geodaten."
+          "summary": "Oskar Reinharts Villa in Winterthur (1915–1918) mit Bildergalerie, seit 1970 Museum; seit 1966 im Besitz des Bundes. Modelliert nach Plänen, Fotografien und offenen Daten."
         },
         "fr": {
           "title": "Collection Oskar Reinhart «Am Römerholz»",
           "place": "Winterthour",
-          "summary": "La villa d’Oskar Reinhart à Winterthour (1915–1918) et sa galerie de tableaux, musée depuis 1970 ; propriété fédérale depuis 1966. Phase de recherche, modélisée à partir de données accessibles au public : plans (Archives fédérales suisses ou sur demande) et géodonnées ouvertes."
+          "summary": "La villa d’Oskar Reinhart à Winterthour (1915–1918) et sa galerie de tableaux, musée depuis 1970 ; propriété fédérale depuis 1966. Modélisée à partir de plans, de photographies et de données ouvertes."
         },
         "it": {
           "title": "Collezione Oskar Reinhart «Am Römerholz»",
-          "summary": "La villa di Oskar Reinhart a Winterthur (1915–1918) con la sua galleria di quadri, museo dal 1970; proprietà federale dal 1966. Fase di ricerca, modellata a partire da dati accessibili al pubblico: piante (Archivio federale svizzero o su richiesta) e geodati aperti."
+          "summary": "La villa di Oskar Reinhart a Winterthur (1915–1918) con la sua galleria di quadri, museo dal 1970; proprietà federale dal 1966. Modellata a partire da disegni, fotografie e dati aperti."
         }
       },
       "location": {

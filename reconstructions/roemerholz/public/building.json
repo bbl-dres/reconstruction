@@ -5,6 +5,7 @@
   "place": "Winterthur, Switzerland",
   "models": "models/",
   "about": "about.html",
+  "downloads": "https://github.com/bbl-dres/reconstruction/tree/main/reconstructions/roemerholz/public",
   "links": [
     {
       "label": "Museum",
@@ -15,7 +16,204 @@
       "href": "https://www.google.com/maps/search/?api=1&query=47.511305%2C8.731823"
     }
   ],
-  "walkStarts": {},
+  "walkStarts": {
+    "entrance-court": {
+      "label": "Entrance court",
+      "description": "The court side of the villa with the stone portal. Sources: drawings of 2025, photographs.",
+      "position": [
+        3,
+        -0.521,
+        -14
+      ],
+      "target": [
+        3,
+        1.8,
+        -7.5
+      ]
+    },
+    "garden-front": {
+      "label": "Garden front",
+      "description": "The villa above the parterre, seen from the south. Sources: drawings of 2025, photographs.",
+      "position": [
+        2,
+        -1.4,
+        28
+      ],
+      "target": [
+        0,
+        4,
+        7
+      ]
+    },
+    "eingangshalle": {
+      "label": "Entrance hall",
+      "description": "The vaulted entrance hall of the villa. Sources: drawings of 2025, photographs.",
+      "position": [
+        5,
+        0.003,
+        -5
+      ],
+      "target": [
+        -1.5,
+        1.6,
+        -4.5
+      ]
+    },
+    "skulpturengang": {
+      "label": "Sculpture gallery",
+      "description": "The passage behind the garden front, with plain bodies in place of the sculptures. Sources: drawings of 2025, photographs.",
+      "position": [
+        0,
+        0.003,
+        -1
+      ],
+      "target": [
+        7,
+        1.5,
+        -0.8
+      ]
+    },
+    "speisezimmer": {
+      "label": "Former dining room",
+      "description": "The former dining room on the garden side. Sources: drawings of 2025, photographs.",
+      "position": [
+        4.5,
+        0.003,
+        3.5
+      ],
+      "target": [
+        1,
+        1.5,
+        5.5
+      ]
+    },
+    "salon": {
+      "label": "Louis XVI salon",
+      "description": "Panelled salon with stucco ceiling and crystal chandelier. Sources: drawings of 2025, photographs.",
+      "position": [
+        -5,
+        0.003,
+        3
+      ],
+      "target": [
+        -6.5,
+        1.6,
+        6.5
+      ]
+    },
+    "renaissance-raum": {
+      "label": "Renaissance room",
+      "description": "Room with a coffered timber ceiling. Sources: drawings of 2025, photographs.",
+      "position": [
+        -11.5,
+        0.003,
+        1.5
+      ],
+      "target": [
+        -14.5,
+        1.8,
+        5.5
+      ]
+    },
+    "bibliothek": {
+      "label": "Former library",
+      "description": "The former library with its fireplace. Sources: drawings of 2025, photographs.",
+      "position": [
+        -12,
+        0.003,
+        -6
+      ],
+      "target": [
+        -14.8,
+        1.5,
+        -4
+      ]
+    },
+    "veranda": {
+      "label": "Veranda",
+      "description": "The glazed room at the west end of the villa. Sources: drawings of 2025, photographs.",
+      "position": [
+        -17.5,
+        0.003,
+        -5
+      ],
+      "target": [
+        -17.5,
+        1.5,
+        1.5
+      ]
+    },
+    "cafe": {
+      "label": "Café",
+      "description": "The café in the east wing. Sources: drawings of 2025, photographs.",
+      "position": [
+        13,
+        0.003,
+        0.5
+      ],
+      "target": [
+        17.5,
+        1.4,
+        2.5
+      ]
+    },
+    "ostsaal": {
+      "label": "East room",
+      "description": "First room of the additions of 1998, lit from above. Sources: drawings of 2025, photographs.",
+      "position": [
+        -16.5,
+        0.023,
+        -13
+      ],
+      "target": [
+        -16.5,
+        1.8,
+        -20
+      ]
+    },
+    "nordsaal": {
+      "label": "North room",
+      "description": "North hall of the gallery under its laylight. Sources: drawings of 2025, photographs.",
+      "position": [
+        -30,
+        -0.777,
+        -24.5
+      ],
+      "target": [
+        -42,
+        1.2,
+        -24.5
+      ]
+    },
+    "galeriesaal": {
+      "label": "Large gallery",
+      "description": "Main hall of 1924/25 with its lantern; the pictures are left blank. Sources: drawings of 2025, photographs.",
+      "position": [
+        -30,
+        -0.777,
+        -16
+      ],
+      "target": [
+        -43,
+        1.8,
+        -15.5
+      ]
+    },
+    "westsaal": {
+      "label": "West room",
+      "description": "The small west hall of the gallery. Sources: drawings of 2025, photographs.",
+      "position": [
+        -47,
+        -0.777,
+        -13
+      ],
+      "target": [
+        -47,
+        1.2,
+        -19
+      ]
+    }
+  },
   "pipeline": {
     "title": "Römerholz",
     "timeZone": "Europe/Zurich",
@@ -24,7 +222,43 @@
       "building": "profiles/building.json",
       "surroundings": "profiles/surroundings.json"
     },
-    "levels": []
-  }
+    "levels": [
+      {
+        "id": "ug",
+        "label": "Basement",
+        "elevation": -3.9,
+        "min": -5.2,
+        "max": -0.9
+      },
+      {
+        "id": "eg",
+        "label": "Ground floor",
+        "elevation": 0.0,
+        "min": -0.9,
+        "max": 3.7
+      },
+      {
+        "id": "og1",
+        "label": "First floor",
+        "elevation": 4.0,
+        "min": 3.7,
+        "max": 7.3
+      },
+      {
+        "id": "og2",
+        "label": "Second floor",
+        "elevation": 7.44,
+        "min": 7.3,
+        "max": 9.7
+      },
+      {
+        "id": "dg",
+        "label": "Attic",
+        "elevation": 10.08,
+        "min": 9.7,
+        "max": 20.0
+      }
+    ]
+  },
+  "planLevel": "eg"
 }
-

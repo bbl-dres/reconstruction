@@ -149,6 +149,102 @@ test('walking climbs ordinary low stair risers', () => {
   assert.ok(camera.position.y > 2.1, `Did not climb stairs: ${camera.position.toArray()}`);
 });
 
+// A floor along z with solid boxes [width, height, depth, x, y, z] on and over it.
+function boxes(...list) {
+  const group = new THREE.Group();
+  for (const [w, h, d, x, y, z] of [[20, 0.2, 40, 0, -0.1, 0], ...list]) { const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d)); box.position.set(x, y, z); group.add(box); }
+  return new Octree().fromGraphNode(group);
+}
+
+test('the visitor ducks under a low beam, stands up behind it, and stops where it is too low', () => {
+  for (const [under, passes] of [[1.7, true], [1.62, true], [1.5, false]]) {
+    const camera = new THREE.PerspectiveCamera(), walker = new Walker(camera, boxes([20, 2, 0.5, 0, under + 1, -2])), heights = [];
+    assert.ok(walker.spawn([0, 0, 0], [0, 1.65, -5]));
+    for (let i = 0; i < 150; i++) { walker.update(1 / 60, new Set(['KeyW'])); heights.push(camera.position.y); }
+    assert.equal(camera.position.z < -3, passes, `beam at ${under}: z=${camera.position.z}`);
+    if (passes) assert.ok(Math.min(...heights) < 1.4 && Math.abs(camera.position.y - 1.65) < 0.03, `ducked and upright again: ${camera.position.y}`);
+    assert.ok(heights.every((y, i) => !i || Math.abs(y - heights[i - 1]) < 0.12), 'the camera does not jump');
+  }
+});
+
+test('a wall, a low table and a narrow gap are no reason to duck', () => {
+  for (const world of [testWorld(), boxes([3, 0.8, 1, 0, 0.4, -2]), boxes([4, 3, 0.2, -2.25, 1.5, -2], [4, 3, 0.2, 2.25, 1.5, -2])]) {
+    const camera = new THREE.PerspectiveCamera(), walker = new Walker(camera, world);
+    walker.spawn([0, 0, 0], [0, 1.65, -5]);
+    for (let i = 0; i < 150; i++) { walker.update(1 / 60, new Set(['KeyW'])); assert.ok(!walker.ducked); }
+    assert.ok(camera.position.z > -2);
+  }
+});
+
+test('the head does not stop the visitor on a stair under a slab, up or down', () => {
+  // Five steps of 0.16 × 0.28 m up to a landing at 0.80 m; the slab above leaves 1.90 m over the third step.
+  const steps = [0, 1, 2, 3, 4].map(k => [4, 0.16 * (k + 1), 0.28, 0, 0.08 * (k + 1), -1 - 0.28 * k]);
+  const world = () => boxes(...steps, [4, 0.8, 6, 0, 0.4, -5.26], [4, 0.3, 1.6, 0, 2.53, -0.9]);
+  for (const [from, towards, done] of [[[0, 0, 1], -9, c => c.position.z < -3 && c.position.y > 2.4], [[0, 0.8, -4], 9, c => c.position.z > 0.5 && c.position.y < 1.7]]) {
+    const camera = new THREE.PerspectiveCamera(), walker = new Walker(camera, world());
+    assert.ok(walker.spawn(from, [0, from[1] + 1.65, towards]));
+    for (let i = 0; i < 150; i++) walker.update(1 / 60, new Set(['KeyW']));
+    assert.ok(done(camera), `${camera.position.toArray()}`);
+  }
+});
+
+test('a visitor brought into a low room is ducked from the start', () => {
+  const camera = new THREE.PerspectiveCamera(), walker = new Walker(camera, boxes([20, 0.2, 40, 0, 1.8, 0]));
+  assert.ok(walker.spawn([0, 0, 0], [0, 1.3, -5]));
+  for (let i = 0; i < 30; i++) walker.update(1 / 60, new Set(['KeyW']));
+  assert.ok(walker.ducked && Math.abs(camera.position.x) < 0.05 && camera.position.z < -0.5 && Math.abs(camera.position.y - 1.3) < 0.03, `${camera.position.toArray()}`);
+});
+
+// A corridor of floor plates along z with a hole in it, and a floor below when `below` is given.
+async function corridorWithHole(below) {
+  const group = new THREE.Group();
+  for (const [z, depth] of [[1, 8], [-9, 6]]) { const floor = new THREE.Mesh(new THREE.BoxGeometry(4, 0.2, depth)); floor.position.set(0, -0.1, z); group.add(floor); }
+  if (below) { const cellar = new THREE.Mesh(new THREE.BoxGeometry(20, 0.2, 30)); cellar.position.y = below - 0.1; group.add(cellar); }
+  group.updateMatrixWorld(true);
+  return (await collisionThroughWorker(group.children, () => true)).world;
+}
+
+function warnings(run) {
+  const list = [], { warn } = console;
+  console.warn = text => list.push(text);
+  try { run(); } finally { console.warn = warn; }
+  return list;
+}
+
+test('a visitor who falls through a missing floor comes back once, away from the edge, with one warning', async () => {
+  for (const below of [null, -3]) {
+    const camera = new THREE.PerspectiveCamera(), walker = new Walker(camera, await corridorWithHole(below)), keys = new Set(['KeyW']);
+    assert.ok(walker.spawn([0.1, 0, 4], [0.1, 1.65, -5]));
+    let returned = 0, lowest = 0;
+    const list = warnings(() => { for (let i = 0; i < 600; i++) { if (walker.update(1 / 60, keys)) returned++; lowest = Math.min(lowest, camera.position.y); } });
+    assert.equal(returned, 1, 'no loop: held keys are released');
+    assert.equal(keys.size, 0);
+    assert.ok(lowest > -1.5, `brought back soon after the fall, not after ${lowest} m`);
+    assert.ok(camera.position.z > -3 + 0.9 && Math.abs(camera.position.y - 1.65) < 0.05, `stands safely: ${camera.position.toArray()}`);
+    assert.equal(list.length, 1);
+    assert.match(list[0], /fell at 0\.1, (2\.9|3\.\d), /, 'the place in model metres, z up');
+  }
+});
+
+test('falling again at the same place leads further back and does not repeat the warning', async () => {
+  const camera = new THREE.PerspectiveCamera(), walker = new Walker(camera, await corridorWithHole()), places = [];
+  walker.spawn([0.1, 0, 4], [0.1, 1.65, -5]);
+  const list = warnings(() => {
+    for (let fall = 0; fall < 3; fall++) for (let i = 0; i < 600; i++) if (walker.update(1 / 60, new Set(['KeyW']))) { places.push(camera.position.z); break; }
+  });
+  assert.equal(places.length, 3);
+  assert.ok(places.every(z => z > -2.1), `every return is on the floor: ${places}`);
+  assert.ok(list.length <= 2, 'the same edge is reported once');
+});
+
+test('steps, jumps and a low wall are no fall', async () => {
+  const camera = new THREE.PerspectiveCamera(), walker = new Walker(camera, await corridorWithHole(-1.6));
+  walker.spawn([0.1, 0, 4], [0.1, 1.65, -5]);
+  const list = warnings(() => { for (let i = 0; i < 400; i++) assert.equal(walker.update(1 / 60, new Set(i % 40 ? ['KeyW'] : ['KeyW', 'Space'])), false); });
+  assert.deepEqual(list, []);
+  assert.ok(camera.position.y < 0.2, 'stands on the lower floor');
+});
+
 test('returning to a floor plan restores its scale and position after another floor and a resize', () => {
   const camera = new THREE.OrthographicCamera(-80, 80, 50, -50, 0.1, 1000);
   camera.up.set(0, 0, -1);

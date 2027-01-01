@@ -36,6 +36,22 @@ export function parseBimRegistry(data, meshes, catalog) {
     const id = mesh.userData.viewer_id;
     require(typeof id === 'string' && !source.has(id), 'missing or duplicate source component'); source.set(id, mesh);
   }
+  // The first four are always areas; the others are the quantities of the information requirements.
+  const areas = ['openingArea', 'outerFrameArea', 'netGlazingArea', 'floorArea'];
+  const units = {
+    elements: { length: 'm', grossSideArea: 'm2', netSideArea: 'm2', netVolume: 'm3', netArea: 'm2', projectedArea: 'm2', surfaceArea: 'm2' },
+    openings: { area: 'm2' }, types: { glassShare: 'ratio', width: 'm', count: 'count' },
+  };
+  const quantities = (row, block) => {
+    for (const [name, q] of Object.entries(row.quantities || {})) {
+      const unit = block === 'elements' && areas.includes(name) ? 'm2' : units[block][name];
+      require(unit, 'unknown quantity');
+      if (q !== null) require(q && finite(q.value) && q.value >= 0 && q.unit === unit && typeof q.method === 'string' && typeof q.source === 'string', unit === 'm2' ? 'invalid typed area' : 'invalid typed quantity');
+    }
+  };
+  for (const t of types.values()) quantities(t, 'types');
+  const deviations = data.project?.acceptedDeviations ?? [];
+  require(Array.isArray(deviations) && deviations.every(d => d && ['rule', 'reason', 'source'].every(k => typeof d[k] === 'string' && d[k]) && d.ids?.length), 'invalid accepted deviation');
   const owners = new Map(), members = new Map(), bounds = new Map();
   const actual = new Matrix4(), a = new Vector3(), b = new Vector3();
   for (const e of elements.values()) {
@@ -61,10 +77,7 @@ export function parseBimRegistry(data, meshes, catalog) {
       }
       owners.set(c.id, e); list.push(mesh);
     }
-    for (const [name, q] of Object.entries(e.quantities || {})) {
-      require(['openingArea', 'outerFrameArea', 'netGlazingArea', 'floorArea'].includes(name), 'unknown quantity');
-      if (q !== null) require(q && finite(q.value) && q.value >= 0 && q.unit === 'm2' && typeof q.method === 'string' && typeof q.source === 'string', 'invalid typed area');
-    }
+    quantities(e, 'elements');
     let ancestor = e; const chain = new Set([e.id]);
     while (ancestor.parentId) {
       require(elements.has(ancestor.parentId) && !chain.has(ancestor.parentId), 'cyclic or unresolved parent');
@@ -76,8 +89,13 @@ export function parseBimRegistry(data, meshes, catalog) {
   require(owners.size + unresolved.size === source.size && [...unresolved.keys()].every(id => source.has(id) && !owners.has(id)), 'incomplete component coverage');
   const fillingIds = new Set();
   for (const o of openings.values()) {
-    require(elements.get(o.hostId)?.ifcClass === 'IfcWall' && ['IfcWindow', 'IfcDoor'].includes(elements.get(o.fillingId)?.ifcClass) && elements.get(o.fillingId)?.openingId === o.id && !fillingIds.has(o.fillingId), 'unresolved/ambiguous opening');
-    fillingIds.add(o.fillingId); matrix(o.rootMatrix);
+    // An opening without a door or window has no filling.
+    require(['IfcWall', 'IfcRoof', 'IfcSlab'].includes(elements.get(o.hostId)?.ifcClass), 'unresolved/ambiguous opening');
+    if (o.fillingId != null) {
+      require(['IfcWindow', 'IfcDoor'].includes(elements.get(o.fillingId)?.ifcClass) && elements.get(o.fillingId)?.openingId === o.id && !fillingIds.has(o.fillingId), 'unresolved/ambiguous opening');
+      fillingIds.add(o.fillingId);
+    }
+    quantities(o, 'openings'); matrix(o.rootMatrix);
     require(finite(o.depth) && o.depth > 0 && Array.isArray(o.profile) && o.profile.length >= 3 && o.profile.every(p => Array.isArray(p) && p.length === 2 && p.every(finite)), 'invalid opening profile');
   }
   for (const e of elements.values()) require(!e.openingId || openings.has(e.openingId), 'unresolved product opening');
@@ -106,18 +124,30 @@ export function parseBimRegistry(data, meshes, catalog) {
   };
 }
 
+// Units as people read them. The interface translates label and number (main.js).
+const UNIT_TEXT = { m: ' m', m2: ' m²', m3: ' m³', ratio: '', count: '' };
+
+// The number of a source that anyone can see, such as EX-S014. Older models have no such field.
+const hasPublicSource = room => typeof room.publicSource === 'string' && /^[A-Z]{2,4}-S\d{3}(, ?[A-Z]{2,4}-S\d{3})*$/.test(room.publicSource);
+
 export function describeProduct(mesh, registry) {
   const e = registry?.product(mesh); if (!e) return null;
   const type = registry.types.get(e.typeId), family = registry.families.get(type.familyId);
   const prop = (label, value, basis = 'authored', source = e.evidence.source) => ({ label, value: String(value), basis, source, confidence: e.evidence.confidence });
   const label = key => ({ stationId: 'Station ID', seatNumber: 'Seat number', seatFunction: 'Seat function', openingArea: 'Opening area', outerFrameArea: 'Outer-frame projected area', netGlazingArea: 'Net glazing area', floorArea: 'Modeled floor footprint', leafCount: 'Door leaves' })[key] || key.replace(/([A-Z])/g, ' $1').toLowerCase().replace(/^./, c => c.toUpperCase());
+  // Names only for rooms open to visitors or with a public source (publicSource); any other closed room keeps the neutral name of the file, else its id.
+  const rooms = new Map((registry.data.rooms || []).map(r => [r.id, r]));
+  const roomNames = [...new Set(e.roomIds.map(id => { const r = rooms.get(id); return r?.name && r.name !== 'unknown' && (r.public === true || r.name === 'Not public' || hasPublicSource(r)) ? r.name : id; }))];
   const size = new Vector3(); registry.bounds(mesh).getSize(size);
   const properties = [prop('Category', e.category), prop('Family', family.name), prop('Type', type.name),
     prop('Product type ID', type.id), prop('Type revision', type.revision), prop('Assembly', `${e.components.length} components · one modeled product`),
-    prop('Primary storey', e.primaryStorey), prop('Rooms', e.roomIds.join(', ') || 'Not assigned'),
+    prop('Primary storey', e.primaryStorey), { ...prop('Rooms', roomNames.join(', ') || 'Not assigned'), rooms: roomNames.map(name => ({ name, isId: e.roomIds.includes(name) })) },
     ...(typeof e.ifcClass === 'string' && e.ifcClass ? [prop('IFC class', e.ifcClass)] : []),
     prop('Model extent · X × Y × Z', size.toArray().map(n => n.toFixed(2)).join(' × ') + ' m', 'measured', 'Whole-product world bounding box; extent is not opening area')];
   for (const [key, value] of Object.entries(e.properties || {})) properties.push(prop(label(key), value));
-  for (const [key, q] of Object.entries(e.quantities || {})) properties.push(prop(label(key), q ? `${q.value.toFixed(3)} m²` : 'Unknown', q ? 'measured' : 'authored', q ? `${q.method}. ${q.source}` : 'No reviewed measurement supplied'));
+  for (const [key, q] of [...Object.entries(e.quantities || {}), ...Object.entries(type.quantities || {})]) {
+    const text = q ? `${q.unit === 'count' ? q.value : q.value.toFixed(3)}${UNIT_TEXT[q.unit]}` : 'Unknown';
+    properties.push({ ...prop(label(key), text, q ? 'measured' : 'authored', q ? `${q.method}. ${q.source}` : 'No reviewed measurement supplied'), quantity: key, unit: q?.unit ?? null, number: q?.value ?? null });
+  }
   return { title: e.name, sourceName: mesh.name, id: e.id, properties };
 }

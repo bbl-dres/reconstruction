@@ -11,6 +11,7 @@ export function building() {
 }
 
 const idPattern = /^[a-z][a-z0-9-]*$/;
+const levelPattern = /^[a-z0-9][a-z0-9-]*$/; // storey codes such as 00, 01, u1, gat-01; older models eg, og1
 // Inside the configuration's own folder. The path is resolved and compared, not pattern-matched,
 // so backslashes, encoded dots or a protocol cannot point elsewhere.
 function isLocal(path, base) {
@@ -35,7 +36,7 @@ export function parseBuilding(data, baseUrl) {
   if (!Array.isArray(links) || links.some(link => typeof link?.label !== 'string' || !isHttps(link?.href))) issues.push('links must be {label, href} with https URLs');
   if (data?.downloads !== undefined && !isHttps(data.downloads)) issues.push('downloads must be an https URL');
   // The level Floor plan opens on. A model version without that level falls back (view-url.js).
-  if (data?.planLevel !== undefined && (typeof data.planLevel !== 'string' || !idPattern.test(data.planLevel) || data.planLevel === 'all')) issues.push('planLevel must be a level ID');
+  if (data?.planLevel !== undefined && (typeof data.planLevel !== 'string' || !levelPattern.test(data.planLevel) || data.planLevel === 'all')) issues.push('planLevel must be a level ID');
   // Day and local time whose real sun lights the default view (solar-time.js, studioSunFor).
   const sun = data?.studioSun;
   if (sun !== undefined && !(calendarSelection(String(sun?.date)) && /^([01]\d|2[0-3]):[0-5]\d$/.test(sun.time))) issues.push('studioSun needs a date (YYYY-MM-DD) and a time (HH:MM)');

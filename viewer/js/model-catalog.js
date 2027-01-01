@@ -3,7 +3,7 @@ function validLevelDefinitions(model) {
   if (model.levelDefinitions === undefined) return model.levels.every(level => levels.has(level));
   const definitions = model.levelDefinitions;
   if (!definitions || typeof definitions !== 'object' || Array.isArray(definitions)) return false;
-  return new Set(model.levels).size === model.levels.length && model.levels.every(id => typeof id === 'string' && (id === 'all' || (/^[a-z][a-z0-9-]*$/.test(id) && (() => {
+  return new Set(model.levels).size === model.levels.length && model.levels.every(id => typeof id === 'string' && (id === 'all' || (/^[a-z0-9][a-z0-9-]*$/.test(id) && (() => {
     const d = Object.hasOwn(definitions, id) && definitions[id];
     return d && typeof d.label === 'string' && d.label.trim().length > 0
       && [d.elevation, d.min, d.max].every(Number.isFinite)

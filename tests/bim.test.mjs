@@ -49,6 +49,41 @@ test('floor footprint is a typed product quantity, counted once with unknown cov
   assert.throws(() => parseBimRegistry(data, meshes, catalog), /typed area/);
 });
 
+test('rooms are shown by name, closed rooms only by their neutral name or id', () => {
+  const { data, meshes, catalog } = fixture();
+  data.elements[0].roomIds = ['a-1', 'a-2', 'a-3', 'a-4', 'a-5'];
+  data.rooms = [{ id: 'a-1', name: 'Hall, upper', public: true }, { id: 'a-2', name: 'Not public', public: false }, { id: 'a-3', name: 'Vault of the bank', public: false }, { id: 'a-4', public: true }];
+  const rooms = describeProduct(meshes[1], parseBimRegistry(data, meshes, catalog)).properties.find(p => p.label === 'Rooms');
+  assert.deepEqual(rooms.rooms.map(r => r.name), ['Hall, upper', 'Not public', 'a-3', 'a-4', 'a-5']);
+  assert.deepEqual(rooms.rooms.map(r => r.isId), [false, false, true, true, true]);
+  assert(!rooms.value.includes('Vault'));
+});
+
+test('a closed room shows its name only with the number of a public source', () => {
+  const { data, meshes, catalog } = fixture();
+  data.elements[0].roomIds = ['a-1', 'a-2', 'a-3', 'a-4'];
+  const room = (id, publicSource) => ({ id, name: `Salon ${id}`, public: false, contents: 'as in the source', ...(publicSource === undefined ? {} : { publicSource }) });
+  data.rooms = [room('a-1', 'EX-S014'), room('a-2'), room('a-3', 'unknown'), room('a-4', 'EX-S014, EX-S015')];
+  const rooms = describeProduct(meshes[1], parseBimRegistry(data, meshes, catalog)).properties.find(p => p.label === 'Rooms');
+  assert.deepEqual(rooms.rooms.map(r => r.name), ['Salon a-1', 'a-2', 'a-3', 'Salon a-4']);
+});
+
+test('every quantity shows its own unit; quantities of the type are listed with the product', () => {
+  const { data, meshes, catalog } = fixture();
+  const q = (value, unit) => ({ value, unit, method: 'Calculated', source: 'Synthetic fixture' });
+  data.elements[0].quantities = { length: q(5.42, 'm'), netSideArea: q(17.8, 'm2'), netVolume: q(11.04, 'm3') };
+  data.types[0].quantities = { count: q(4, 'count'), glassShare: q(0.7, 'ratio') };
+  const shown = describeProduct(meshes[1], parseBimRegistry(data, meshes, catalog)).properties.filter(p => p.quantity);
+  assert.deepEqual(shown.map(p => [p.quantity, p.unit, p.value]), [['length', 'm', '5.420 m'], ['netSideArea', 'm2', '17.800 m²'], ['netVolume', 'm3', '11.040 m³'], ['count', 'count', '4'], ['glassShare', 'ratio', '0.700']]);
+  data.elements[0].quantities.netVolume.unit = 'm2';
+  assert.throws(() => parseBimRegistry(data, meshes, catalog), /typed quantity/);
+  data.elements[0].quantities = {};
+  data.project = { acceptedDeviations: [{ rule: 'R10', ids: ['x'], reason: 'Written reason', source: 'EX-S001' }] };
+  parseBimRegistry(data, meshes, catalog);
+  delete data.project.acceptedDeviations[0].reason;
+  assert.throws(() => parseBimRegistry(data, meshes, catalog), /accepted deviation/);
+});
+
 test('whole products select all material parts and count once across hidden floors', () => {
   const { scene, meshes, material, data, catalog } = fixture();
   const registry = parseBimRegistry(data, meshes, catalog), instances = createRenderInstances(meshes, scene, { cellSize: 1000 });
