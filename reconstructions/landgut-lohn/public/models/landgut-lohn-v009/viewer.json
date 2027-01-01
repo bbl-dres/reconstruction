@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "modelId": "landgut-lohn-v009",
+  "coordinates": "gltf-y-up-meters",
+  "views": [
+    {
+      "id": "exterior",
+      "title": "Exterior",
+      "description": "The main house from the garden, with the parterre.",
+      "camera": {
+        "mode": "orbit",
+        "position": [
+          -12,
+          46,
+          66
+        ],
+        "target": [
+          -6,
+          5,
+          0
+        ]
+      },
+      "start": true
+    },
+    {
+      "id": "site-overview",
+      "title": "Estate and surroundings",
+      "description": "Main house, peristyle and annexe in the terrain of the Lohn estate above Kehrsatz.",
+      "camera": {
+        "mode": "orbit",
+        "frame": "site"
+      }
+    },
+    {
+      "id": "building-exterior",
+      "title": "Main house and annexe",
+      "description": "The two buildings linked by the glazed peristyle.",
+      "camera": {
+        "mode": "orbit",
+        "frame": "building"
+      }
+    },
+    {
+      "id": "dollhouse-eg",
+      "title": "Cutaway: ground floor",
+      "description": "Dollhouse view of the ground floor: hall, large salon, smoking room, small dining room and the dining room in the annexe.",
+      "camera": {
+        "mode": "dollhouse",
+        "level": "eg",
+        "frame": "level"
+      }
+    },
+    {
+      "id": "dollhouse-og1",
+      "title": "Cutaway: first floor",
+      "description": "Dollhouse view of the first floor: guest rooms around the upper hall.",
+      "camera": {
+        "mode": "dollhouse",
+        "level": "og1",
+        "frame": "level"
+      }
+    },
+    {
+      "id": "plan-eg",
+      "title": "Floor plan: ground floor",
+      "description": "Plan view of the ground floor.",
+      "camera": {
+        "mode": "plan",
+        "level": "eg",
+        "frame": "level"
+      }
+    },
+    {
+      "id": "plan-og1",
+      "title": "Floor plan: first floor",
+      "description": "Plan view of the first floor.",
+      "camera": {
+        "mode": "plan",
+        "level": "og1",
+        "frame": "level"
+      }
+    }
+  ],
+  "pointsOfInterest": [
+    {
+      "id": "entrance",
+      "title": "West loggia (entrance)",
+      "description": "Entrance between the four sandstone piers. Sources: floor plan 2005, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -17.48,
+          3.0,
+          -3.99
+        ],
+        "target": [
+          -11.08,
+          2.95,
+          -3.99
+        ]
+      }
+    },
+    {
+      "id": "halle",
+      "title": "Hall",
+      "description": "Octagonal hall in the middle of the house, with niches in its slanting corners. Sources: floor plan 2005, tour 2019.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -7.78,
+          3.0,
+          -3.98
+        ],
+        "target": [
+          -7.78,
+          2.95,
+          0.16
+        ]
+      }
+    },
+    {
+      "id": "salon",
+      "title": "Large salon",
+      "description": "The principal reception room behind the garden front, with its round tiled stove. Sources: floor plan 2005, tour 2019.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -7.78,
+          3.0,
+          -0.04
+        ],
+        "target": [
+          -5,
+          2.7,
+          2.4
+        ]
+      }
+    },
+    {
+      "id": "rauchzimmer",
+      "title": "Smoking room",
+      "description": "The smoking room (Fumoir) with its seat furniture in pink damask, as furnished in 2019. Sources: floor plan 2005, tour 2019.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -13.5,
+          3.0,
+          0.5
+        ],
+        "target": [
+          -17,
+          2.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "id": "kleines-esszimmer",
+      "title": "Small dining room",
+      "description": "Small dining room with a turquoise tiled stove and a built-in china cabinet. Sources: floor plan 2005, tour 2019.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -1.8,
+          3.0,
+          2.0
+        ],
+        "target": [
+          1.5,
+          2.6,
+          -0.5
+        ]
+      }
+    },
+    {
+      "id": "stair-hall",
+      "title": "Stair hall",
+      "description": "Stone stair behind the Tuscan columns of the hall. Sources: floor plan 2005, tour 2019.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -6.78,
+          3.0,
+          -6.1
+        ],
+        "target": [
+          -9.5,
+          3.6,
+          -10
+        ]
+      }
+    },
+    {
+      "id": "peristyl",
+      "title": "Peristyle",
+      "description": "The glazed passage of 1959/60 between the main house and the annexe. Sources: floor plan 2005, tour 2019.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          4.92,
+          2.135,
+          -3.99
+        ],
+        "target": [
+          14.92,
+          2.1,
+          -3.99
+        ]
+      }
+    },
+    {
+      "id": "speisesaal",
+      "title": "Dining room",
+      "description": "The dining hall in the former stables, today the annexe. Sources: floor plan 2005, tour 2019.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          22.32,
+          2.135,
+          -4.24
+        ],
+        "target": [
+          25.92,
+          2.0,
+          -4.24
+        ]
+      }
+    },
+    {
+      "id": "obere-halle",
+      "title": "Upper hall",
+      "description": "Upper hall with its arcade towards the stair. Sources: floor plan 2005, tour 2019.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -9.08,
+          7.11,
+          -3.94
+        ],
+        "target": [
+          -3.08,
+          7.04,
+          -4.04
+        ]
+      }
+    },
+    {
+      "id": "churchill-zimmer",
+      "title": "Churchill room",
+      "description": "The large guest room in the north-east corner (Churchill stayed at Lohn in 1946). Sources: floor plan 2005, tour 2019.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -2.5,
+          7.11,
+          -6.5
+        ],
+        "target": [
+          2,
+          6.8,
+          -9
+        ]
+      }
+    },
+    {
+      "id": "west-portico",
+      "title": "West portico",
+      "description": "Entrance front with four giant sandstone piers, the balustrade of the upper loggia and the segmental pediment. Sources: plan of the front 1960, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -30.58,
+          2.047,
+          -3.99
+        ],
+        "target": [
+          -19.08,
+          5.5,
+          -3.99
+        ]
+      }
+    },
+    {
+      "id": "garden-front",
+      "title": "Garden front",
+      "description": "South front with the central pediment and the terrace before the large salon. Sources: drawings of the front, photographs.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          -7.78,
+          1.487,
+          21.0
+        ],
+        "target": [
+          -7.78,
+          5,
+          1.16
+        ]
+      }
+    },
+    {
+      "id": "peristyl-courtyard",
+      "title": "Peristyle from the garden",
+      "description": "The glazed passage between the two houses. Sources: photographs, laser scan 2023.",
+      "camera": {
+        "mode": "orbit",
+        "level": "all",
+        "position": [
+          9.92,
+          2.13,
+          9.16
+        ],
+        "target": [
+          9.92,
+          2,
+          -3.99
+        ]
+      }
+    }
+  ],
+  "objects": []
+}
