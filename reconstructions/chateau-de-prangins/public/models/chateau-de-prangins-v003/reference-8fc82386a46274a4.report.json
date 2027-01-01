@@ -1,0 +1,49 @@
+{
+  "schema": "IFC4 ADD2 TC1 / 4.0.2.1",
+  "tool": "0.9.0",
+  "scope": "registered",
+  "sourceSha256": "2690051917fda2e1ad0d7da8a50c2ec6a7117c7cfb185e084c93993970c71236",
+  "registrySha256": "20fb4e6c2fcf750727a5f5c9ebd63996f2881e4dd1adabc6376a5099d0dc8648",
+  "glbSha256": "37ea72ebbfbf892bb8a72ec39a3e54beeb799da7b1b3186d96a635506d1a5bb4",
+  "ifcSha256": "d9dce88b28350cac8d0c97f6ddca11fd2eb22718ebc91770fa50dd8e2988e2aa",
+  "ifcBytes": 98963412,
+  "products": 4888,
+  "types": 2912,
+  "mappedRepresentations": 2912,
+  "sourceComponents": 9025,
+  "exportedComponents": 9021,
+  "openingRelationships": 303,
+  "spatialReferences": 147,
+  "schemaValidation": "PASS",
+  "geometryProductsChecked": 4888,
+  "maximumBoundsErrorM": 2.842170943040401e-14,
+  "geometryErrors": [],
+  "receivingApplicationValidation": "NOT PERFORMED; receiving application unspecified",
+  "textures": "Material colors/transparency only. Keep GLB for PBR textures.",
+  "mapConversion": "Emitted from the project block of the BIM data.",
+  "elapsedSeconds": 30.998357499949634,
+  "geometryBackend": "IfcOpenShell cgal-simple; default opening handling",
+  "openingSubtractionCheck": "Source walls retain authored apertures. Opening entities have placement, exact profile/depth evidence and host/filling relationships but no second subtractive Body; not parametric voids.",
+  "typeGeometryValidation": {
+    "productsChecked": 4888,
+    "typesChecked": 2912,
+    "maximumLocalVertexDifferenceM": 2.930988785010413e-14,
+    "toleranceM": 1e-05
+  },
+  "requirementsMapping": {
+    "requirements": "0.4.0",
+    "buildings": 4,
+    "spaces": 143,
+    "referencePoints": 5,
+    "classificationReferences": 200,
+    "materials": 194,
+    "mapConversion": 1,
+    "mapConversionLeftOut": "",
+    "objectsWithUnknownValues": 42,
+    "doorsWithoutDirection": [
+      "chateau-de-prangins-ss-door-05"
+    ]
+  },
+  "ifczipSha256": "8fc82386a46274a41de735b0d3b21e3e45e7489a97bff7e309c98c52f0ee496b",
+  "ifczipBytes": 14662367
+}
