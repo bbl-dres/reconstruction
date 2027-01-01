@@ -5,17 +5,24 @@ prepared uncompressed GLB, never a camera-filtered scene. Unregistered source
 components are explicitly listed in the report, not counted as physical objects.
 """
 from pathlib import Path
-import argparse,hashlib,json,uuid,zipfile,time
+import argparse,hashlib,json,re,uuid,zipfile,time
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter,defaultdict
+import os,sys
+ROOT=next(p for p in Path(__file__).resolve().parents if (p/'tools'/'requirements'/'requirements_data.py').exists())
+sys.path.append(str(ROOT/'tools'/'model-pipeline'))   # after the own folder, for the scripts that did not change
 import numpy as np
 import ifcopenshell
 import ifcopenshell.geom
-import ifcopenshell.validate
 from bim_geometry import Geometry,matrix,packed,points
 from bim_registry import validate_registry
+from ifc_validate import validate
 
 # glTF X/right,Y/up,Z/back -> IFC X/right,Y/forward,Z/up.
 C=np.array([[1,0,0,0],[0,0,-1,0],[0,1,0,0],[0,0,0,1]],float)
+
+QUANTITY={'m':('IfcQuantityLength','LengthValue'),'m2':('IfcQuantityArea','AreaValue'),'m3':('IfcQuantityVolume','VolumeValue'),'kg':('IfcQuantityWeight','WeightValue'),'count':('IfcQuantityCount','CountValue'),'ratio':('IfcQuantityCount','CountValue')}
+REQUIRED=('length','grossSideArea','netSideArea','netVolume','netArea','projectedArea','surfaceArea')
 
 def validate_product_types(g,data):
     """A shared type must reproduce every occurrence, not only its AABB.
@@ -49,12 +56,27 @@ def global_id(namespace,kind,ident):
 
 def watertight(vertices,faces):
     _,inv=np.unique(np.round(vertices,8),axis=0,return_inverse=True)
-    ff=inv[faces];edges=Counter();directions=Counter()
-    for a,b,c in ff:
-        if a==b or b==c or c==a:return False
-        for u,v in [(a,b),(b,c),(c,a)]:
-            edges[tuple(sorted((int(u),int(v))))]+=1;directions[(int(u),int(v))]+=1
-    return bool(edges) and all(v==2 for v in edges.values()) and all(directions[(b,a)]==n for (a,b),n in directions.items())
+    ff=inv.reshape(-1)[faces].astype(np.int64);u=ff.reshape(-1);v=np.roll(ff,-1,axis=1).reshape(-1);n=int(inv.max())+1 if len(u) else 0
+    if not len(u) or (u==v).any():return False
+    there,times=np.unique(u*n+v,return_counts=True)
+    return bool((times==1).all() and np.array_equal(there,np.unique(v*n+u)))   # every edge once in each direction
+
+def step_real(x):
+    text=repr(x)
+    if 'e' in text:mantissa,exponent=text.split('e');return (mantissa if '.' in mantissa else mantissa+'.')+'E'+exponent
+    return text[:-1] if text.endswith('.0') else text
+
+def write_file(f,output,coordinates):
+    """Write the file; the long point lists are formatted here, with the same digits, because the library needs most of its time for them."""
+    def fill(m):
+        points=coordinates.get(int(m[1]))
+        return m[0] if points is None else f'#{m[1]}=IFCCARTESIANPOINTLIST3D((('+'),('.join(','.join(map(step_real,p)) for p in points.tolist())+')));'
+    text,n=re.subn(r'^#(\d+)=IFCCARTESIANPOINTLIST3D\(.*\);$',fill,f.to_string(),flags=re.M)
+    if n<len(coordinates):raise ValueError('Point lists are missing in the IFC text')
+    with open(output,'w',encoding='utf-8') as file:file.write(text)
+
+def pack(output):
+    with zipfile.ZipFile(output.with_suffix('.ifczip'),'w',zipfile.ZIP_DEFLATED,compresslevel=9) as archive:archive.write(output,output.name)
 
 def export(glb,registry,output,scope='registered',name='Reconstruction'):
     start=time.perf_counter();g=Geometry(glb);d=json.loads(Path(registry).read_text(encoding='utf-8'))
@@ -75,7 +97,7 @@ def export(glb,registry,output,scope='registered',name='Reconstruction'):
     unit=f.create_entity('IfcSIUnit',UnitType='LENGTHUNIT',Name='METRE')
     areaunit=f.create_entity('IfcSIUnit',UnitType='AREAUNIT',Name='SQUARE_METRE')
     units=f.create_entity('IfcUnitAssignment',Units=[unit,areaunit])
-    project=root('IfcProject','project',d['projectId'],f'{name} reference reconstruction',RepresentationContexts=[context],UnitsInContext=units)
+    project=root('IfcProject','project',d['projectId'],f'{name}, 3D model of the existing building',RepresentationContexts=[context],UnitsInContext=units)
     site=root('IfcSite','site',d['projectId']+'/site',f'{name} local engineering site',ObjectPlacement=placement(),CompositionType='ELEMENT')
     building=root('IfcBuilding','building',d['projectId'],f'{name} central building',ObjectPlacement=placement(parent=site.ObjectPlacement),CompositionType='ELEMENT')
     relate('IfcRelAggregates','aggregate','project-site',RelatingObject=project,RelatedObjects=[site])
@@ -84,7 +106,7 @@ def export(glb,registry,output,scope='registered',name='Reconstruction'):
     for s in d['storeys']:
         if s['id']=='site':continue   # reserved site storey: its products are contained in IfcSite
         m=np.eye(4);m[2,3]=s['elevation']
-        storeys[s['id']]=root('IfcBuildingStorey','storey',s['id'],s['name']+' (provisional)',ObjectPlacement=placement(m,building.ObjectPlacement),CompositionType='ELEMENT',Elevation=float(s['elevation']))
+        storeys[s['id']]=root('IfcBuildingStorey','storey',s['id'],s['name']+('' if d.get('project') else ' (provisional)'),ObjectPlacement=placement(m,building.ObjectPlacement),CompositionType='ELEMENT',Elevation=float(s['elevation']))
     relate('IfcRelAggregates','aggregate','building-storeys',RelatingObject=building,RelatedObjects=list(storeys.values()))
     def properties(obj,ident,values,name='ReconstructionEvidence'):
         props=[]
@@ -93,8 +115,13 @@ def export(glb,registry,output,scope='registered',name='Reconstruction'):
         if props:
             ps=root('IfcPropertySet','pset',ident+'/'+name,name,HasProperties=props)
             relate('IfcRelDefinesByProperties','properties',ident+'/'+name,RelatedObjects=[obj],RelatingPropertyDefinition=ps)
-    properties(building,d['projectId'],dict(SourceSHA256=('IfcIdentifier',d['sourceSha256']),ModelId=('IfcIdentifier',d['modelId']),GeometryBasis=('IfcText','Reference reconstruction; local engineering coordinates, no survey-grade map conversion or closed IfcSpace volumes'),SchemaBaseline=('IfcLabel','IFC4 ADD2 TC1 / 4.0.2.1'),ReceivingApplicationTest=('IfcLabel','Not performed; receiving CDE unspecified')))
-    styles={}
+    if d.get('project'):
+        from ifc_mapping import position
+        from requirements_data import load
+        why=position(d,load())[1];basis='Reference reconstruction; '+('local coordinates, position on the map not proven' if why else 'local coordinates with a map conversion from the project data')
+    else:basis='Reference reconstruction; local engineering coordinates, no survey-grade map conversion or closed IfcSpace volumes'
+    properties(building,d['projectId'],dict(SourceSHA256=('IfcIdentifier',d['sourceSha256']),ModelId=('IfcIdentifier',d['modelId']),GeometryBasis=('IfcText',basis),SchemaBaseline=('IfcLabel','IFC4 ADD2 TC1 / 4.0.2.1'),ReceivingApplicationTest=('IfcLabel','Not performed; receiving CDE unspecified')))
+    styles={};coordinates={}
     def style(mat):
         if mat not in styles:
             md=g.document['materials'][mat] if mat is not None else {}
@@ -107,7 +134,7 @@ def export(glb,registry,output,scope='registered',name='Reconstruction'):
     def surface(vv,ff,mat):
         # All source vertex positions remain; a closed flag is asserted only
         # after welded-edge orientation/manifold checks, not from the category.
-        coords=f.create_entity('IfcCartesianPointList3D',CoordList=vv.astype(float).tolist())
+        coords=f.create_entity('IfcCartesianPointList3D',CoordList=[(0.,0.,0.)]);coordinates[coords.id()]=vv.astype(float)   # write_file puts the points in
         item=f.create_entity('IfcTriangulatedFaceSet',Coordinates=coords,Closed=watertight(vv,ff),CoordIndex=(ff.astype(int)+1).tolist())
         if mat is not None:f.create_entity('IfcStyledItem',Item=item,Styles=[style(mat)])
         return item
@@ -119,7 +146,7 @@ def export(glb,registry,output,scope='registered',name='Reconstruction'):
             if counts[e['category']]<cap:keep.add(e['id']);counts[e['category']]+=1
         # Always include the host of a selected opening/filling.
         for o in d['openings']:
-            if o['fillingId'] in keep:keep.add(o['hostId'])
+            if o.get('fillingId') in keep:keep.add(o['hostId'])
         selected=[e for e in selected if e['id'] in keep]
     chosen={e['id']:e for e in selected};all_elements={e['id']:e for e in d['elements']}
     types={};maps={};products={};source_map={};bytype=defaultdict(list);contains=defaultdict(list);refs=defaultdict(list)
@@ -160,24 +187,27 @@ def export(glb,registry,output,scope='registered',name='Reconstruction'):
         bytype[tid].append(product);contains[e['primaryStorey']].append(product)
         for extra in e['storeyRefs']:refs[extra].append(product)
         values=dict(ProductId=('IfcIdentifier',e['id']),Category=('IfcLabel',e['category']),Membership=('IfcLabel','Reviewed modeled assembly'),Source=('IfcText',e['evidence']['source']),ClassificationBasis=('IfcLabel',e['evidence']['basis']),Confidence=('IfcLabel',e['evidence']['confidence']),GeometryBasis=('IfcText',e['evidence']['geometry']),SourceComponents=('IfcText',json.dumps([c['id'] for c in e['components']],separators=(',',':'))),Rooms=('IfcText',', '.join(e['roomIds'])),SourceSHA256=('IfcIdentifier',d['sourceSha256']))
-        for key,val in e['properties'].items():
+        if d.get('project'):values={k:values[k] for k in ('ProductId','Membership','GeometryBasis','SourceComponents','SourceSHA256')}   # the rest is written by ifc_mapping
+        for key,val in ({} if d.get('project') else e['properties']).items():
             typ='IfcLengthMeasure' if key in ['overallWidth','overallHeight'] else 'IfcBoolean' if isinstance(val,bool) else 'IfcInteger' if isinstance(val,int) else 'IfcReal' if isinstance(val,float) else 'IfcText'
             values[key]=(typ,val)
         properties(product,e['id'],values)
         qs=[]
         for key,q in e['quantities'].items():
             if q is None:continue
-            qs.append(f.create_entity('IfcQuantityArea',Name=key,Description=q['method'],AreaValue=float(q['value'])))
+            if d.get('project') and key in REQUIRED:continue   # written by ifc_mapping, in the place the requirements name
+            kind,field=QUANTITY[q['unit']];qs.append(f.create_entity(kind,Name=key,Description=q['method'],**{field:float(q['value'])}))
             properties(product,e['id']+'/'+key,dict(Method=('IfcText',q['method']),Source=('IfcText',q['source']),Confidence=('IfcLabel',q['confidence'])),'QuantityEvidence_'+key)
         if qs:
-            qset=root('IfcElementQuantity','quantities',e['id'],'ReconstructionQuantities',MethodOfMeasurement='Modeled projected areas; not surveyed',Quantities=qs)
+            qset=root('IfcElementQuantity','quantities',e['id'],'ReconstructionQuantities',MethodOfMeasurement='From the model; not surveyed',Quantities=qs)
             relate('IfcRelDefinesByProperties','quantity-relation',e['id'],RelatedObjects=[product],RelatingPropertyDefinition=qset)
         for c in e['components']:source_map[c['id']]={'productId':e['id'],'ifcGlobalId':product.GlobalId,'typeId':tid,'localMatrix':c['localMatrix']}
     for tid,occurrences in bytype.items():relate('IfcRelDefinesByType','type-relation',tid,RelatedObjects=occurrences,RelatingType=types[tid])
     for sid,occurrences in contains.items():relate('IfcRelContainedInSpatialStructure','containment',sid,RelatedElements=occurrences,RelatingStructure=storeys[sid] if sid in storeys else site)
     for sid,occurrences in refs.items():relate('IfcRelReferencedInSpatialStructure','spatial-reference',sid,RelatedElements=occurrences,RelatingStructure=storeys[sid])
+    opened={}
     for o in d['openings']:
-        if o['fillingId'] not in chosen:continue
+        if o.get('fillingId') not in chosen and (o.get('fillingId') or o['hostId'] not in chosen):continue   # without a leaf the wall decides
         # The authored tessellation already contains the aperture. Some walls
         # comprise overlapping/open decorative shells, not Boolean-ready BReps.
         # A second subtractive opening body can erase these walls in receivers.
@@ -185,38 +215,50 @@ def export(glb,registry,output,scope='registered',name='Reconstruction'):
         # typed evidence, without asserting an independently subtractable solid.
         # Opening plane coordinates are already x/h; IFC converts only its world frame.
         m=C@matrix(o['rootMatrix'])
-        opening=root('IfcOpeningElement','opening',o['id'],'Modeled '+chosen[o['fillingId']]['category']+' aperture',ObjectPlacement=placement(m,building.ObjectPlacement),PredefinedType='OPENING')
+        opening=root('IfcOpeningElement','opening',o['id'],'Modeled '+(chosen[o['fillingId']]['category'] if o.get('fillingId') else 'open')+' aperture',ObjectPlacement=placement(m,building.ObjectPlacement),PredefinedType='OPENING')
+        opened[o['id']]=opening
         properties(opening,o['id'],dict(ProfileCoordinatesMetres=('IfcText',json.dumps(o['profile'],separators=(',',':'))),Depth=('IfcLengthMeasure',float(o['depth'])),GeometryBasis=('IfcText','Authored wall tessellation already contains aperture; profile uses opening local X/Y. No separate subtractive Body or parametric void behavior asserted.')),'ReconstructionOpening')
         relate('IfcRelVoidsElement','void',o['id'],RelatingBuildingElement=products[o['hostId']],RelatedOpeningElement=opening)
-        relate('IfcRelFillsElement','filling',o['id'],RelatingOpeningElement=opening,RelatedBuildingElement=products[o['fillingId']])
-    f.header.file_description.description=(f'{name} tessellated reference reconstruction; IFC4 ADD2 TC1. No certified MVD or receiving-CDE validation claimed.',)
+        if o.get('fillingId'):relate('IfcRelFillsElement','filling',o['id'],RelatingOpeningElement=opening,RelatedBuildingElement=products[o['fillingId']])
+    mapping=None
+    if d.get('project'):   # optional block: attributes go where docs/information-requirements.xlsx says
+        from ifc_mapping import apply
+        mapping=apply(f,d,products,types,storeys,building,site,project,context,gid,g,opened)
+    f.header.file_description.description=(f'{name}, 3D model of the existing building, tessellated; IFC4 ADD2 TC1. No certified MVD or receiving-CDE validation claimed.',)
     f.header.file_name.name=Path(output).name
     f.header.file_name.preprocessor_version='IfcOpenShell '+ifcopenshell.version
     f.header.file_name.originating_system=f'{name} BIM registry v1'
-    output=Path(output);output.parent.mkdir(parents=True,exist_ok=True);f.write(str(output))
-    reopened=ifcopenshell.open(str(output));logger=ifcopenshell.validate.json_logger()
-    ifcopenshell.validate.validate(reopened,logger,express_rules=True)
-    (output.with_suffix('.validation.json')).write_text(json.dumps(logger.statements,indent=2,default=str),encoding='utf-8')
-    if logger.statements:raise ValueError('IFC schema/EXPRESS validation failed; see .validation.json')
+    output=Path(output);output.parent.mkdir(parents=True,exist_ok=True);write_file(f,output,coordinates)
+    background=ThreadPoolExecutor(2);statements=background.submit(validate,output);packed_file=background.submit(pack,output);background.shutdown(wait=False)
+    reopened=ifcopenshell.open(str(output))
     settings=ifcopenshell.geom.settings();settings.set('use-world-coords',True)
     errors=[];maximum=0.;geometry_count=0
     # Tessellation round trip through the independent IfcOpenShell geometry engine.
+    boxes={};iterator=ifcopenshell.geom.iterator(settings,reopened,max(1,(os.cpu_count() or 2)//2),geometry_library='cgal-simple')
+    if iterator.initialize():
+        while True:
+            shape=iterator.get();vv=np.asarray(shape.geometry.verts).reshape(-1,3)
+            if len(vv):boxes[shape.guid]=[vv.min(axis=0),vv.max(axis=0)]
+            if not iterator.next():break
     for ident,p in products.items():
         try:
-            shape=ifcopenshell.geom.create_shape(settings,reopened.by_guid(p.GlobalId),geometry_library='cgal-simple')
-            vv=np.asarray(shape.geometry.verts).reshape(-1,3)
-            actual=[vv.min(axis=0),vv.max(axis=0)]
+            if p.GlobalId in boxes:actual=boxes[p.GlobalId]
+            else:   # the single call names the error
+                vv=np.asarray(ifcopenshell.geom.create_shape(settings,reopened.by_guid(p.GlobalId),geometry_library='cgal-simple').geometry.verts).reshape(-1,3);actual=[vv.min(axis=0),vv.max(axis=0)]
             expected=g.bounds([c['id'] for c in chosen[ident]['components']])
             expected=np.array([[expected[0][0],-expected[1][2],expected[0][1]],[expected[1][0],-expected[0][2],expected[1][1]]])
             error=float(np.max(np.abs(actual-expected)));maximum=max(maximum,error);geometry_count+=1
             if error>d['conversionTolerance']:errors.append({'id':ident,'errorM':error})
         except Exception as exc:errors.append({'id':ident,'error':str(exc)})
-    report=dict(schema='IFC4 ADD2 TC1 / 4.0.2.1',tool=ifcopenshell.version,scope=scope,sourceSha256=d['sourceSha256'],registrySha256=hashlib.sha256(Path(registry).read_bytes()).hexdigest(),glbSha256=hashlib.sha256(Path(glb).read_bytes()).hexdigest(),ifcSha256=hashlib.sha256(output.read_bytes()).hexdigest(),ifcBytes=output.stat().st_size,products=len(products),types=len(types),mappedRepresentations=len(maps),sourceComponents=len(g.nodes),exportedComponents=len(source_map),unexportedComponents=[i for i in g.nodes if i not in source_map],openingRelationships=len(reopened.by_type('IfcRelVoidsElement')),spatialReferences=len(reopened.by_type('IfcRelReferencedInSpatialStructure')),schemaValidation='PASS',geometryProductsChecked=geometry_count,maximumBoundsErrorM=maximum,geometryErrors=errors,receivingApplicationValidation='NOT PERFORMED; receiving application unspecified',textures='Material colors/transparency only. Keep GLB for PBR textures.',mapConversion='Not emitted: projected CRS and vertical datum unresolved.',sourceMapping=source_map,elapsedSeconds=time.perf_counter()-start)
+    statements=statements.result();(output.with_suffix('.validation.json')).write_text(json.dumps(statements,indent=2,default=str),encoding='utf-8')
+    if statements:packed_file.result();output.with_suffix('.ifczip').unlink();raise ValueError('IFC schema/EXPRESS validation failed; see .validation.json')
+    report=dict(schema='IFC4 ADD2 TC1 / 4.0.2.1',tool=ifcopenshell.version,scope=scope,sourceSha256=d['sourceSha256'],registrySha256=hashlib.sha256(Path(registry).read_bytes()).hexdigest(),glbSha256=hashlib.sha256(Path(glb).read_bytes()).hexdigest(),ifcSha256=hashlib.sha256(output.read_bytes()).hexdigest(),ifcBytes=output.stat().st_size,products=len(products),types=len(types),mappedRepresentations=len(maps),sourceComponents=len(g.nodes),exportedComponents=len(source_map),unexportedComponents=[i for i in g.nodes if i not in source_map],openingRelationships=len(reopened.by_type('IfcRelVoidsElement')),spatialReferences=len(reopened.by_type('IfcRelReferencedInSpatialStructure')),schemaValidation='PASS',geometryProductsChecked=geometry_count,maximumBoundsErrorM=maximum,geometryErrors=errors,receivingApplicationValidation='NOT PERFORMED; receiving application unspecified',textures='Material colors/transparency only. Keep GLB for PBR textures.',mapConversion='Emitted from the project block of the BIM data.' if mapping and mapping['mapConversion'] else 'Not emitted: '+(mapping['mapConversionLeftOut'] if mapping else 'projected CRS and vertical datum unresolved')+'.',sourceMapping=source_map,elapsedSeconds=time.perf_counter()-start)
     report.update(geometryBackend='IfcOpenShell cgal-simple; default opening handling',openingSubtractionCheck='Source walls retain authored apertures. Opening entities have placement, exact profile/depth evidence and host/filling relationships but no second subtractive Body; not parametric voids.')
     report['typeGeometryValidation']=type_check
+    if mapping:report['requirementsMapping']=mapping
     report_path=output.with_suffix('.report.json');report_path.write_text(json.dumps(report,indent=2),encoding='utf-8')
-    if errors:raise ValueError('IFC geometry round trip failed; see report')
-    with zipfile.ZipFile(output.with_suffix('.ifczip'),'w',zipfile.ZIP_DEFLATED,compresslevel=9) as archive:archive.write(output,output.name)
+    packed_file.result()
+    if errors:output.with_suffix('.ifczip').unlink();raise ValueError('IFC geometry round trip failed; see report')
     report['ifczipSha256']=hashlib.sha256(output.with_suffix('.ifczip').read_bytes()).hexdigest()
     report['ifczipBytes']=output.with_suffix('.ifczip').stat().st_size
     report_path.write_text(json.dumps(report,indent=2),encoding='utf-8')

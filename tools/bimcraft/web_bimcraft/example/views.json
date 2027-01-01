@@ -1,0 +1,10 @@
+{"_comment": "Views and places in glTF axes: x = model x, y up, z = -model y. stand = x, z of the standing point, near = expected floor height. start: the viewer opens on this view (one only).",
+ "eyeHeight": 1.65,
+ "views": [
+  {"id": "exterior", "title": "Exterior", "description": "The house from the south-east.", "camera": {"mode": "orbit", "position": [30, 8, 4], "target": [15, 3, -14]}, "start": true},
+  {"id": "dollhouse-00", "title": "Ground floor rooms", "description": "Hall, kitchen and living room.", "camera": {"mode": "dollhouse", "level": "00", "frame": "level"}},
+  {"id": "dollhouse-01", "title": "First floor rooms", "description": "Landing and two rooms that are not public.", "camera": {"mode": "dollhouse", "level": "01", "frame": "level"}},
+  {"id": "plan-00", "title": "Plan of the ground floor", "description": "Ground floor plan.", "camera": {"mode": "plan", "level": "00", "frame": "level"}}],
+ "places": [
+  {"id": "hall", "title": "Hall", "description": "Entrance hall with the stair.", "sources": "sketch", "stand": [12.8, -11.5], "near": 0.0, "look": [11.5, 1.5, -15]},
+  {"id": "landing", "title": "Landing", "description": "Landing on the first floor.", "sources": "sketch", "stand": [13.0, -17.0], "near": 3.0, "look": [13.0, 4.4, -12]}]}

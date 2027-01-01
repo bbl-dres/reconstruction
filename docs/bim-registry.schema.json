@@ -55,6 +55,45 @@
           },
           "provisional": {
             "type": "boolean"
+          },
+          "levelNumber": {
+            "type": "string",
+            "pattern": "^(-[1-9]|[0-9]{2}|n/a)$"
+          },
+          "buildingId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "unknownValues": {
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          },
+          "quantities": {
+            "type": "object",
+            "properties": {
+              "grossHeight": {
+                "$ref": "#/$defs/quantity"
+              },
+              "grossFloorArea": {
+                "$ref": "#/$defs/quantity"
+              },
+              "netFloorArea": {
+                "$ref": "#/$defs/quantity"
+              }
+            },
+            "additionalProperties": false
+          },
+          "originalName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
           }
         },
         "required": [
@@ -125,6 +164,83 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 256
+          },
+          "simplification": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "covering": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "materialCategory": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "buildUp": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "properties": {
+                "material": {
+                  "type": "string",
+                  "maxLength": 4000
+                },
+                "thickness": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "basis": {
+                  "type": "string",
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "material"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "buildUpBasis": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "dataSet": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "windowConstruction": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "unknownValues": {
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          },
+          "quantities": {
+            "type": "object",
+            "properties": {
+              "glassShare": {
+                "$ref": "#/$defs/quantity"
+              },
+              "width": {
+                "$ref": "#/$defs/quantity"
+              },
+              "count": {
+                "$ref": "#/$defs/quantity"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -256,7 +372,15 @@
               "IfcStairFlight",
               "IfcRoof",
               "IfcCovering",
-              "IfcChimney"
+              "IfcChimney",
+              "IfcBeam",
+              "IfcFooting",
+              "IfcShadingDevice",
+              "IfcSanitaryTerminal",
+              "IfcSpaceHeater",
+              "IfcTransportElement",
+              "IfcAirTerminal",
+              "IfcAudioVisualAppliance"
             ]
           },
           "bounds": {
@@ -276,195 +400,44 @@
             "type": "object",
             "properties": {
               "openingArea": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "value": {
-                        "type": "number",
-                        "minimum": 0
-                      },
-                      "unit": {
-                        "enum": [
-                          "m2",
-                          "m",
-                          "count"
-                        ]
-                      },
-                      "method": {
-                        "type": "string",
-                        "maxLength": 4000
-                      },
-                      "source": {
-                        "type": "string",
-                        "maxLength": 4000
-                      },
-                      "confidence": {
-                        "enum": [
-                          "low",
-                          "medium",
-                          "high"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "value",
-                      "unit",
-                      "method",
-                      "source",
-                      "confidence"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
+                "$ref": "#/$defs/quantity"
               },
               "outerFrameArea": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "value": {
-                        "type": "number",
-                        "minimum": 0
-                      },
-                      "unit": {
-                        "enum": [
-                          "m2",
-                          "m",
-                          "count"
-                        ]
-                      },
-                      "method": {
-                        "type": "string",
-                        "maxLength": 4000
-                      },
-                      "source": {
-                        "type": "string",
-                        "maxLength": 4000
-                      },
-                      "confidence": {
-                        "enum": [
-                          "low",
-                          "medium",
-                          "high"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "value",
-                      "unit",
-                      "method",
-                      "source",
-                      "confidence"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
+                "$ref": "#/$defs/quantity"
               },
               "netGlazingArea": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "value": {
-                        "type": "number",
-                        "minimum": 0
-                      },
-                      "unit": {
-                        "enum": [
-                          "m2",
-                          "m",
-                          "count"
-                        ]
-                      },
-                      "method": {
-                        "type": "string",
-                        "maxLength": 4000
-                      },
-                      "source": {
-                        "type": "string",
-                        "maxLength": 4000
-                      },
-                      "confidence": {
-                        "enum": [
-                          "low",
-                          "medium",
-                          "high"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "value",
-                      "unit",
-                      "method",
-                      "source",
-                      "confidence"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
+                "$ref": "#/$defs/quantity"
               },
               "floorArea": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "value": {
-                        "type": "number",
-                        "minimum": 0
-                      },
-                      "unit": {
-                        "enum": [
-                          "m2",
-                          "m",
-                          "count"
-                        ]
-                      },
-                      "method": {
-                        "type": "string",
-                        "maxLength": 4000
-                      },
-                      "source": {
-                        "type": "string",
-                        "maxLength": 4000
-                      },
-                      "confidence": {
-                        "enum": [
-                          "low",
-                          "medium",
-                          "high"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "value",
-                      "unit",
-                      "method",
-                      "source",
-                      "confidence"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
+                "$ref": "#/$defs/quantity"
+              },
+              "length": {
+                "$ref": "#/$defs/quantity"
+              },
+              "grossSideArea": {
+                "$ref": "#/$defs/quantity"
+              },
+              "netSideArea": {
+                "$ref": "#/$defs/quantity"
+              },
+              "netVolume": {
+                "$ref": "#/$defs/quantity"
+              },
+              "netArea": {
+                "$ref": "#/$defs/quantity"
+              },
+              "projectedArea": {
+                "$ref": "#/$defs/quantity"
+              },
+              "surfaceArea": {
+                "$ref": "#/$defs/quantity"
               }
             },
             "additionalProperties": false
           },
           "properties": {
             "type": "object",
-            "maxProperties": 40,
+            "maxProperties": 80,
             "additionalProperties": {
               "type": [
                 "string",
@@ -518,6 +491,11 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 256
+          },
+          "predefinedType": {
+            "type": "string",
+            "pattern": "^[A-Z_0-9]+$",
+            "maxLength": 256
           }
         },
         "required": [
@@ -538,7 +516,47 @@
           "evidence",
           "membership"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "evidence": {
+              "properties": {
+                "source": {
+                  "const": "none"
+                }
+              },
+              "required": [
+                "source"
+              ]
+            },
+            "properties": {
+              "required": [
+                "elementCode"
+              ]
+            }
+          },
+          "required": [
+            "evidence",
+            "properties"
+          ]
+        },
+        "then": {
+          "properties": {
+            "properties": {
+              "properties": {
+                "method": {
+                  "enum": [
+                    "Inferred",
+                    "Placeholder"
+                  ]
+                }
+              },
+              "required": [
+                "method"
+              ]
+            }
+          }
+        }
       },
       "minItems": 1,
       "maxItems": 100000
@@ -591,12 +609,20 @@
           "source": {
             "type": "string",
             "maxLength": 4000
+          },
+          "quantities": {
+            "type": "object",
+            "properties": {
+              "area": {
+                "$ref": "#/$defs/quantity"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
           "id",
           "hostId",
-          "fillingId",
           "profile",
           "rootMatrix",
           "depth",
@@ -676,6 +702,636 @@
       },
       "minItems": 0,
       "maxItems": 100000
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "stateShown": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "crs": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "verticalDatum": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "originE": {
+          "type": "number"
+        },
+        "originN": {
+          "type": "number"
+        },
+        "originH": {
+          "type": "number"
+        },
+        "rotationDeg": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "requirementsVersion": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "uses": {
+          "type": [
+            "array",
+            "string"
+          ],
+          "items": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "releaseDate": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "licence": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "positionToleranceHorizontalM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "positionToleranceVerticalM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "positionSource": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "heritageEntries": {
+          "anyOf": [
+            {
+              "type": "array",
+              "maxItems": 500,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "list": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "level": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "category": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "number": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "authority": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "date": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "covers": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "link": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "list"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "const": "unknown"
+            }
+          ]
+        },
+        "acceptedDeviations": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "type": "object",
+            "properties": {
+              "rule": {
+                "type": "string",
+                "pattern": "^R\\d{2,3}$"
+              },
+              "ids": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100000,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  }
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "rule",
+              "ids",
+              "reason",
+              "source"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "stateShown",
+        "crs",
+        "verticalDatum"
+      ],
+      "additionalProperties": false
+    },
+    "buildings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "longName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "egid": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "egrid": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "postalCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "town": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "ownerReference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "yearOfConstruction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "yearOfLastRefurbishment": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "isLandmarked": {
+            "enum": [
+              true,
+              false,
+              "unknown"
+            ]
+          },
+          "heritageListing": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "heritageAuthority": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "otherNames": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "architect": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "legalProtection": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "significance": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "pollutantReport": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "history": {
+            "anyOf": [
+              {
+                "type": "array",
+                "maxItems": 500,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "what": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "who": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "source": {
+                      "type": "string",
+                      "maxLength": 4000
+                    }
+                  },
+                  "required": [
+                    "date"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "const": "unknown"
+              }
+            ]
+          },
+          "unknownValues": {
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          },
+          "quantities": {
+            "type": "object",
+            "properties": {
+              "grossFloorArea": {
+                "$ref": "#/$defs/quantity"
+              },
+              "footprintArea": {
+                "$ref": "#/$defs/quantity"
+              },
+              "grossVolume": {
+                "$ref": "#/$defs/quantity"
+              },
+              "externalFloorArea": {
+                "$ref": "#/$defs/quantity"
+              }
+            },
+            "additionalProperties": false,
+            "patternProperties": {
+              "^(facadeNetArea|windowShare)_(N|NE|E|SE|S|SW|W|NW)$": {
+                "$ref": "#/$defs/quantity"
+              }
+            }
+          },
+          "originalName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "storeyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "buildingId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "number": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "kind": {
+            "enum": [
+              "room",
+              "outdoor",
+              "void"
+            ]
+          },
+          "aoid": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "netFloorArea": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sourceArea": {
+            "type": "number",
+            "minimum": 0
+          },
+          "clearHeight": {
+            "type": "number",
+            "minimum": 0
+          },
+          "areaType": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "floorCovering": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "windowArea": {
+            "type": "number",
+            "minimum": 0
+          },
+          "floorZ": {
+            "type": "number"
+          },
+          "polygon": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3,
+            "maxItems": 10000
+          },
+          "holes": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 3,
+              "maxItems": 10000
+            },
+            "maxItems": 1000
+          },
+          "otherNames": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "sides": {
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          },
+          "ceilingShape": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "clearHeightLowest": {
+            "type": "number",
+            "minimum": 0
+          },
+          "clearHeightHighest": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "significance": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "protectedPart": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "unknownValues": {
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          },
+          "quantities": {
+            "type": "object",
+            "properties": {
+              "netPerimeter": {
+                "$ref": "#/$defs/quantity"
+              },
+              "netWallArea": {
+                "$ref": "#/$defs/quantity"
+              },
+              "netCeilingArea": {
+                "$ref": "#/$defs/quantity"
+              },
+              "netVolume": {
+                "$ref": "#/$defs/quantity"
+              }
+            },
+            "additionalProperties": false
+          },
+          "originalName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "contents": {
+            "enum": [
+              "as in the source",
+              "blank",
+              "estimated"
+            ]
+          },
+          "publicSource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "id",
+          "storeyId",
+          "name",
+          "kind",
+          "public"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "referencePoints": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "place": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "model": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "measured": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "shows": {
+            "type": "string",
+            "enum": [
+              "wall",
+              "plinth",
+              "eaves"
+            ]
+          },
+          "mapScale": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "model"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "removedIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "maxItems": 100000
     }
   },
   "required": [
@@ -696,5 +1352,64 @@
     "coverage",
     "caveats"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "quantity": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "enum": [
+                "m2",
+                "m3",
+                "m",
+                "kg",
+                "count",
+                "ratio"
+              ]
+            },
+            "method": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "source": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "confidence": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "ruleVersion": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "tolerancePercent": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "source",
+            "confidence"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
 }

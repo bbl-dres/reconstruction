@@ -12,11 +12,13 @@ dist/
 /reconstructions/*/public/models/**/surroundings-[0-9a-f]*.glb
 # Each reconstruction's authoring workspace (references, research, stages, frozen
 # versions, retired models) lives in work/ and is never published. It is tracked in
-# a separate private repository instead (see docs/handbook.md).
+# a separate private repository instead (see docs/project-guide.md).
 /reconstructions/*/work/
 # Research literature (third-party documents, their Markdown conversions and our notes
 # on them): reading material for the method, not part of the project. Never published.
 /docs/research/
+# Reviews of the documents in docs/: working notes that refer to the private research.
+/docs/reviews/
 
 # This repository is published to GitHub Pages: everything committed is public.
 # Local outputs, downloads and tools stay out; each reconstruction publishes

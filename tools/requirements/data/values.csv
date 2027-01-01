@@ -1,0 +1,246 @@
+﻿List;Value;German;Meaning;Implies
+Use;Base;Grundlage;Every release: public viewer, record of evidence, IFC for orientation;column=Base
+Use;Cost and renovation;Kosten und Umbau;First estimates, comparison of variants, planning of a renovation;column=Cost
+Use;Life cycle;Ökobilanz;Areas, volumes and materials for a life cycle assessment;column=Life cycle
+Use;Operations;Betrieb;Room list, areas, floor coverings for the owner;column=Operations
+Use;Conservation;Denkmalpflege;Work on a protected building: phases, protection, known condition;column=Conservation
+Method;Survey data;Vermessungsdaten;Official survey, laser scan, national height model;"basis=authored; max=high"
+Method;Drawn dimensions;Vermasste Zeichnung;Figure written on a drawing, or drawing data in real size;"basis=authored; max=high"
+Method;Scaled from drawings;Aus Zeichnung gemessen;Measured on a drawing after setting its scale;"basis=authored; max=medium"
+Method;Scaled from photographs;Aus Foto gemessen;Measured on a photo with solved camera or known size;"basis=authored; max=medium"
+Method;Seen on photographs, size estimated;Auf Foto gesehen, Grösse geschätzt;Existence proven, size not;"basis=inferred; max=low"
+Method;Transferred from a similar part;Von gleichem Teil übertragen;Name the part it comes from;"basis=inferred; max=medium"
+Method;Described in a text or by the owner;Aus Text oder Auskunft;Named in a document or by the owner, without a size;"basis=inferred; max=low"
+Method;Inferred;Abgeleitet;"Concluded from symmetry or usual construction; write the reason";"basis=inferred; max=low; source=may be none"
+Method;Placeholder;Platzhalter;"Unknown; plain body with a note. Needs ""shape"" in Assumed aspects";"basis=inferred; max=low; source=may be none"
+Basis;authored;aus Quelle;Read from a source;
+Basis;inferred;abgeleitet;Concluded, no direct proof of the size;
+Confidence;high;hoch;Survey or written dimension;tolerance=0.20
+Confidence;medium;mittel;Measured on a drawing or photo;tolerance=0.50
+Confidence;low;tief;"Estimated or inferred; any tolerance, also unknown";
+Assumed aspect;none;nichts;Everything about the element is evidenced;
+Assumed aspect;existence;Bestand;It is not proven that the element is there;
+Assumed aspect;position;Lage;;
+Assumed aspect;size;Grösse;;
+Assumed aspect;shape;Form;;
+Assumed aspect;material;Material;;
+Assumed aspect;date;Datum;It is not proven for the state shown;
+Geometry level;100;Volumen;Plain body, position and overall size;
+Geometry level;200;Vereinfacht;Recognisable shape, main dimensions;
+Geometry level;300;Genau;Exact outline, openings, profiles that shape the look;
+Geometry level;350;Verfeinert;"300 plus fine profiles; only for named focal pieces";
+Internal / external;interior;innen;Lies inside: interior wall, interior door, ceiling, lining also on an exterior wall;external=false
+Internal / external;exterior;aussen;Lies outside only: balcony, shutter, gutter, cornice, canopy, chimney above the roof, garden;external=true
+Internal / external;boundary;Grenze;Separates inside from outside: exterior wall, window, exterior door, skylight, roof;external=true
+Internal / external;unknown;unbekannt;No evidence;
+Period format;1903;genau;"One year; also 1903-05 or 1903-05-12";
+Period format;1903–1905;von bis;"From one year to another; a century is 1501–1600. A plain hyphen is accepted";
+Period format;ca. 1900;um;About, ± 10 years;
+Period format;before 1850;vor;Only the latest year is known;
+Period format;after 1850;nach;Only the earliest year is known;
+Status;EXISTING;Bestand;Stands today and stays;
+Status;NEW;neu;Added by a project;
+Status;DEMOLISH;Abbruch;Stands today, will be removed;
+Status;TEMPORARY;temporär;Stands only for a time;
+Status;OTHER;anderes;None of the others;
+Status;NOTKNOWN;nicht bekannt;No evidence;
+Fabric;period;bauzeitlich;"Made in its construction period; repairs are allowed";
+Fabric;partly renewed;ergänzt;Old fabric with replaced or added pieces;
+Fabric;copy;Kopie;Newer piece made after an older one;
+Fabric;rebuilt;rekonstruiert;Built again after a loss, on the real building;
+Fabric;moved;versetzt;Old, but from another place;
+Fabric;unknown;unbekannt;No evidence;
+Date basis;inscription;Inschrift;Date on the building itself. It can also mark a repair or be moved;
+Date basis;archive;Archivquelle;Contract, bill, permit or dated plan of the work;
+Date basis;laboratory;Labor;Dating of wood or other material, with report;
+Date basis;building survey;Bauforschung;Sequence of parts examined on site;
+Date basis;literature;Literatur;Stated in a publication without its proof;
+Date basis;style;Stil;Dated by form alone, by a specialist;
+Date basis;unknown;unbekannt;The source does not say;
+Legal protection;formal;rechtsverbindlich;Binding on the owner by decision, contract, plan or law;
+Legal protection;inventory only;nur Inventar;Listed, no binding decision known;
+Legal protection;none;kein;Not listed, not protected;
+Legal protection;unknown;unbekannt;Not clarified;
+Heritage level;international;international;;
+Heritage level;federal;Bund;;
+Heritage level;cantonal or regional;Kanton, Region;;
+Heritage level;communal;Gemeinde;;
+Heritage level;private list;privates Verzeichnis;;
+Protected part;yes;ja;Named in the protection document;
+Protected part;no;nein;Excluded in the protection document;
+Protected part;unknown;unbekannt;"The normal case; never ""no"" as a stand-in";
+Artwork rights;protection ended;Schutz abgelaufen;"Author dead for more than 70 years; year of death in the source list";
+Artwork rights;permission;Bewilligung;Permission in writing;
+Artwork rights;placeholder;Platzhalter;Rights not known: neutral panel or plain body, no picture;
+Building event;built;erbaut;;
+Building event;extended;erweitert;;
+Building event;altered;umgebaut;;
+Building event;damaged;beschädigt;;
+Building event;restored;restauriert;;
+Building event;moved;versetzt;;
+Point role;origin;Ursprung;P0, the model zero point;
+Point role;frame;Rahmen;Helped to set the position;
+Point role;check;Kontrolle;"Not used for the position; only tests it";
+Room kind;room;Raum;Closed room, counts as floor area;ifc=INTERNAL
+Room kind;outdoor;Aussenraum;Balcony, terrace, open loggia;ifc=EXTERNAL
+Room kind;void;Luftraum;"Upper part of a room over two storeys; no area";ifc=USERDEFINED
+Ceiling shape;flat;flach;One clear height for the whole room;
+Ceiling shape;sloped;schräg;Below a roof;
+Ceiling shape;vaulted;gewölbt;;
+Ceiling shape;mixed;gemischt;Several shapes or steps;
+Ceiling shape;unknown;unbekannt;No evidence;
+Outline side;wall;Wand;Finished wall face;
+Outline side;open;offen;Open passage to another room;
+Outline side;other body;anderer Körper;Chimney breast, column, fixed furniture;
+Window construction;single;Einfachfenster;One layer of sashes;
+Window construction;with winter window;mit Vorfenster;Second window in front, taken off in summer;
+Window construction;coupled;Verbundfenster;Two sashes joined to each other;
+Window construction;box window;Kastenfenster;Two separate layers of sashes;
+Window construction;unknown;unbekannt;No evidence;
+Opening direction;SINGLE_SWING_LEFT;Drehflügel links;One leaf, hinges left;
+Opening direction;SINGLE_SWING_RIGHT;Drehflügel rechts;One leaf, hinges right;
+Opening direction;DOUBLE_DOOR_SINGLE_SWING;Zweiflüglig;Two leaves, one direction;
+Opening direction;DOUBLE_DOOR_DOUBLE_SWING;Zweiflüglig, Pendeltür;Two leaves, both directions;
+Opening direction;SLIDING_TO_LEFT;Schiebetür nach links;;
+Opening direction;SLIDING_TO_RIGHT;Schiebetür nach rechts;;
+Opening direction;DOUBLE_DOOR_SLIDING;Zweiflüglige Schiebetür;;
+Opening direction;REVOLVING;Drehtür;;
+Opening direction;SWING_FIXED_LEFT;Drehflügel links mit Seitenteil;One leaf, hinges left, with a fixed side leaf;
+Opening direction;SWING_FIXED_RIGHT;Drehflügel rechts mit Seitenteil;One leaf, hinges right, with a fixed side leaf;
+Opening direction;DOUBLE_SWING_LEFT;Pendeltür links;One leaf, both directions, hinges left;
+Opening direction;DOUBLE_SWING_RIGHT;Pendeltür rechts;One leaf, both directions, hinges right;
+Opening direction;FOLDING_TO_LEFT;Falttür nach links;;
+Opening direction;FOLDING_TO_RIGHT;Falttür nach rechts;;
+Opening direction;NOTDEFINED;nicht bekannt;No evidence;
+Thickness basis;measured;gemessen;Survey or measurement on site;
+Thickness basis;read from drawing;aus Zeichnung;Written or scaled;
+Thickness basis;assumed;angenommen;Usual size or total minus finish;
+Roof covering;clay tile;Tonziegel;;
+Roof covering;concrete tile;Betonziegel;;
+Roof covering;slate;Schiefer;;
+Roof covering;stone slab;Steinplatten;;
+Roof covering;sheet metal;Blech;;
+Roof covering;wood shingle;Holzschindeln;;
+Roof covering;thatch;Stroh, Schilf;;
+Roof covering;bitumen or membrane;Bitumen, Folie;;
+Roof covering;gravel;Kies;;
+Roof covering;green roof;Begrünung;;
+Roof covering;glass;Glas;;
+Roof covering;other;anderes;;
+Roof covering;unknown;unbekannt;;
+Material category;natural stone;Naturstein;;
+Material category;brick;Backstein;;
+Material category;concrete;Beton;;
+Material category;mortar and plaster;Mörtel, Putz;;
+Material category;timber;Holz;;
+Material category;steel;Stahl;;
+Material category;other metal;anderes Metall;;
+Material category;glass;Glas;;
+Material category;clay tile;Tonziegel;;
+Material category;slate;Schiefer;;
+Material category;gypsum;Gips;;
+Material category;insulation;Dämmstoff;;
+Material category;textile;Textil;;
+Material category;plastic;Kunststoff;;
+Material category;other;anderes;;
+Material category;unknown;unbekannt;;
+Build-up basis;opened up;sondiert;Seen in an opening of the real part;
+Build-up basis;drawing;Zeichnung;;
+Build-up basis;assumed from period;nach Bauzeit angenommen;Usual build of that time;
+Build-up basis;unknown;unbekannt;Then give no layers;
+Map direction;N;Nord;± 22.5° on the map;azimuth=0
+Map direction;NE;Nordost;± 22.5° on the map;azimuth=45
+Map direction;E;Ost;± 22.5° on the map;azimuth=90
+Map direction;SE;Südost;± 22.5° on the map;azimuth=135
+Map direction;S;Süd;± 22.5° on the map;azimuth=180
+Map direction;SW;Südwest;± 22.5° on the map;azimuth=225
+Map direction;W;West;± 22.5° on the map;azimuth=270
+Map direction;NW;Nordwest;± 22.5° on the map;azimuth=315
+Accuracy class;A;bis ± 5 %;First estimate, comparison, planning of a renovation;percent=5
+Accuracy class;B;bis ± 10 %;First estimate, comparison;percent=10
+Accuracy class;C;bis ± 25 %;Order of size, screening;percent=25
+Accuracy class;D;über ± 25 %;Range only, never a single figure;
+Floor covering;BB01;unbekannt;unknown;
+Floor covering;BB10;Textile Bodenbeläge;textile;
+Floor covering;BB20;Kunststoffbeläge und Linoleum;plastic, linoleum;
+Floor covering;BB30;Guss-(Asphalt) und Gummiböden;poured asphalt, rubber;
+Floor covering;BB40;Parkett, Korkparkett;parquet, cork;
+Floor covering;BB50;Stein- und Zementböden (rauh);stone, cement, rough;
+Floor covering;BB60;Stein- und Plattenböden (poliert);stone, tiles, polished;
+Floor covering;BB70;Steinholz, Klinker, Tonplatten;magnesite, clinker, clay tiles;
+Floor covering;BB80;Waschbeton;exposed aggregate concrete;
+Floor covering;BB90;Noppen- oder Pastillenbeläge;studded;
+Floor covering;BB91;Holzriemenboden;wooden boards;
+Floor covering;BB92;Naturboden;natural ground;
+Floor covering;BB95;Gitterrost;grating;
+Floor covering;BB96;Riffelblech;chequer plate;
+Floor covering;BB97;Spanplatte;chipboard;
+Floor covering;BB98;Glas;glass;
+Floor covering;BB99;sonstige;other;
+Area kind;HNF 1.1;Wohnräume;living rooms;sia=HNF
+Area kind;HNF 1.2;Gemeinschaftsräume;common rooms;sia=HNF
+Area kind;HNF 1.3;Pausenräume;break rooms, foyers for walking;sia=HNF
+Area kind;HNF 1.5;Speiseräume;dining rooms;sia=HNF
+Area kind;HNF 2.1;Büroräume;offices;sia=HNF
+Area kind;HNF 2.3;Besprechungsräume;meeting rooms;sia=HNF
+Area kind;HNF 2.5;Schalterräume;ticket and cash desks;sia=HNF
+Area kind;HNF 3.8;Küchen;kitchens;sia=HNF
+Area kind;HNF 4.1;Lagerräume;storage;sia=HNF
+Area kind;HNF 4.2;Archive, Sammlungsräume;archives, collections;sia=HNF
+Area kind;HNF 4.5;Verkaufsräume;shops, kiosks;sia=HNF
+Area kind;HNF 4.6;Ausstellungsräume;showrooms;sia=HNF
+Area kind;HNF 5.4;Bibliotheksräume;libraries;sia=HNF
+Area kind;HNF 5.6;Versammlungsräume;assembly halls;sia=HNF
+Area kind;HNF 5.8;Schauräume;museum exhibition rooms;sia=HNF
+Area kind;HNF 5.9;Sakralräume;chapels;sia=HNF
+Area kind;NNF 7.1;Sanitärräume;toilets, washrooms;sia=NNF
+Area kind;NNF 7.2;Garderoben;cloakrooms;sia=NNF
+Area kind;NNF 7.3;Abstellräume;cellars, attics, box rooms;sia=NNF
+Area kind;NNF 7.6;Räume für zentrale Technik;central plant, free-standing;sia=NNF
+Area kind;FF 8.1;Abwasseraufbereitung und -beseitigung;waste water;sia=FF
+Area kind;FF 8.2;Wasserversorgung;water supply;sia=FF
+Area kind;FF 8.3;Heizung und Brauchwassererwärmung;heating, hot water;sia=FF
+Area kind;FF 8.4;Gase und Flüssigkeiten;gases and liquids, not for heating;sia=FF
+Area kind;FF 8.5;Elektrische Stromversorgung;electricity;sia=FF
+Area kind;FF 8.6;Fernmeldetechnik;telecommunications;sia=FF
+Area kind;FF 8.7;Raumlufttechnische Anlagen;ventilation;sia=FF
+Area kind;FF 8.8;Aufzugs- und Förderanlagen;machine rooms of lifts;sia=FF
+Area kind;FF 8.9;Sonstige betriebstechnische Anlagen;other plant rooms, shafts, ducts;sia=FF
+Area kind;VF 9.1;Flure, Eingangshallen, Vorräume;corridors, entrance halls, lobbies;sia=VF
+Area kind;VF 9.2;Treppen;stairs;sia=VF
+Area kind;VF 9.3;Aufzugsschächte;lift shafts;sia=VF
+Classification system;Own element code;Eigener Elementcode;Sheet Codes, column Id;"code=Id; title=Use it for; source=Reconstruction project; edition=1"
+Classification system;eBKP-H;eBKP-H;Cost groups, Switzerland;"code=eBKP-H; title=eBKP-H title; source=CRB; edition=2020"
+Classification system;DIN 276;DIN 276;Cost groups, Germany;"code=DIN 276; title=DIN 276 title; source=DIN; edition=2018-12"
+Classification system;OmniClass Table 21;OmniClass Tabelle 21;Elements, United States;"code=OmniClass; title=OmniClass title; source=CSI; edition=2012-05-16"
+Classification system;Uniclass 2015;Uniclass 2015;Elements and systems, United Kingdom;"code=Uniclass; title=Uniclass title; source=NBS; edition=2026-10"
+Classification system;BBL area kinds;Flächenarten BBL;"Rooms only; numbers of the federal room table, groups as in SIA 416";"source=BBL; edition=1.0"
+Survey shows;wall;Wand;Outer face of the wall, or a corner stone;
+Survey shows;plinth;Sockel;Foot of the building;
+Survey shows;eaves;Traufe;Edge of the cornice, gutter or roof;
+Storey name;Third basement;3. Untergeschoss;French: 3e sous-sol. Italian: terzo piano interrato;
+Storey name;Second basement;2. Untergeschoss;French: 2e sous-sol. Italian: secondo piano interrato;
+Storey name;Basement;Untergeschoss, Kellergeschoss, Keller;Below the ground. French: sous-sol, cave. Italian: piano interrato, scantinato;
+Storey name;Lower ground floor;Tiefparterre, Souterrain, Sockelgeschoss, Gartengeschoss;Partly below the ground, with windows. French: rez-de-chaussée inférieur. Italian: seminterrato;
+Storey name;Ground floor;Erdgeschoss, Parterre;French: rez-de-chaussée. Italian: piano terra, pianterreno;
+Storey name;Raised ground floor;Hochparterre;Half a storey above the ground. French: rez-de-chaussée surélevé. Italian: piano rialzato;
+Storey name;Mezzanine;Zwischengeschoss, Mezzanin;Low storey between two others. French: entresol. Italian: mezzanino, ammezzato;
+Storey name;First floor;1. Obergeschoss, 1. Stock;The first above the ground floor. French: premier étage. Italian: primo piano;
+Storey name;Second floor;2. Obergeschoss, 2. Stock;And so on up to Tenth floor. French: deuxième étage. Italian: secondo piano;
+Storey name;Third floor;3. Obergeschoss;;
+Storey name;Fourth floor;4. Obergeschoss;;
+Storey name;Fifth floor;5. Obergeschoss;;
+Storey name;Sixth floor;6. Obergeschoss;;
+Storey name;Seventh floor;7. Obergeschoss;;
+Storey name;Eighth floor;8. Obergeschoss;;
+Storey name;Ninth floor;9. Obergeschoss;;
+Storey name;Tenth floor;10. Obergeschoss;;
+Storey name;Attic;Dachgeschoss, Mansarde;Rooms to use below the roof. French: combles, mansarde. Italian: sottotetto, mansarda;
+Storey name;Loft;Estrich (Switzerland), Dachboden, Dachraum;Space below the roof without finished rooms. French: grenier, galetas. Italian: solaio;
+Storey name;Roof terrace;Dachterrasse;French: toit-terrasse. Italian: terrazza, altana;
+Storey name;Turret, lower level;Turm, unteres Geschoss;Italian: torretta inferiore;
+Storey name;Turret, upper level;Turm, oberes Geschoss;Italian: torretta superiore;
+Storey name;Grounds;Garten, Umgebung;"Everything outside the buildings, storey id ""site"". French: jardin, extérieur. Italian: giardino, esterno";
+Room contents;as in the source;wie in der Quelle;Known from a visit or a public source;
+Room contents;blank;leer;"Outline from a plan; plain floor, walls and ceiling in one light neutral colour, no furnishing, lamps, equipment or ornament";
+Room contents;estimated;geschätzt;"Outline estimated from the walls, windows and storeys around it; inside blank";"method=Inferred; confidence=low"

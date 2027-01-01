@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 514" role="img" aria-labelledby="t d">
+<title id="t">Room numbers, room id and wall letters</title>
+<desc id="d">Plan of a ground floor with ten rooms. 001 is the entrance hall behind the main entrance, 002 the room on the left as you come in, 003 the cupboard that opens from it. 004 to 007 follow clockwise along the exterior walls, 008 is the stair hall inside, 009 the lift, 010 the terrace. The room id mai-00-004 means main building, ground floor, fourth room. The walls of a room are a, b, c, d, clockwise from the wall with the entrance door.</desc>
+<defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
+.a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
+path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
+.glass{fill:#c9dfea}.glass2{fill:#aecbd9}.wood{fill:#e3c08f}.wood1{fill:#d3a871}.wood2{fill:#b98a52}.roof{fill:#c98a70}.roof2{fill:#ad6b52}.grey{fill:#eceeef}.grey1{fill:#dcdfe1}.grey2{fill:#c4c9cc}
+.ground{fill:#dde6d5}.floor{fill:#f4e6cb}.white{fill:#fff}.pale{fill:#dfeaf0}.band{fill:#dfeaf0;stroke:none}.hid{stroke-dasharray:6 4;stroke:#5b666d}.axis{stroke:#1c5a78;stroke-width:1;stroke-dasharray:12 3 2 3}
+.dim{stroke:#1c5a78;stroke-width:1}.arrow{stroke:#1c5a78;stroke-width:2}.tip{fill:#1c5a78;stroke:none}.man{fill:#dfeaf0;stroke:#1c5a78;stroke-width:2}.lead{stroke:#4a545b;stroke-width:1}.dot{fill:#4a545b;stroke:none}
+.ok{fill:#1b6e34;stroke:none}.no{fill:#b3261e;stroke:none}.sign{stroke:#fff;stroke-width:2.2;stroke-linecap:round}.ring{stroke:#b3261e;stroke-width:2.6}.rule{stroke:#cfd5d9;stroke-width:1}.rail{stroke-width:15}.rail2{stroke:#e3c08f;stroke-width:12.6}</style><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:#e6ddcd;stroke:none"/><path d="M0 0V7" style="stroke:#6d6353;stroke-width:1.6"/></pattern></defs>
+<rect width="960" height="514" rx="8" style="fill:#fff;stroke:none"/>
+<text x="16" y="30" class="h">Ground floor from above</text>
+<path class="top" d="M152.4 112L363.6 112L363.6 51.2L152.4 51.2Z"/>
+<path class="white" d="M18 464L498 464L498 112L18 112Z"/>
+<path class="rule" d="M190.8 262.4L190.8 227.2"/>
+<path class="rule" d="M200.4 262.4L200.4 227.2"/>
+<path class="rule" d="M210 262.4L210 227.2"/>
+<path class="rule" d="M219.6 262.4L219.6 227.2"/>
+<path class="rule" d="M229.2 262.4L229.2 227.2"/>
+<path class="rule" d="M238.8 262.4L238.8 227.2"/>
+<path class="rule" d="M248.4 262.4L248.4 227.2"/>
+<path class="rule" d="M258 262.4L258 227.2"/>
+<path class="rule" d="M267.6 262.4L267.6 227.2"/>
+<path class="rule" d="M277.2 262.4L277.2 227.2"/>
+<path class="cut" d="M18 464L235.6 464L235.6 452.8L18 452.8Z"/>
+<path class="cut" d="M280.4 464L498 464L498 452.8L280.4 452.8Z"/>
+<path class="cut" d="M18 452.8L29.2 452.8L29.2 112L18 112Z"/>
+<path class="cut" d="M486.8 452.8L498 452.8L498 112L486.8 112Z"/>
+<path class="cut" d="M29.2 123.2L235.6 123.2L235.6 112L29.2 112Z"/>
+<path class="cut" d="M280.4 123.2L486.8 123.2L486.8 112L280.4 112Z"/>
+<path class="cut" d="M174.8 452.8L181.2 452.8L181.2 419.2L174.8 419.2Z"/>
+<path class="cut" d="M174.8 387.2L181.2 387.2L181.2 281.6L174.8 281.6Z"/>
+<path class="cut" d="M174.8 249.6L181.2 249.6L181.2 123.2L174.8 123.2Z"/>
+<path class="cut" d="M334.8 452.8L341.2 452.8L341.2 419.2L334.8 419.2Z"/>
+<path class="cut" d="M334.8 387.2L341.2 387.2L341.2 195.2L334.8 195.2Z"/>
+<path class="cut" d="M334.8 163.2L341.2 163.2L341.2 123.2L334.8 123.2Z"/>
+<path class="cut" d="M29.2 291.2L174.8 291.2L174.8 284.8L29.2 284.8Z"/>
+<path class="cut" d="M341.2 291.2L486.8 291.2L486.8 284.8L341.2 284.8Z"/>
+<path class="cut" d="M78.8 336L85.2 336L85.2 329.6L78.8 329.6Z"/>
+<path class="cut" d="M29.2 342.4L85.2 342.4L85.2 336L29.2 336Z"/>
+<path class="cut" d="M78.8 305.6L85.2 305.6L85.2 291.2L78.8 291.2Z"/>
+<path class="cut" d="M181.2 348.8L222.8 348.8L222.8 342.4L181.2 342.4Z"/>
+<path class="cut" d="M261.2 348.8L334.8 348.8L334.8 342.4L261.2 342.4Z"/>
+<path class="cut" d="M181.2 227.2L290 227.2L290 220.8L181.2 220.8Z"/>
+<path class="cut" d="M322 227.2L334.8 227.2L334.8 220.8L322 220.8Z"/>
+<path class="cut" d="M280.4 294.4L334.8 294.4L334.8 289.6L280.4 289.6Z"/>
+<path class="cut" d="M280.4 342.4L285.2 342.4L285.2 334.4L280.4 334.4Z"/>
+<path class="cut" d="M280.4 302.4L285.2 302.4L285.2 289.6L280.4 289.6Z"/>
+<path d="M258 403.2L98 393.6L107.6 313.6L51.6 313.6L114 313.6L120.4 288L98 195.2L258 169.6L418 195.2L418 380.8" style="stroke:#8fb6c9;stroke-width:5"/>
+<path class="arrow" d="M258 507.2L258 446.2"/>
+<path class="tip" d="M258 435.2L263 446.2L253 446.2Z"/>
+<text x="274" y="494.4" class="a">main entrance</text>
+<rect class="white" x="241.0" y="392.2" width="34" height="22" rx="4" style="stroke:#1c5a78"/>
+<text x="258" y="408.2" class="b m">001</text>
+<text x="258" y="431.2" class="m">Entrance hall</text>
+<rect class="white" x="81.0" y="382.6" width="34" height="22" rx="4" style="stroke:#1c5a78"/>
+<text x="98" y="398.6" class="b m">002</text>
+<text x="98" y="421.6" class="m">Study</text>
+<rect class="white" x="34.6" y="302.6" width="34" height="22" rx="4" style="stroke:#1c5a78"/>
+<text x="51.6" y="318.6" class="b m">003</text>
+<rect class="white" x="81.0" y="184.2" width="34" height="22" rx="4" style="stroke:#1c5a78"/>
+<text x="98" y="200.2" class="b m">004</text>
+<text x="98" y="176.2" class="m">Dining room</text>
+<rect class="white" x="241.0" y="158.6" width="34" height="22" rx="4" style="stroke:#1c5a78"/>
+<text x="258" y="174.6" class="b m">005</text>
+<text x="258" y="197.6" class="m">Salon</text>
+<rect class="white" x="401.0" y="184.2" width="34" height="22" rx="4" style="stroke:#1c5a78"/>
+<text x="418" y="200.2" class="b m">006</text>
+<text x="418" y="176.2" class="m">Library</text>
+<rect class="white" x="401.0" y="369.8" width="34" height="22" rx="4" style="stroke:#1c5a78"/>
+<text x="418" y="385.8" class="b m">007</text>
+<text x="418" y="408.8" class="m">Music room</text>
+<rect class="white" x="215.4" y="277.0" width="34" height="22" rx="4" style="stroke:#1c5a78"/>
+<text x="232.4" y="293" class="b m">008</text>
+<text x="232.4" y="316" class="m">Stair hall</text>
+<rect class="white" x="292.2" y="307.4" width="34" height="22" rx="4" style="stroke:#1c5a78"/>
+<text x="309.2" y="323.4" class="b m">009</text>
+<rect class="white" x="241.0" y="62.6" width="34" height="22" rx="4" style="stroke:#1c5a78"/>
+<text x="258" y="78.6" class="b m">010</text>
+<text x="258" y="101.6" class="m">Terrace</text>
+<path class="rule" d="M528 16L528 500"/>
+<text x="546" y="30" class="h">The room id</text>
+<text x="584" y="76" class="big code m">mai</text>
+<path class="arrow" d="M546 90L546 97L622 97L622 90"/>
+<path class="dim" d="M584 97L584 106"/>
+<text x="584" y="123" class="b m">building part</text>
+<text x="584" y="143" class="m">main building</text>
+<text x="702" y="76" class="big code m">00</text>
+<path class="arrow" d="M672 90L672 97L732 97L732 90"/>
+<path class="dim" d="M702 97L702 106"/>
+<text x="702" y="123" class="b m">storey code</text>
+<text x="702" y="143" class="m">ground floor</text>
+<text x="846" y="76" class="big code m">004</text>
+<path class="arrow" d="M808 90L808 97L884 97L884 90"/>
+<path class="dim" d="M846 97L846 106"/>
+<text x="846" y="123" class="b m">running number</text>
+<text x="846" y="143" class="m">fourth room</text>
+<text x="647" y="74" class="big code m">-</text>
+<text x="770" y="74" class="big code m">-</text>
+<path class="rule" d="M546 172L944 172"/>
+<text x="546" y="200" class="h">The walls of a room</text>
+<path class="white" d="M600 440L796 440L796 240L600 240Z"/>
+<path class="cut" d="M588 452L808 452L808 440L588 440Z"/>
+<path class="cut" d="M588 240L808 240L808 228L588 228Z"/>
+<path class="cut" d="M588 440L600 440L600 240L588 240Z"/>
+<path class="cut" d="M796 388L808 388L808 240L796 240Z"/>
+<path class="cut" d="M796 440L808 440L808 428L796 428Z"/>
+<path class="arrow" d="M844 408L787 408"/>
+<path class="tip" d="M776 408L787 403L787 413Z"/>
+<text x="818" y="370" class="a">entrance</text>
+<text x="818" y="390" class="a">door</text>
+<circle class="pale" cx="778.0" cy="336.0" r="13"/>
+<text x="778" y="341" class="b m">a</text>
+<circle class="pale" cx="698.0" cy="420.0" r="13"/>
+<text x="698" y="425" class="b m">b</text>
+<circle class="pale" cx="638.0" cy="336.0" r="13"/>
+<text x="638" y="341" class="b m">c</text>
+<circle class="pale" cx="698.0" cy="260.0" r="13"/>
+<text x="698" y="265" class="b m">d</text>
+<path class="side" d="M600 356L620 356L620 316L600 316Z"/>
+<text x="660" y="332" class="q">stove on</text>
+<text x="660" y="352" class="q">wall c</text>
+<path class="arrow" d="M764 370Q756 408 728 414"/>
+<path class="arrow" d="M730 413.6L730.7 413.4"/>
+<path class="tip" d="M720 416L729.5 408.6L731.9 418.3Z"/>
+<text x="546" y="478" class="q">clockwise from the wall with the entrance door</text>
+</svg>

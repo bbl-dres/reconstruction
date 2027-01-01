@@ -1,0 +1,107 @@
+﻿Id;Group;Rule;Applies to;Limit;Severity;Checked by;Check name
+R01;Data;Every must value of the agreed uses is filled, or listed as not known where that is allowed;all;100 %;error;script;requirements_check.must_values
+R02;Data;Type, unit and range are right;all;100 %;error;script;requirements_check.types_and_ranges
+R03;Data;Values come from their list or format, optional ones too;all;100 %;error;script;requirements_check.lists_and_formats
+R04;Data;Ids are unique: elements, rooms, storeys, types, buildings, openings, points;all;none twice;error;script;requirements_check.unique_ids
+R05;Data;References exist: storey, room, building, type, wall, attribute number;all;all found;error;script;requirements_check.references
+R06;Codes;Element code, category, class, predefined type and object type fit the sheet Codes;element;100 %;error;script;requirements_check.codes_fit
+R07;Data;Ids of the last version exist or are listed as removed;element;100 %;error;script;requirements_check.removed_ids
+R08;Evidence;"Basis and confidence fit the method, confidence fits the tolerance; unknown tolerance only with low";element;no conflict;error;script;requirements_check.evidence_fits
+R09;Rooms;Room area and room outline agree;room;1 %;error;script;requirements_check.outline_area
+R10;Rooms;"Room area against the source; more needs a reason in A157";room;3 % or 0.5 m², the larger;warning;script;requirements_check.source_area
+R11;Geometry;Risers × riser height = height between the floors;E20.1 E20.2 E32.1;0.02 m;error;script;requirements_check.stair_rise
+R12;Rooms;Clear height is below the storey height;room;lower;warning;script;requirements_check.clear_height
+R13;Data;Every door and window names its wall;E09 E10 E11 E15;100 %;warning;script;requirements_check.opening_walls
+R14;IFC;File is valid against IFC4 ADD2 TC1;file;no error;error;script;export_ifc.export
+R15;IFC;The file carries every must value in the right place and format;all;100 %;error;script;ifc_mapping_check.file_report
+R16;Publication;"A room that is not open to visitors and has no public source (A165) is called ""Not public"", also when its use is not known. It has no number, original name, use or furnishing";room;100 %;error;script;requirements_check.private_rooms
+R17;Publication;"Public files hold no value marked ""no"" under Publish, and ""owner decides"" only with a written approval";file;none;error;script;requirements_check.public_only
+R18;IFC;GLB, BIM data and IFC hold the same elements;file;all;error;script;export_ifc.export
+R19;Types;Same thing, same type: share of types used once among doors, windows, shutters, columns, lamps, sanitary fixtures, plants. Loose furniture is not counted: single historical pieces are normal. Above the limit the reason stands in A157;E04 E10 E11 E12 E15 E26 E27 E35;below 40 %;warning;script;requirements_check.single_types
+R20;Position;Outline against the cadastral survey: better 8 corners or more on all sides, 3 of them not used for the fit. Only for parts that still stand;E02;"mean shift 0.10 m, RMS 0.15 m, largest 0.30 m; coarser survey: its 95 % value + 0.10 m";warning;measured;
+R21;Appearance;Window axes over all storeys;E10;0.05 m or a reason in A157;warning;measured;
+R22;Rooms;Every storey walked by a person: doors, stairs and passages work, nobody falls or gets stuck. The script (R99, R100) does not see everything;room;100 %;error;walk;
+R23;Geometry;"No two faces in one plane; no plants in stairs or roofs, no branch below 2.1 m over a path";element;none;error;building script, by eye;
+R24;Appearance;Glass is transparent, also in roofs;E09 E10;100 %;error;by eye;
+R25;Appearance;All fronts and visitor rooms beside photos from the same standpoint;element;tolerance or a written reason;error;by eye;
+R26;Publication;No work, photo or text without rights. Architect dead for less than 70 years: permission or decision of the owner;file;none;error;by eye;
+R27;Publication;Security is never shown, named or hinted at, also when published elsewhere: cameras, sensors, alarms, gates, locks and access, control and guard rooms, rooms for servers, communication, power, fuel and building control, cells, vaults, storage of collections, shelters, protective glass, protected routes, structural and other weak points. A security room looks like every other blank room. No names of residents or staff, no use of private rooms, no place and value of loose artworks;file;none;error;by eye;
+R28;Delivery;All files of the release are there, each below 100 MiB: delivery guide, section 1;file;all;error;building script;
+R29;Delivery;"Model passport with ""cite as"", source list, decision list, review report and internal archive package are there";file;all;error;by eye;
+R30;Data;"Requirements version and uses are recorded; a different version is reported";project;100 %;error;script;requirements_check.version_recorded
+R31;Position;Origin, height and rotation are the same in all files and in the IFC;file;0.001 m, 0.0001°;error;script;georeference_check.same_position
+R32;Position;Direction numbers in the IFC have length 1 and give the rotation;file;"0.000001; 0.0001°";error;script;georeference_check.ifc_direction
+R33;Position;Angle of the viewer = minus rotation + convergence;file;0.01°;error;script;georeference_check.viewer_angle
+R34;Position;Longitude and latitude fit east and north;file;2 m;error;script;georeference_check.geographic
+R35;Position;"Reference points: model point turned into the map against the measured point; the stated difference is right";point;"0.30 m in plan; map of 1:5000 or coarser (A163): the stated accuracy A94, when larger";error;script;georeference_check.reference_points
+R36;Position;Measured points are measured, not calculated from the origin;point;not all equal to 1 mm;warning;script;georeference_check.measured_not_calculated
+R37;Position;Swiss sites: east, north and height lie in the country;file;E 2 480 000 to 2 840 000, N 1 070 000 to 1 300 000, H 190 to 4640;error;script;georeference_check.plausible
+R38;Position;"Reference points lie on the part that the survey shows (A162): exterior wall, corner stone, plinth or quoin; plinth; or the edge of a cornice, gutter or roof";point;0.02 m;error;script;georeference_check.points_on_outline
+R39;Position;Markers in the IFC stand on the model points;point;0.001 m;error;script;georeference_check.ifc_markers
+R40;Position;P0 and at least three measured points, not on one line: two set the frame, one only tests;point;3 points;error;script;requirements_check.enough_points
+R41;Position;"A site with the system ""local"" gives no map coordinates";project;none;error;script;requirements_check.local_position
+R42;Position;Roof heights against the laser scan: at least 6 points, ridge and eaves. Only for parts that still stand;E07;mean 0.15 m, largest 0.30 m;error;measured;
+R43;Position;Height of model zero against a second source;project;accuracy A95;error;measured;
+R44;Position;"Terrain against the height model: at least 20 points, also at every entrance; no gap at thresholds";E29;mean 0.20 m, 95 % within 0.50 m;error;measured, by eye;
+R45;Storeys;"Storeys of a building rise with the level number; full storeys are 2 to 8 m apart";storey;2 to 8 m or a reason in A157;warning;script;requirements_check.storey_order
+R46;Storeys;Floor finish lies at the floor level;E17;0.02 m;warning;script;quantities.floor_levels
+R47;Geometry;Element lies in its main storey: from 0.5 m below the floor to the next floor. A slab carries the floor of its storey, a vault or ceiling covers it. Stairs, shafts and other parts over several storeys name them;element;0.5 m;warning;script;requirements_check.element_storey
+R48;Rooms;Room outline is closed, does not cross itself, and has one word per side;room;100 %;error;script;requirements_check.room_outline
+R49;Rooms;Rooms do not overlap;room;0.05 m²;error;script;requirements_check.room_overlap
+R50;Rooms;Sum of the room areas per storey against the source;storey;3 %;warning;script;requirements_check.storey_source_area
+R51;Rooms;Floor finish and ceiling cover the room;room;97 % or a reason in A157;warning;script;quantities.rooms_covered
+R52;Rooms;Rooms and walls in plan = floor area of the storey;storey;3 %;warning;script;quantities.storey_balance
+R53;Geometry;"Bodies are closed, face outwards and have a volume above zero; others are listed";E01 E02 E03 E04 E06 E07 E20;100 %;warning;script;quantities.closed_bodies
+R54;Geometry;One body per wall or slab: volume = area × thickness. Wall: area half-way between its two sides, so that mitred corners and splayed reveals do not count;E02 E03 E06;5 %;warning;script;quantities.volume_fits
+R55;Geometry;Same body twice in one place;element;none;error;script;quantities.double_bodies
+R56;Geometry;Walls, slabs and columns do not overlap, except at wall corners;E02 E03 E04 E06;1 % of their volume, nowhere deeper than 0.01 m;warning;measured;
+R57;Geometry;Opening lies inside its wall;opening;0.001 m;error;script;requirements_check.opening_in_wall
+R58;Quantities;Every quantity has unit, method, source, confidence, version of the rules and tolerance in percent;all;100 %;error;script;requirements_check.quantity_record
+R59;Quantities;Quantities agree with each other: net not above gross, building = sum of storeys, net floor area 60 to 90 % of the floor area, volume ÷ floor area 2.5 to 5 m;all;as in the rule;warning;script;requirements_check.quantity_logic
+R60;Quantities;"Every total says ""covers n of m"". Finish of the other rooms: as text, ""unknown"" allowed";file;100 %;error;by eye;
+R61;History;No element begins after the state shown;element;none, or named as an exception;error;script;requirements_check.period_before_state
+R62;History;"Evidence date near the state shown: not more than 10 years older, not later. Otherwise a decision or ""existence"" in Assumed aspects";element;10 years;warning;script;requirements_check.evidence_date
+R63;History;Period, fabric, significance and condition have a heritage source;element;100 %;error;script;requirements_check.heritage_source
+R64;History;Listed building: at least one entry. Formal protection: an entry with authority and date;building;100 %;error;script;requirements_check.protection
+R65;History;Formal protection is never taken from an inventory alone;building;100 %;error;by eye, against the official list;
+R66;History;A condition has a date and names its scale;element;100 %;error;script;requirements_check.condition_complete
+R67;History;"Placeholder names ""shape"" as assumed; ""none"" stands alone";element;100 %;error;script;requirements_check.assumed_fits
+R68;History;"Artwork: a placeholder has no picture and no detailed shape; ""protection ended"" has the year of death in the source list";E28;100 %;error;by eye;
+R69;History;No room mixes two states;room;none;error;by eye, with dated photos;
+R70;History;State in the past: sources of that time. Today's survey only for parts that still stand unchanged;element;100 %;error;by eye;
+R71;Evidence;"Every source has number, title, author, kind, date made, date of the state it shows, place where it is kept, rights; surveys also method, systems and accuracy. A design drawing does not prove what was built";file;100 %;error;by eye;
+R72;Evidence;Every source and decision number in the public model is found in the public summary;file;100 %;error;by eye;
+R73;History;"Terms are right (order, roof form, vault, ornament); the original names (A159 to A161) are written as in the source";file;read by a second person;error;by eye;
+R74;Publication;"Public text says what is modelled, which state, what is assumed and what is not known; no ""exact"", ""true to original"" or ""as-built"". It calls the model ""3D model of the existing building""; ""reconstruction"" only for parts that show a lost state";file;100 %;error;by eye;
+R75;Geometry;Opening direction (A65) fits the leaf in the model: hinge side and swing. NOTDEFINED is not tested;E11 E15 E33.2;100 %;warning;measured;
+R76;Types;Every family and type in the BIM data is used at least once;file;100 %;warning;script;requirements_check.unused_types
+R77;Data;"No empty building or storey; no help levels";file;none;warning;script;requirements_check.empty_storeys
+R78;Evidence;Every plan that gives a size has a written test: scale in both directions, overall size, window axes, state shown or only a design;file;100 %;error;by eye;
+R79;Evidence;"Rooms, fronts and roof sides without photograph or survey are listed, each with ""nothing found"" or ""not looked for""";file;100 %;error;by eye;
+R80;Evidence;"A repeated part without evidence at its own place has the method ""Transferred from a similar part"", not that of the part it was copied from. The script finds 5 or more places of one type, all with one source and one method for high confidence";element;100 %;warning;script;requirements_check.copied_evidence
+R81;Evidence;Picture of the model coloured by confidence looked at: no front or visitor room is mostly low without a reason in A157;file;100 %;warning;by eye;
+R82;Codes;Internal / external fits the element code: exterior wall and base slab are boundary, an interior door is interior, the garden is exterior. Codes that can be either are not tested;element;100 %;warning;script;requirements_check.environment_fits
+R83;Data;Accepted deviations (A157): each entry is complete, names a rule that allows a reason, and still matches a finding;file;100 %;warning;script;requirements_check.accepted_deviations
+R84;Appearance;Every material id (A158) is in the material library, and its category is that of the type (A121);element;100 %;warning;script;materials_check.library_ids
+R85;Appearance;Materials of the web model lie inside the ranges of the library: brightness, hue, roughness, metalness, opacity, pixels per metre. Window glass is never opaque, bare metal is never without metalness. A value outside has a reason in the material map;file;100 %;warning;script;materials_check.web_values
+R86;Evidence;Trees: each is found in the newest aerial photo or scan, or is marked inferred;E35;100 %;warning;by eye;
+R87;Appearance;Wood: the crowns cover the canopy of the scan;file;75 %;warning;measured;
+R88;Geometry;Ground covers the square without holes and reaches every outer wall;E29;none open;error;measured;
+R89;Evidence;Neighbours: number of houses in the square as on the newest aerial photo;E37;same number;warning;by eye;
+R90;Appearance;"A door between two visitor rooms does not have the viewer role ""door"", which is solid in Walk, unless its leaf stands open";E15;0.50 m free;error;script;quantities.closed_leaves
+R91;Appearance;Direction, size and border of each floor pattern compared with the photo;E17;no visible difference;warning;by eye;
+R92;Names;The family name begins with an element word that Codes gives for the element code;family;100 % or a reason in A157;error;script;requirements_check.element_word
+R93;Names;Types of windows, doors, shutters and gates begin with width × height;type E09 E10 E11 E12 E15 E33.2;100 % or a reason in A157;error;script;requirements_check.type_size
+R94;Names;"No name of a family, type or element is empty of meaning: ""Standard"", ""Component"", ""Default"", ""Type 1"", ""Variant 2""; no family name says a compass direction or a room number";file;none, or a reason in A157;error;script;requirements_check.empty_names
+R95;Names;"Storey names come from the list Storey name; what follows a comma is the building";storey;100 %;error;script;requirements_check.storey_names
+R96;Names;"Families, types, elements, storeys and materials are named in English; other languages stand only in original and other names";file;read by a second person;warning;by eye;
+R97;Data;The size in the type name (mm) and the fields Opening width and height (m) say the same;element E09 E10 E11 E15 E33.2;0.05 m;error;script;requirements_check.size_in_metres
+R98;Names;Names of families and types are written as A36 and A37 say: first word with a capital, size first, parts separated by commas;file;100 % or a reason in A157;error;script;requirements_check.name_format
+R99;Rooms;Every room has a floor under its whole outline, also closets, landings, attics and rooms that are not public;room;no hole;error;script;walk_check.floors
+R100;Rooms;Every room can be reached on foot from the main entrance, also blank ones;room;"100 % or a reason in A157; for rooms not open to visitors the reason stays in work/";error;script;walk_check.reach
+R101;Geometry;No moulding, frame, skirting or band crosses a door or window;E14.1 E18.2 E19.2 E19.3;none, or a reason in A157;warning;script;quantities.crossed_openings
+R102;Appearance;Railings: the post at each corner stands in the axis of both runs and faces the same way as in the photo;E21;100 %;warning;by eye;
+R103;Publication;"Word list for security in all names, notes, ids and texts, in English, German, French and Italian. Each hit is read: a ""fire guard"" is harmless. The report says how often, not where";file;every hit read;warning;script;requirements_check.security_words
+R104;Publication;The public source of a room (A165) is marked as public in the source list;room;100 %;error;script;requirements_check.public_sources
+R105;Rooms;A room with estimated outline: its floor and ceiling have the method Inferred and confidence low;room;100 %;error;script;requirements_check.estimated_rooms
+R106;Geometry;Walls and columns are split at every storey: they end at most 0.5 m above the next floor. A part that really runs through needs a reason;E02 E03 E04 E19.1;0.5 m, or a reason in A157;error;script;requirements_check.split_by_storey

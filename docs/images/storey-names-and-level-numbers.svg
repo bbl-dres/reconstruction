@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t d">
+<title id="t">Storey names and level numbers</title>
+<desc id="d">Section through a house. The storey of the main entrance is the ground floor, number 00, its floor is z = 0. Counted upwards: mezzanine 01, first floor 02, attic 03, loft 04. Counted downwards: basement -1 with the storey code u1. In all other storeys the code is the number.</desc>
+<defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
+.a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
+path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
+.glass{fill:#c9dfea}.glass2{fill:#aecbd9}.wood{fill:#e3c08f}.wood1{fill:#d3a871}.wood2{fill:#b98a52}.roof{fill:#c98a70}.roof2{fill:#ad6b52}.grey{fill:#eceeef}.grey1{fill:#dcdfe1}.grey2{fill:#c4c9cc}
+.ground{fill:#dde6d5}.floor{fill:#f4e6cb}.white{fill:#fff}.pale{fill:#dfeaf0}.band{fill:#dfeaf0;stroke:none}.hid{stroke-dasharray:6 4;stroke:#5b666d}.axis{stroke:#1c5a78;stroke-width:1;stroke-dasharray:12 3 2 3}
+.dim{stroke:#1c5a78;stroke-width:1}.arrow{stroke:#1c5a78;stroke-width:2}.tip{fill:#1c5a78;stroke:none}.man{fill:#dfeaf0;stroke:#1c5a78;stroke-width:2}.lead{stroke:#4a545b;stroke-width:1}.dot{fill:#4a545b;stroke:none}
+.ok{fill:#1b6e34;stroke:none}.no{fill:#b3261e;stroke:none}.sign{stroke:#fff;stroke-width:2.2;stroke-linecap:round}.ring{stroke:#b3261e;stroke-width:2.6}.rule{stroke:#cfd5d9;stroke-width:1}.rail{stroke-width:15}.rail2{stroke:#e3c08f;stroke-width:12.6}</style><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:#e6ddcd;stroke:none"/><path d="M0 0V7" style="stroke:#6d6353;stroke-width:1.6"/></pattern></defs>
+<rect width="960" height="520" rx="8" style="fill:#fff;stroke:none"/>
+<text x="496" y="30" class="h">Name</text>
+<text x="680" y="30" class="h">Level number</text>
+<text x="828" y="30" class="h">Storey code</text>
+<rect class="band" x="16" y="337.5" width="928" height="82.5"/>
+<path class="ground" d="M16 431.2L96 431.2L96 505L16 505Z"/>
+<path class="ground" d="M421 431.2L478.5 431.2L478.5 505L421 505Z"/>
+<path class="rule" d="M436 135L944 135"/>
+<text x="496" y="107.5" class="b">Loft</text>
+<text x="680" y="107.5">04</text>
+<text x="828" y="107.5" class="code ">04</text>
+<path class="rule" d="M436 202.5L944 202.5"/>
+<text x="496" y="173.7" class="b">Attic</text>
+<text x="680" y="173.7">03</text>
+<text x="828" y="173.7" class="code ">03</text>
+<path class="rule" d="M436 282.5L944 282.5"/>
+<text x="496" y="247.5" class="b">First floor</text>
+<text x="680" y="247.5">02</text>
+<text x="828" y="247.5" class="code ">02</text>
+<path class="rule" d="M436 337.5L944 337.5"/>
+<text x="496" y="315" class="b">Mezzanine</text>
+<text x="680" y="315">01</text>
+<text x="828" y="315" class="code ">01</text>
+<path class="rule" d="M436 420L944 420"/>
+<text x="496" y="383.8" class="b">Ground floor</text>
+<text x="680" y="383.8" class="b">00</text>
+<text x="828" y="383.8" class="code b">00</text>
+<path class="rule" d="M436 487.5L944 487.5"/>
+<text x="496" y="458.8" class="b">Basement</text>
+<text x="680" y="458.8">-1</text>
+<text x="828" y="458.8" class="code ">u1</text>
+<path class="cut" d="M96 487.5L108.5 487.5L108.5 427.5L96 427.5Z"/>
+<path class="wood1" d="M100.5 420L104 420L104 360L100.5 360Z"/>
+<path class="cut" d="M96 360L108.5 360L108.5 322.5L96 322.5Z"/>
+<path class="cut" d="M96 300L108.5 300L108.5 260L96 260Z"/>
+<path class="cut" d="M96 220L108.5 220L108.5 210L96 210Z"/>
+<path class="glass" d="M100.5 322.5L104 322.5L104 300L100.5 300Z"/>
+<path class="glass" d="M100.5 260L104 260L104 220L100.5 220Z"/>
+<path class="cut" d="M408.5 487.5L421 487.5L421 397.5L408.5 397.5Z"/>
+<path class="cut" d="M408.5 355L421 355L421 322.5L408.5 322.5Z"/>
+<path class="cut" d="M408.5 300L421 300L421 260L408.5 260Z"/>
+<path class="cut" d="M408.5 220L421 220L421 210L408.5 210Z"/>
+<path class="glass" d="M413 397.5L416.5 397.5L416.5 355L413 355Z"/>
+<path class="glass" d="M413 322.5L416.5 322.5L416.5 300L413 300Z"/>
+<path class="glass" d="M413 260L416.5 260L416.5 220L413 220Z"/>
+<path class="cut" d="M88.5 496.2L428.5 496.2L428.5 487.5L88.5 487.5Z"/>
+<path class="cut" d="M143.5 142.5L373.5 142.5L373.5 135L143.5 135Z"/>
+<path class="cut" d="M96 210L421 210L421 202.5L96 202.5Z"/>
+<path class="cut" d="M96 290L421 290L421 282.5L96 282.5Z"/>
+<path class="cut" d="M96 345L421 345L421 337.5L96 337.5Z"/>
+<path class="cut" d="M96 427.5L421 427.5L421 420L96 420Z"/>
+<path class="cut" d="M83.5 202.5L133.5 135L258.5 70L383.5 135L433.5 202.5L421 202.5L376 141.2L258.5 81.2L141 141.2L96 202.5Z"/>
+<path class="cut" d="M71 431.2L71 425.8L83.5 425.8L83.5 420L96 420L96 431.2Z"/>
+<path class="front" d="M256 420L261 420L261 345L256 345Z"/>
+<path class="front" d="M206 337.5L211 337.5L211 290L206 290Z"/>
+<path class="front" d="M306 337.5L311 337.5L311 290L306 290Z"/>
+<path class="front" d="M281 282.5L286 282.5L286 210L281 210Z"/>
+<path class="front" d="M231 202.5L236 202.5L236 142.5L231 142.5Z"/>
+<path class="front" d="M231 487.5L236 487.5L236 427.5L231 427.5Z"/>
+<path class="axis" d="M16 420L478.5 420"/>
+<text x="16" y="381.2" class="q">main</text>
+<text x="16" y="401.2" class="q">entrance</text>
+<text x="22" y="451.2" class="a">z = 0</text>
+<path class="arrow" d="M468 325L468 241"/>
+<path class="tip" d="M468 230L473 241L463 241Z"/>
+<path class="arrow" d="M468 432.5L468 474"/>
+<path class="tip" d="M468 485L463 474L473 474Z"/>
+</svg>

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "projectId": "replace-building-id",
-  "updated": "2026-09-11",
+  "projectId": "REPLACE-BUILDING-ID",
+  "updated": "REPLACE-DATE",
   "coordinateConvention": "Source-native; never assume model coordinates",
   "assets": [],
   "policy": {

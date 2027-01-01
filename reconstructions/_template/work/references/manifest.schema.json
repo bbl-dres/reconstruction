@@ -480,6 +480,27 @@
               }
             },
             "additionalProperties": false
+          },
+          "availability": {
+            "type": "object",
+            "description": "Can anyone see this source? Not the same as rights: a book is public and still protected by copyright.",
+            "required": [
+              "status",
+              "where"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "public",
+                  "not public",
+                  "unknown"
+                ]
+              },
+              "where": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false

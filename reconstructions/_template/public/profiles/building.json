@@ -1,8 +1,8 @@
 {
-  "id": "replace-building-id",
-  "title": "BUILDING-NAME",
+  "id": "REPLACE-BUILDING-ID",
+  "title": "REPLACE-BUILDING-NAME",
   "includeCollectionPrefixes": ["Site", "Building"],
   "notes": [
-    "Every exported object should carry authored viewer_role, viewer_cutaway_role, viewer_floor_ids and stable viewer_id properties (docs/viewer.md, Model contract). Collection rules here are only a fallback."
+    "Every exported object should carry authored viewer_role, viewer_cutaway_role, viewer_floor_ids and stable viewer_id properties (docs/delivery-guide.md, Object properties). Collection rules here are only a fallback."
   ]
 }

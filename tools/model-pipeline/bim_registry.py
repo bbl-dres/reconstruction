@@ -36,6 +36,15 @@ def document_nodes(doc):
     for i in doc['scenes'][doc.get('scene',0)]['nodes']:visit(i,identity())
     return nodes
 
+AREAS=['openingArea','outerFrameArea','netGlazingArea','floorArea']   # the first four quantities; always m2
+QUANTITIES={   # name -> unit, per block; the same names as in the information requirements
+    'elements':dict(length='m',grossSideArea='m2',netSideArea='m2',netVolume='m3',netArea='m2',projectedArea='m2',surfaceArea='m2'),
+    'openings':dict(area='m2'),'types':dict(glassShare='ratio',width='m',count='count'),
+    'rooms':dict(netPerimeter='m',netWallArea='m2',netCeilingArea='m2',netVolume='m3'),
+    'storeys':dict(grossHeight='m',grossFloorArea='m2',netFloorArea='m2'),
+    'buildings':dict(grossFloorArea='m2',footprintArea='m2',grossVolume='m3',externalFloorArea='m2',
+        **{n+'_'+k:u for n,u in [('facadeNetArea','m2'),('windowShare','ratio')] for k in ['N','NE','E','SE','S','SW','W','NW']})}
+
 def validate_registry(data, doc=None, model_id=None, source_hash=None):
     def require(ok,message):
         if not ok:raise ValueError('BIM registry: '+message)
@@ -56,6 +65,11 @@ def validate_registry(data, doc=None, model_id=None, source_hash=None):
     require(isinstance(data.get('sourceSha256'),str) and re.fullmatch('[0-9a-f]{64}',data['sourceSha256']),'missing source SHA256')
     require(model_id is None or model_id==data.get('modelId'),'wrong model version')
     require(source_hash is None or source_hash==data.get('sourceSha256'),'wrong source revision')
+    def quantities(row,block):
+        for name,q in (row.get('quantities') or {}).items():
+            unit='m2' if block=='elements' and name in AREAS else QUANTITIES[block].get(name)
+            require(unit is not None,'unknown quantity')
+            if q is not None:require(isinstance(q,dict) and finite(q.get('value')) and q['value']>=0 and q.get('unit')==unit and bool(q.get('method')) and bool(q.get('source')),'invalid typed '+('area' if unit=='m2' else 'quantity'))
     try:uuid.UUID(data['projectNamespace'])
     except (KeyError,ValueError,TypeError,AttributeError):raise ValueError('BIM registry: invalid project namespace')
     tolerance=data.get('conversionTolerance');require(finite(tolerance) and 0<tolerance<=.001,'invalid tolerance')
@@ -77,7 +91,7 @@ def validate_registry(data, doc=None, model_id=None, source_hash=None):
         mat(e.get('rootMatrix'))
         b=e.get('bounds');require(isinstance(b,list) and len(b)==2 and all(isinstance(p,list) and len(p)==3 and all(finite(x) for x in p) for p in b) and all(b[0][k]<=b[1][k] for k in range(3)),'invalid bounds')
         require(e.get('membership')=='reviewed','unreviewed product may not be counted')
-        require(e.get('ifcClass') in ['IfcFurniture','IfcWindow','IfcDoor','IfcColumn','IfcWall','IfcStair','IfcStairFlight','IfcSlab','IfcRamp','IfcRailing','IfcRoof','IfcCovering','IfcChimney','IfcMember','IfcPipeSegment','IfcGeographicElement','IfcLightFixture','IfcBuildingElementProxy'],'unsupported IFC class')
+        require(e.get('ifcClass') in ['IfcFurniture','IfcWindow','IfcDoor','IfcColumn','IfcWall','IfcStair','IfcStairFlight','IfcSlab','IfcRamp','IfcRailing','IfcRoof','IfcCovering','IfcChimney','IfcMember','IfcPipeSegment','IfcGeographicElement','IfcLightFixture','IfcBuildingElementProxy','IfcBeam','IfcFooting','IfcShadingDevice','IfcSanitaryTerminal','IfcSpaceHeater','IfcTransportElement','IfcAirTerminal','IfcAudioVisualAppliance'],'unsupported IFC class')
         evidence=e.get('evidence',{});require(evidence.get('basis') in ['authored','inferred'] and evidence.get('confidence') in ['low','medium','high'] and bool(evidence.get('source')),'missing evidence')
         require(isinstance(e.get('components'),list) and bool(e['components']),'empty product membership')
         slots=set()
@@ -96,9 +110,7 @@ def validate_registry(data, doc=None, model_id=None, source_hash=None):
                         point=[a['max' if corner&(1<<k) else 'min'][k] for k in range(3)]
                         err=math.dist(transform(expected,point),transform(actual,point));maximum=max(maximum,err)
                         require(err<=tolerance,'component transform mismatch '+ident)
-        for name,q in e.get('quantities',{}).items():
-            require(name in ['openingArea','outerFrameArea','netGlazingArea','floorArea'],'unknown quantity')
-            if q is not None:require(finite(q.get('value')) and q['value']>=0 and q.get('unit')=='m2' and bool(q.get('method')) and bool(q.get('source')),'invalid typed area')
+        quantities(e,'elements')
         ancestor=e;chain=set()
         while ancestor.get('parentId'):
             parent=ancestor['parentId'];require(parent in elements and parent not in chain,'unresolved/cyclic product parent');chain.add(parent);ancestor=elements[parent]
@@ -107,9 +119,11 @@ def validate_registry(data, doc=None, model_id=None, source_hash=None):
     if nodes is not None:require(set(nodes)==set(owned)|set(unresolved),'source component coverage mismatch')
     fillings=set()
     for o in openings.values():
-        require(o.get('hostId') in elements and o.get('fillingId') in elements,'unresolved opening host/filling')
-        require(elements[o['hostId']]['ifcClass']=='IfcWall' and elements[o['fillingId']]['ifcClass'] in ['IfcDoor','IfcWindow'],'invalid opening relationship classes')
-        require(elements[o['fillingId']].get('openingId')==o['id'] and o['fillingId'] not in fillings,'ambiguous opening filling');fillings.add(o['fillingId'])
+        leaf=o.get('fillingId')   # an opening without door or window has none
+        require(o.get('hostId') in elements and (leaf is None or leaf in elements),'unresolved opening host/filling')
+        require(elements[o['hostId']]['ifcClass'] in ['IfcWall','IfcRoof','IfcSlab'] and (leaf is None or elements[leaf]['ifcClass'] in ['IfcDoor','IfcWindow']),'invalid opening relationship classes')
+        if leaf is not None:require(elements[leaf].get('openingId')==o['id'] and leaf not in fillings,'ambiguous opening filling');fillings.add(leaf)
+        quantities(o,'openings')
         mat(o.get('rootMatrix'));profile=o.get('profile')
         require(isinstance(profile,list) and len(profile)>=3 and all(isinstance(p,list) and len(p)==2 and all(finite(x) for x in p) for p in profile),'invalid opening profile')
         area=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(profile,profile[1:]+profile[:1]))/2
@@ -120,5 +134,19 @@ def validate_registry(data, doc=None, model_id=None, source_hash=None):
     for c in coverage:
         require(c.get('category') not in cats and c.get('status') in ['complete-modeled-category','partial'] and bool(c.get('scope')),'invalid category coverage');cats.add(c['category'])
         if c['status']=='complete-modeled-category':require(not any(u.get('category')==c['category'] for u in unresolved.values()),'complete category still has unresolved components')
+    # Optional blocks of docs/information-requirements.xlsx
+    for block in ['types','storeys','buildings','rooms']:
+        for row in data.get(block) or []:quantities(row,block)
+    deviations=(data.get('project') or {}).get('acceptedDeviations') or []
+    require(isinstance(deviations,list) and all(isinstance(x,dict) and set(x)=={'rule','ids','reason','source'} and all(x.values()) for x in deviations),'accepted deviation without rule, ids, reason or source')
+    if data.get('referencePoints') is not None:
+        for p in index(data['referencePoints'],'reference points').values():require(isinstance(p.get('model'),list) and len(p['model'])==3 and all(finite(x) for x in p['model']),'invalid reference point')
+    require(not set(data.get('removedIds') or [])&set(elements),'removed product is still present')
+    if data.get('buildings') is not None:
+        houses=index(data['buildings'],'buildings');require(bool(houses),'empty building list')
+        require(all(s.get('buildingId',next(iter(houses))) in houses for s in storeys.values()),'storey of an unknown building')
+    if data.get('rooms') is not None:
+        rooms=index(data['rooms'],'rooms');require(all(r.get('storeyId') in storeys for r in rooms.values()),'room on an unknown storey')
+        require(all(i in rooms for e in elements.values() for i in e.get('roomIds',[])),'element in an unknown room')
     require(all(e['category'] in cats for e in elements.values()),'missing product coverage category')
     return {'products':len(elements),'ownedComponents':len(owned),'unresolvedComponents':len(unresolved),'maximumTransformErrorM':maximum,'status':'PASS'}

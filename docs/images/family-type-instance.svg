@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="t d">
+<title id="t">Family, type and instance</title>
+<desc id="d">One window design is the family: Window, casement, segmental head. It has two types, 1000 × 2100 and 800 × 1400, both oak, painted white. They are placed nine times on a front; each place is an instance. Wrong would be nine families for the same window.</desc>
+<defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
+.a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
+path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
+.glass{fill:#c9dfea}.glass2{fill:#aecbd9}.wood{fill:#e3c08f}.wood1{fill:#d3a871}.wood2{fill:#b98a52}.roof{fill:#c98a70}.roof2{fill:#ad6b52}.grey{fill:#eceeef}.grey1{fill:#dcdfe1}.grey2{fill:#c4c9cc}
+.ground{fill:#dde6d5}.floor{fill:#f4e6cb}.white{fill:#fff}.pale{fill:#dfeaf0}.band{fill:#dfeaf0;stroke:none}.hid{stroke-dasharray:6 4;stroke:#5b666d}.axis{stroke:#1c5a78;stroke-width:1;stroke-dasharray:12 3 2 3}
+.dim{stroke:#1c5a78;stroke-width:1}.arrow{stroke:#1c5a78;stroke-width:2}.tip{fill:#1c5a78;stroke:none}.man{fill:#dfeaf0;stroke:#1c5a78;stroke-width:2}.lead{stroke:#4a545b;stroke-width:1}.dot{fill:#4a545b;stroke:none}
+.ok{fill:#1b6e34;stroke:none}.no{fill:#b3261e;stroke:none}.sign{stroke:#fff;stroke-width:2.2;stroke-linecap:round}.ring{stroke:#b3261e;stroke-width:2.6}.rule{stroke:#cfd5d9;stroke-width:1}.rail{stroke-width:15}.rail2{stroke:#e3c08f;stroke-width:12.6}</style><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:#e6ddcd;stroke:none"/><path d="M0 0V7" style="stroke:#6d6353;stroke-width:1.6"/></pattern></defs>
+<rect width="960" height="380" rx="8" style="fill:#fff;stroke:none"/>
+<text x="16" y="30" class="h">Family</text>
+<text x="16" y="51" class="q">the design</text>
+<text x="268" y="30" class="h">Type</text>
+<text x="268" y="51" class="q">size and finish</text>
+<text x="610" y="30" class="h">Instance</text>
+<text x="610" y="51" class="q">the place</text>
+<path class="side" d="M58.4 232.0V98.3A90.6 90.6 0 0 1 140.0 98.3V232.0Z"/>
+<path class="white" d="M66.8 232.0V106.7A58.9 58.9 0 0 1 131.6 106.7V232.0Z"/>
+<path class="glass" d="M73.3 225.2L96 225.2L96 113.2L73.3 113.2Z"/>
+<path class="" d="M73.3 186.1L96 186.1"/>
+<path class="" d="M73.3 148.3L96 148.3"/>
+<path class="glass" d="M102.4 225.2L125.1 225.2L125.1 113.2L102.4 113.2Z"/>
+<path class="" d="M102.4 186.1L125.1 186.1"/>
+<path class="" d="M102.4 148.3L125.1 148.3"/>
+<path class="" d="M99.2 232L99.2 97"/>
+<path class="side" d="M53.3 238.8L145.1 238.8L145.1 232L53.3 232Z"/>
+<text x="16" y="276" class="b">Window, casement,</text>
+<text x="16" y="296" class="b">segmental head</text>
+<path class="side" d="M284.6 232.0V119.7A75.5 75.5 0 0 1 352.6 119.7V232.0Z"/>
+<path class="white" d="M291.6 232.0V126.7A49.1 49.1 0 0 1 345.6 126.7V232.0Z"/>
+<path class="glass" d="M297 226.3L315.9 226.3L315.9 132.2L297 132.2Z"/>
+<path class="" d="M297 193.4L315.9 193.4"/>
+<path class="" d="M297 161.7L315.9 161.7"/>
+<path class="glass" d="M321.3 226.3L340.2 226.3L340.2 132.2L321.3 132.2Z"/>
+<path class="" d="M321.3 193.4L340.2 193.4"/>
+<path class="" d="M321.3 161.7L340.2 161.7"/>
+<path class="" d="M318.6 232L318.6 118.6"/>
+<path class="side" d="M280.4 237.7L356.8 237.7L356.8 232L280.4 232Z"/>
+<path class="side" d="M437.2 232.0V157.3A60.4 60.4 0 0 1 491.6 157.3V232.0Z"/>
+<path class="white" d="M442.8 232.0V162.9A39.2 39.2 0 0 1 486.0 162.9V232.0Z"/>
+<path class="glass" d="M447.1 228.2L462.2 228.2L462.2 165.5L447.1 165.5Z"/>
+<path class="" d="M447.1 206.3L462.2 206.3"/>
+<path class="" d="M447.1 185.1L462.2 185.1"/>
+<path class="glass" d="M466.6 228.2L481.7 228.2L481.7 165.5L466.6 165.5Z"/>
+<path class="" d="M466.6 206.3L481.7 206.3"/>
+<path class="" d="M466.6 185.1L481.7 185.1"/>
+<path class="" d="M464.4 232L464.4 156.4"/>
+<path class="side" d="M433.8 235.8L495 235.8L495 232L433.8 232Z"/>
+<path class="dim" d="M291.6 252.5L345.6 252.5"/>
+<path class="arrow" d="M287.6 256.5L295.6 248.5"/>
+<path class="arrow" d="M341.6 256.5L349.6 248.5"/>
+<path class="dim" d="M442.8 252.5L486 252.5"/>
+<path class="arrow" d="M438.8 256.5L446.8 248.5"/>
+<path class="arrow" d="M482 256.5L490 248.5"/>
+<text x="268" y="276" class="b">1000 × 2100,</text>
+<text x="268" y="296" class="b">oak, painted white</text>
+<text x="418" y="276" class="b">800 × 1400,</text>
+<text x="418" y="296" class="b">oak, painted white</text>
+<path class="front" d="M618 232L933 232L933 77L618 77Z"/>
+<path class="roof" d="M608 77L943 77L943 68.2L608 68.2Z"/>
+<path class="side" d="M640.4 127.0V92.4A28.0 28.0 0 0 1 665.6 92.4V127.0Z"/>
+<path class="white" d="M643.0 127.0V95.0A18.2 18.2 0 0 1 663.0 95.0V127.0Z"/>
+<path class="glass" d="M645 125.2L652 125.2L652 96.2L645 96.2Z"/>
+<path class="" d="M645 115.1L652 115.1"/>
+<path class="" d="M645 105.3L652 105.3"/>
+<path class="glass" d="M654 125.2L661 125.2L661 96.2L654 96.2Z"/>
+<path class="" d="M654 115.1L661 115.1"/>
+<path class="" d="M654 105.3L661 105.3"/>
+<path class="" d="M653 127L653 92"/>
+<path class="side" d="M638.8 128.8L667.2 128.8L667.2 127L638.8 127Z"/>
+<path class="side" d="M637.2 209.5V157.5A35.0 35.0 0 0 1 668.8 157.5V209.5Z"/>
+<path class="white" d="M640.5 209.5V160.8A22.7 22.7 0 0 1 665.5 160.8V209.5Z"/>
+<path class="glass" d="M643 206.9L651.8 206.9L651.8 163.3L643 163.3Z"/>
+<path class="" d="M643 191.7L651.8 191.7"/>
+<path class="" d="M643 176.9L651.8 176.9"/>
+<path class="glass" d="M654.2 206.9L663 206.9L663 163.3L654.2 163.3Z"/>
+<path class="" d="M654.2 191.7L663 191.7"/>
+<path class="" d="M654.2 176.9L663 176.9"/>
+<path class="" d="M653 209.5L653 157"/>
+<path class="side" d="M635.3 212.1L670.7 212.1L670.7 209.5L635.3 209.5Z"/>
+<path class="side" d="M701.6 127.0V92.4A28.0 28.0 0 0 1 726.9 92.4V127.0Z"/>
+<path class="white" d="M704.2 127.0V95.0A18.2 18.2 0 0 1 724.2 95.0V127.0Z"/>
+<path class="glass" d="M706.2 125.2L713.2 125.2L713.2 96.2L706.2 96.2Z"/>
+<path class="" d="M706.2 115.1L713.2 115.1"/>
+<path class="" d="M706.2 105.3L713.2 105.3"/>
+<path class="glass" d="M715.2 125.2L722.2 125.2L722.2 96.2L715.2 96.2Z"/>
+<path class="" d="M715.2 115.1L722.2 115.1"/>
+<path class="" d="M715.2 105.3L722.2 105.3"/>
+<path class="" d="M714.2 127L714.2 92"/>
+<path class="side" d="M700.1 128.8L728.4 128.8L728.4 127L700.1 127Z"/>
+<path class="side" d="M698.5 209.5V157.5A35.0 35.0 0 0 1 730.0 157.5V209.5Z"/>
+<path class="white" d="M701.8 209.5V160.8A22.7 22.7 0 0 1 726.8 160.8V209.5Z"/>
+<path class="glass" d="M704.2 206.9L713 206.9L713 163.3L704.2 163.3Z"/>
+<path class="" d="M704.2 191.7L713 191.7"/>
+<path class="" d="M704.2 176.9L713 176.9"/>
+<path class="glass" d="M715.5 206.9L724.2 206.9L724.2 163.3L715.5 163.3Z"/>
+<path class="" d="M715.5 191.7L724.2 191.7"/>
+<path class="" d="M715.5 176.9L724.2 176.9"/>
+<path class="" d="M714.2 209.5L714.2 157"/>
+<path class="side" d="M696.5 212.1L732 212.1L732 209.5L696.5 209.5Z"/>
+<path class="side" d="M762.9 127.0V92.4A28.0 28.0 0 0 1 788.1 92.4V127.0Z"/>
+<path class="white" d="M765.5 127.0V95.0A18.2 18.2 0 0 1 785.5 95.0V127.0Z"/>
+<path class="glass" d="M767.5 125.2L774.5 125.2L774.5 96.2L767.5 96.2Z"/>
+<path class="" d="M767.5 115.1L774.5 115.1"/>
+<path class="" d="M767.5 105.3L774.5 105.3"/>
+<path class="glass" d="M776.5 125.2L783.5 125.2L783.5 96.2L776.5 96.2Z"/>
+<path class="" d="M776.5 115.1L783.5 115.1"/>
+<path class="" d="M776.5 105.3L783.5 105.3"/>
+<path class="" d="M775.5 127L775.5 92"/>
+<path class="side" d="M761.3 128.8L789.7 128.8L789.7 127L761.3 127Z"/>
+<path class="wood1" d="M760.5 232L790.5 232L790.5 167L760.5 167Z"/>
+<path class="" d="M775.5 232L775.5 167"/>
+<path class="side" d="M824.1 127.0V92.4A28.0 28.0 0 0 1 849.4 92.4V127.0Z"/>
+<path class="white" d="M826.8 127.0V95.0A18.2 18.2 0 0 1 846.8 95.0V127.0Z"/>
+<path class="glass" d="M828.8 125.2L835.8 125.2L835.8 96.2L828.8 96.2Z"/>
+<path class="" d="M828.8 115.1L835.8 115.1"/>
+<path class="" d="M828.8 105.3L835.8 105.3"/>
+<path class="glass" d="M837.8 125.2L844.8 125.2L844.8 96.2L837.8 96.2Z"/>
+<path class="" d="M837.8 115.1L844.8 115.1"/>
+<path class="" d="M837.8 105.3L844.8 105.3"/>
+<path class="" d="M836.8 127L836.8 92"/>
+<path class="side" d="M822.6 128.8L850.9 128.8L850.9 127L822.6 127Z"/>
+<path class="side" d="M821.0 209.5V157.5A35.0 35.0 0 0 1 852.5 157.5V209.5Z"/>
+<path class="white" d="M824.2 209.5V160.8A22.7 22.7 0 0 1 849.2 160.8V209.5Z"/>
+<path class="glass" d="M826.8 206.9L835.5 206.9L835.5 163.3L826.8 163.3Z"/>
+<path class="" d="M826.8 191.7L835.5 191.7"/>
+<path class="" d="M826.8 176.9L835.5 176.9"/>
+<path class="glass" d="M838 206.9L846.8 206.9L846.8 163.3L838 163.3Z"/>
+<path class="" d="M838 191.7L846.8 191.7"/>
+<path class="" d="M838 176.9L846.8 176.9"/>
+<path class="" d="M836.8 209.5L836.8 157"/>
+<path class="side" d="M819 212.1L854.5 212.1L854.5 209.5L819 209.5Z"/>
+<path class="side" d="M885.4 127.0V92.4A28.0 28.0 0 0 1 910.6 92.4V127.0Z"/>
+<path class="white" d="M888.0 127.0V95.0A18.2 18.2 0 0 1 908.0 95.0V127.0Z"/>
+<path class="glass" d="M890 125.2L897 125.2L897 96.2L890 96.2Z"/>
+<path class="" d="M890 115.1L897 115.1"/>
+<path class="" d="M890 105.3L897 105.3"/>
+<path class="glass" d="M899 125.2L906 125.2L906 96.2L899 96.2Z"/>
+<path class="" d="M899 115.1L906 115.1"/>
+<path class="" d="M899 105.3L906 105.3"/>
+<path class="" d="M898 127L898 92"/>
+<path class="side" d="M883.8 128.8L912.2 128.8L912.2 127L883.8 127Z"/>
+<path class="side" d="M882.2 209.5V157.5A35.0 35.0 0 0 1 913.8 157.5V209.5Z"/>
+<path class="white" d="M885.5 209.5V160.8A22.7 22.7 0 0 1 910.5 160.8V209.5Z"/>
+<path class="glass" d="M888 206.9L896.8 206.9L896.8 163.3L888 163.3Z"/>
+<path class="" d="M888 191.7L896.8 191.7"/>
+<path class="" d="M888 176.9L896.8 176.9"/>
+<path class="glass" d="M899.2 206.9L908 206.9L908 163.3L899.2 163.3Z"/>
+<path class="" d="M899.2 191.7L908 191.7"/>
+<path class="" d="M899.2 176.9L908 176.9"/>
+<path class="" d="M898 209.5L898 157"/>
+<path class="side" d="M880.3 212.1L915.7 212.1L915.7 209.5L880.3 209.5Z"/>
+<text x="610" y="276" class="b">Nine windows, W01 to W09: each has</text>
+<text x="610" y="296" class="b">its own id, storey and room</text>
+<path class="arrow" d="M180 160L229 160"/>
+<path class="tip" d="M240 160L229 165L229 155Z"/>
+<path class="arrow" d="M540 160L585 160"/>
+<path class="tip" d="M596 160L585 165L585 155Z"/>
+<path class="rule" d="M16 314L944 314"/>
+<circle class="ok" cx="25.0" cy="337.0" r="9"/>
+<path class="sign" d="M21 337L24 340L29 333"/>
+<text x="41" y="342" class="g">Right</text>
+<text x="16" y="363">1 family, 2 types, 9 instances</text>
+<path class="no" d="M320 328L338 328L338 346L320 346Z"/>
+<path class="sign" d="M325 333L333 341"/>
+<path class="sign" d="M333 333L325 341"/>
+<text x="345" y="342" class="r">Wrong</text>
+<text x="320" y="363">9 families: Window_1, Window_2, Window_3 and so on</text>
+</svg>

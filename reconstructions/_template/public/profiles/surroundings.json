@@ -1,6 +1,6 @@
 {
-  "id": "replace-building-id-surroundings",
-  "title": "BUILDING-NAME surroundings",
+  "id": "REPLACE-BUILDING-ID-surroundings",
+  "title": "REPLACE-BUILDING-NAME surroundings",
   "includeCollectionPrefixes": ["Context"],
   "collectionRoles": { "Context": "context" },
   "notes": ["Terrain and neighbouring buildings from public geodata (e.g. swissALTI3D, swissBUILDINGS3D)."]

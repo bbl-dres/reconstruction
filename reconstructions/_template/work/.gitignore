@@ -1,4 +1,4 @@
-# Private work repository of one reconstruction (layout: docs/handbook.md).
+# Private work repository of one reconstruction (layout: docs/project-guide.md).
 # Tracked: text, data, scripts and records. Not tracked: binaries and generated bulk.
 # Binaries stay on disk; releases list them with SHA-256 in SHA256SUMS. To version them,
 # install Git LFS (.gitattributes already routes these types) and remove the lines below.

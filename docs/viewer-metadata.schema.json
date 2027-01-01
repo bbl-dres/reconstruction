@@ -27,7 +27,7 @@
     "views": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/bookmark"
+        "$ref": "#/$defs/view"
       }
     },
     "pointsOfInterest": {
@@ -86,7 +86,7 @@
         },
         "level": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*$",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
           "description": "Must be present in the selected model catalog level list."
         },
         "frame": {
@@ -294,6 +294,34 @@
           "items": {
             "$ref": "#/$defs/property"
           }
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "description",
+        "camera"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/title"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "camera": {
+          "$ref": "#/$defs/camera"
+        },
+        "start": {
+          "type": "boolean",
+          "description": "The viewer opens on this view. At most one view, with an orbit camera."
         }
       }
     }

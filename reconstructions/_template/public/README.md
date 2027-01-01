@@ -1,21 +1,27 @@
-# BUILDING-NAME – model files
+# REPLACE-BUILDING-NAME – model files
 
-[← BUILDING-NAME](../README.md)
+[← REPLACE-BUILDING-NAME](../README.md)
 
 > [!WARNING]
-> **Experiment – for viewing only.** Built from publicly available data. Not survey-grade and not accurate: do not use it for measurements, planning or any other purpose.
+> **Experiment – for viewing only.** Built from drawings, photographs and open data; the sources are listed in the viewer. Not survey-grade and not accurate: do not use it for measurements, planning or any other purpose.
 
-The current version is the one folder in `models/` (`<id>-vNNN`), written by the export chain:
+The current version is the one folder in `models/` (`<id>-vNNN`):
 
 | File | Content |
 |---|---|
+| `building-*.glb.gz`, `surroundings-*.glb.gz` | Building and surroundings as glTF, compressed with Meshopt and gzip |
+| `bim-*.json` | BIM data: elements, types, storeys, rooms, buildings and the project with its map reference |
 | `reference-*.ifczip` | IFC4 reference model, zipped (rename to `.zip` if your tool needs it) |
-| `building-*.glb`, `surroundings-*.glb` | Building and surroundings as glTF, Meshopt-compressed (`.gz`: the same, gzipped) |
-| `bim-*.json` | Product registry: products, types and storeys |
-| `viewer.json` | Saved views and object notes |
-| `model_georeference.json` | Geographic reference |
-| `*.report.json`, `*.validation.json` | Export and validation records |
+| `viewer.json` | Saved views and places |
+| `model_georeference.json` | Position on the map: origin, height, rotation and reference points |
+| `*.report.json` | Export records: checksums, sizes, versions |
 
-`building.json`, `about.html` and `profiles/` configure the viewer and the export. Keep only the rows that exist and credit third-party data in [THIRD_PARTY.md](../../../THIRD_PARTY.md).
+`models/catalog.json` names the published version, `models/compression.json` records the file sizes. `building.json` and `about.html` configure the viewer. `profiles/` holds settings of the older Blender importer.
 
-Everything in `public/` is published; evidence and source files stay in `../work/`.
+Rooms that are not open to visitors are blank rooms called "Not public", in the web model and in the IFC file.
+
+**Data credits** (they apply to every file here, also when it is passed on alone)
+
+- REPLACE: each open data source with its terms, as in [THIRD_PARTY.md](../../../THIRD_PARTY.md#data).
+
+Everything in this folder is published; evidence and source files are not part of it.

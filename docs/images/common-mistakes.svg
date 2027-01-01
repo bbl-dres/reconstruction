@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 742" role="img" aria-labelledby="t d">
+<title id="t">Six common mistakes</title>
+<desc id="d">Six pairs, right and wrong. Windows: the same axis on every storey, not shifted. Moulding: runs around the corner, does not stop at the edge. Moulding at a door: ends at the surround, does not run across the door. Railing: the corner post follows both sides, not only one. Lining: 3 to 6 mm in front of the wall, not in the same plane. Stair: reaches the landing, does not end too low with a gap.</desc>
+<defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
+.a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
+path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
+.glass{fill:#c9dfea}.glass2{fill:#aecbd9}.wood{fill:#e3c08f}.wood1{fill:#d3a871}.wood2{fill:#b98a52}.roof{fill:#c98a70}.roof2{fill:#ad6b52}.grey{fill:#eceeef}.grey1{fill:#dcdfe1}.grey2{fill:#c4c9cc}
+.ground{fill:#dde6d5}.floor{fill:#f4e6cb}.white{fill:#fff}.pale{fill:#dfeaf0}.band{fill:#dfeaf0;stroke:none}.hid{stroke-dasharray:6 4;stroke:#5b666d}.axis{stroke:#1c5a78;stroke-width:1;stroke-dasharray:12 3 2 3}
+.dim{stroke:#1c5a78;stroke-width:1}.arrow{stroke:#1c5a78;stroke-width:2}.tip{fill:#1c5a78;stroke:none}.man{fill:#dfeaf0;stroke:#1c5a78;stroke-width:2}.lead{stroke:#4a545b;stroke-width:1}.dot{fill:#4a545b;stroke:none}
+.ok{fill:#1b6e34;stroke:none}.no{fill:#b3261e;stroke:none}.sign{stroke:#fff;stroke-width:2.2;stroke-linecap:round}.ring{stroke:#b3261e;stroke-width:2.6}.rule{stroke:#cfd5d9;stroke-width:1}.rail{stroke-width:15}.rail2{stroke:#e3c08f;stroke-width:12.6}</style><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:#e6ddcd;stroke:none"/><path d="M0 0V7" style="stroke:#6d6353;stroke-width:1.6"/></pattern></defs>
+<rect width="960" height="742" rx="8" style="fill:#fff;stroke:none"/>
+<text x="16" y="32" class="h">Window axes</text>
+<path class="front" d="M16 182L216 182L216 54L16 54Z"/>
+<path class="glass" d="M42 168L70 168L70 124L42 124Z"/>
+<path class="" d="M56 168L56 124"/>
+<path class="" d="M42 141.6L70 141.6"/>
+<path class="glass" d="M42 108L70 108L70 64L42 64Z"/>
+<path class="" d="M56 108L56 64"/>
+<path class="" d="M42 81.6L70 81.6"/>
+<path class="axis" d="M56 180L56 56"/>
+<path class="glass" d="M102 168L130 168L130 124L102 124Z"/>
+<path class="" d="M116 168L116 124"/>
+<path class="" d="M102 141.6L130 141.6"/>
+<path class="glass" d="M102 108L130 108L130 64L102 64Z"/>
+<path class="" d="M116 108L116 64"/>
+<path class="" d="M102 81.6L130 81.6"/>
+<path class="axis" d="M116 180L116 56"/>
+<path class="glass" d="M162 168L190 168L190 124L162 124Z"/>
+<path class="" d="M176 168L176 124"/>
+<path class="" d="M162 141.6L190 141.6"/>
+<path class="glass" d="M162 108L190 108L190 64L162 64Z"/>
+<path class="" d="M176 108L176 64"/>
+<path class="" d="M162 81.6L190 81.6"/>
+<path class="axis" d="M176 180L176 56"/>
+<path class="front" d="M252 182L452 182L452 54L252 54Z"/>
+<path class="glass" d="M278 168L306 168L306 124L278 124Z"/>
+<path class="" d="M292 168L292 124"/>
+<path class="" d="M278 141.6L306 141.6"/>
+<path class="glass" d="M292 108L320 108L320 64L292 64Z"/>
+<path class="" d="M306 108L306 64"/>
+<path class="" d="M292 81.6L320 81.6"/>
+<path class="axis" d="M292 180L292 56"/>
+<path class="glass" d="M338 168L366 168L366 124L338 124Z"/>
+<path class="" d="M352 168L352 124"/>
+<path class="" d="M338 141.6L366 141.6"/>
+<path class="glass" d="M326 108L354 108L354 64L326 64Z"/>
+<path class="" d="M340 108L340 64"/>
+<path class="" d="M326 81.6L354 81.6"/>
+<path class="axis" d="M352 180L352 56"/>
+<path class="glass" d="M398 168L426 168L426 124L398 124Z"/>
+<path class="" d="M412 168L412 124"/>
+<path class="" d="M398 141.6L426 141.6"/>
+<path class="glass" d="M411 108L439 108L439 64L411 64Z"/>
+<path class="" d="M425 108L425 64"/>
+<path class="" d="M411 81.6L439 81.6"/>
+<path class="axis" d="M412 180L412 56"/>
+<path class="ring" d="M292 46L304.8 46"/>
+<path class="no" d="M315.8 46L304.8 51L304.8 41Z"/>
+<path class="ring" d="M352 46L342.6 46"/>
+<path class="no" d="M331.6 46L342.6 41L342.6 51Z"/>
+<path class="ring" d="M412 46L423.1 46"/>
+<path class="no" d="M434.1 46L423.1 51L423.1 41Z"/>
+<circle class="ok" cx="25.0" cy="203.0" r="9"/>
+<path class="sign" d="M21 203L24 206L29 199"/>
+<text x="41" y="208" class="g">Right</text>
+<text x="16" y="229">Same axis on every storey</text>
+<path class="no" d="M252 194L270 194L270 212L252 212Z"/>
+<path class="sign" d="M257 199L265 207"/>
+<path class="sign" d="M265 199L257 207"/>
+<text x="277" y="208" class="r">Wrong</text>
+<text x="252" y="229">Upper windows shifted</text>
+<text x="500" y="32" class="h">Moulding at a corner</text>
+<path class="top" d="M520 94.7L588.6 134.3L657.2 94.7L588.6 55.1Z"/>
+<path class="front" d="M520 135L588.6 174.6L588.6 134.3L520 94.7Z"/>
+<path class="side" d="M588.6 174.6L657.2 135L657.2 94.7L588.6 134.3Z"/>
+<path class="top" d="M513.8 98.3L588.6 141.5L663.4 98.3L588.6 55.1Z"/>
+<path class="front" d="M513.8 104.4L588.6 147.6L588.6 141.5L513.8 98.3Z"/>
+<path class="side" d="M588.6 147.6L663.4 104.4L663.4 98.3L588.6 141.5Z"/>
+<path class="top" d="M506.9 92.2L588.6 139.3L670.3 92.2L588.6 45Z"/>
+<path class="front" d="M506.9 102.2L588.6 149.4L588.6 139.3L506.9 92.2Z"/>
+<path class="side" d="M588.6 149.4L670.3 102.2L670.3 92.2L588.6 139.3Z"/>
+<path class="top" d="M756 94.7L824.6 134.3L893.2 94.7L824.6 55.1Z"/>
+<path class="front" d="M756 135L824.6 174.6L824.6 134.3L756 94.7Z"/>
+<path class="side" d="M824.6 174.6L893.2 135L893.2 94.7L824.6 134.3Z"/>
+<path class="top" d="M824.6 134.3L830.8 137.9L899.4 98.3L893.2 94.7Z"/>
+<path class="front" d="M824.6 140.4L830.8 144L830.8 137.9L824.6 134.3Z"/>
+<path class="side" d="M830.8 144L899.4 104.4L899.4 98.3L830.8 137.9Z"/>
+<path class="top" d="M756 94.7L824.6 134.3L893.2 94.7L824.6 55.1Z"/>
+<path class="front" d="M756 100.8L824.6 140.4L824.6 134.3L756 94.7Z"/>
+<path class="side" d="M824.6 140.4L893.2 100.8L893.2 94.7L824.6 134.3Z"/>
+<path class="top" d="M749.8 98.3L818.4 137.9L824.6 134.3L756 94.7Z"/>
+<path class="front" d="M749.8 104.4L818.4 144L818.4 137.9L749.8 98.3Z"/>
+<path class="side" d="M818.4 144L824.6 140.4L824.6 134.3L818.4 137.9Z"/>
+<path class="top" d="M824.6 124.2L837.7 131.8L906.3 92.2L893.2 84.6Z"/>
+<path class="front" d="M824.6 134.3L837.7 141.8L837.7 131.8L824.6 124.2Z"/>
+<path class="side" d="M837.7 141.8L906.3 102.2L906.3 92.2L837.7 131.8Z"/>
+<path class="top" d="M756 84.6L824.6 124.2L893.2 84.6L824.6 45Z"/>
+<path class="front" d="M756 94.7L824.6 134.3L824.6 124.2L756 84.6Z"/>
+<path class="side" d="M824.6 134.3L893.2 94.7L893.2 84.6L824.6 124.2Z"/>
+<path class="top" d="M742.9 92.2L811.5 131.8L824.6 124.2L756 84.6Z"/>
+<path class="front" d="M742.9 102.2L811.5 141.8L811.5 131.8L742.9 92.2Z"/>
+<path class="side" d="M811.5 141.8L824.6 134.3L824.6 124.2L811.5 131.8Z"/>
+<circle class="ring" cx="824.6" cy="138.6" r="27"/>
+<circle class="ok" cx="509.0" cy="203.0" r="9"/>
+<path class="sign" d="M505 203L508 206L513 199"/>
+<text x="525" y="208" class="g">Right</text>
+<text x="500" y="229">Runs around the corner</text>
+<path class="no" d="M736 194L754 194L754 212L736 212Z"/>
+<path class="sign" d="M741 199L749 207"/>
+<path class="sign" d="M749 199L741 207"/>
+<text x="761" y="208" class="r">Wrong</text>
+<text x="736" y="229">Stops at the edge</text>
+<path class="rule" d="M16 254L944 254"/>
+<text x="16" y="282" class="h">Moulding at a door</text>
+<path class="front" d="M16 432L216 432L216 300L16 300Z"/>
+<path class="side" d="M86 432L146 432L146 322L86 322Z"/>
+<path class="wood1" d="M94 432L138 432L138 330L94 330Z"/>
+<path class="" d="M116 432L116 330"/>
+<path class="side" d="M16 392L86 392L86 382.4L16 382.4Z"/>
+<path class="" d="M16 387.2L86 387.2"/>
+<path class="side" d="M146 392L216 392L216 382.4L146 382.4Z"/>
+<path class="" d="M146 387.2L216 387.2"/>
+<path class="front" d="M252 432L452 432L452 300L252 300Z"/>
+<path class="side" d="M322 432L382 432L382 322L322 322Z"/>
+<path class="wood1" d="M330 432L374 432L374 330L330 330Z"/>
+<path class="" d="M352 432L352 330"/>
+<path class="side" d="M252 392L452 392L452 382.4L252 382.4Z"/>
+<path class="" d="M252 387.2L452 387.2"/>
+<circle class="ring" cx="352.0" cy="387.2" r="36"/>
+<circle class="ok" cx="25.0" cy="453.0" r="9"/>
+<path class="sign" d="M21 453L24 456L29 449"/>
+<text x="41" y="458" class="g">Right</text>
+<text x="16" y="479">Ends at the surround</text>
+<path class="no" d="M252 444L270 444L270 462L252 462Z"/>
+<path class="sign" d="M257 449L265 457"/>
+<path class="sign" d="M265 449L257 457"/>
+<text x="277" y="458" class="r">Wrong</text>
+<text x="252" y="479">Runs across the door</text>
+<text x="500" y="282" class="h">Railing at a corner</text>
+<text x="500" y="312" class="q">seen from above</text>
+<path class="top" d="M500 324L706 324L612 418L500 418Z"/>
+<path class="rail" d="M500 400L604 400L678 326"/>
+<path class="rail2" d="M500 400L604 400L678 326"/>
+<circle class="white" cx="572.0" cy="400.0" r="4"/>
+<circle class="white" cx="626.6" cy="377.4" r="4"/>
+<circle class="white" cx="550.0" cy="400.0" r="4"/>
+<circle class="white" cx="642.2" cy="361.8" r="4"/>
+<circle class="white" cx="528.0" cy="400.0" r="4"/>
+<circle class="white" cx="657.7" cy="346.3" r="4"/>
+<path class="side" d="M586 385L597.8 385L606.1 376.7L627.3 397.9L610.2 415L586 415Z"/>
+<text x="736" y="312" class="q">seen from above</text>
+<path class="top" d="M736 324L942 324L848 418L736 418Z"/>
+<path class="rail" d="M736 400L840 400L914 326"/>
+<path class="rail2" d="M736 400L840 400L914 326"/>
+<circle class="white" cx="808.0" cy="400.0" r="4"/>
+<circle class="white" cx="862.6" cy="377.4" r="4"/>
+<circle class="white" cx="786.0" cy="400.0" r="4"/>
+<circle class="white" cx="878.2" cy="361.8" r="4"/>
+<circle class="white" cx="764.0" cy="400.0" r="4"/>
+<circle class="white" cx="893.7" cy="346.3" r="4"/>
+<path class="side" d="M822 385L852 385L852 415L822 415Z"/>
+<circle class="ring" cx="842.0" cy="400.0" r="29"/>
+<circle class="ok" cx="509.0" cy="453.0" r="9"/>
+<path class="sign" d="M505 453L508 456L513 449"/>
+<text x="525" y="458" class="g">Right</text>
+<text x="500" y="479">Post follows both sides</text>
+<path class="no" d="M736 444L754 444L754 462L736 462Z"/>
+<path class="sign" d="M741 449L749 457"/>
+<path class="sign" d="M749 449L741 457"/>
+<text x="761" y="458" class="r">Wrong</text>
+<text x="736" y="479">Post follows one side only</text>
+<path class="rule" d="M16 504L944 504"/>
+<text x="16" y="532" class="h">Lining on a wall</text>
+<path class="cut" d="M16 682L96 682L96 574L16 574Z"/>
+<path class="wood1" d="M112 682L132 682L132 574L112 574Z"/>
+<path class="dim" d="M96 564L112 564"/>
+<path class="arrow" d="M92 568L100 560"/>
+<path class="arrow" d="M108 568L116 560"/>
+<text x="122" y="569" class="a">3 to 6 mm</text>
+<text x="140" y="632">lining</text>
+<path class="cut" d="M252 682L332 682L332 574L252 574Z"/>
+<path class="wood1" d="M312 682L332 682L332 574L312 574Z"/>
+<path class="ring" d="M332 684L332 572"/>
+<text x="342" y="632" class="q">two surfaces</text>
+<text x="342" y="652" class="q">in one place</text>
+<circle class="ok" cx="25.0" cy="703.0" r="9"/>
+<path class="sign" d="M21 703L24 706L29 699"/>
+<text x="41" y="708" class="g">Right</text>
+<text x="16" y="729">Small gap, drawn larger here</text>
+<path class="no" d="M252 694L270 694L270 712L252 712Z"/>
+<path class="sign" d="M257 699L265 707"/>
+<path class="sign" d="M265 699L257 707"/>
+<text x="277" y="708" class="r">Wrong</text>
+<text x="252" y="729">Same plane: it flickers</text>
+<text x="500" y="532" class="h">Stair at a landing</text>
+<path class="cut" d="M516 676L516 665L530 665L530 654L544 654L544 643L558 643L558 632L572 632L572 621L586 621L586 610L600 610L600 599L614 599L614 588L628 588L628 602L544 676Z"/>
+<path class="cut" d="M500 684L700 684L700 676L500 676Z"/>
+<path class="cut" d="M628 601L700 601L700 588L628 588Z"/>
+<path class="cut" d="M752 676L752 666.6L766 666.6L766 657.2L780 657.2L780 647.8L794 647.8L794 638.4L808 638.4L808 629L822 629L822 619.6L836 619.6L836 610.2L850 610.2L850 600.8L864 600.8L864 614.8L780 676Z"/>
+<path class="cut" d="M736 684L936 684L936 676L736 676Z"/>
+<path class="cut" d="M876 601L936 601L936 588L876 588Z"/>
+<circle class="ring" cx="868.0" cy="596.0" r="25"/>
+<circle class="ok" cx="509.0" cy="703.0" r="9"/>
+<path class="sign" d="M505 703L508 706L513 699"/>
+<text x="525" y="708" class="g">Right</text>
+<text x="500" y="729">Reaches the landing</text>
+<path class="no" d="M736 694L754 694L754 712L736 712Z"/>
+<path class="sign" d="M741 699L749 707"/>
+<path class="sign" d="M749 699L741 707"/>
+<text x="761" y="708" class="r">Wrong</text>
+<text x="736" y="729">Too low, with a gap</text>
+</svg>

@@ -1,7 +1,15 @@
 # Reconstruction agent entry point
 
-For BIM building/site reconstruction, modeling requirements or model accuracy review, read [the bim-reconstruction skill](skills/bim-reconstruction/SKILL.md). It routes to component methods, survey/parcel terrain, Revit procedures, validation and worked examples. Do not load it for unrelated repository work.
+New building: [docs/start-a-building.md](docs/start-a-building.md). Which document for which task: [docs/README.md](docs/README.md). The guides in `docs/` decide.
 
-Read the target building's work/AGENTS.md, LOG.md, project.json and ORCHESTRATOR.md for scope, evidence, current state and permissions. The shared docs/handbook.md and tools/revit/README.md remain the project conventions/toolkit. The skill does not authorize live modeling, saving or publication beyond the user's request.
+Before you work on a building, read `AGENTS.md`, `LOG.md` and `project.json` in its `work/` folder (and `ORCHESTRATOR.md`, if a team works on it): scope, evidence, current state and permissions.
 
-The reusable source is skills/bim-reconstruction; a matching local copy is installed in the user's Codex skills folder for automatic discovery and explicit $bim-reconstruction use. Keep the source and installed copy in sync when updating the skill. Research PDFs stay in docs/research and are not bundled into the skill.
+| Topic | Document |
+|---|---|
+| Project conventions | [docs/project-guide.md](docs/project-guide.md) |
+| Modeling rules | [docs/modeling-guide.md](docs/modeling-guide.md), [docs/information-requirements.xlsx](docs/information-requirements.xlsx) |
+| Release files | [docs/delivery-guide.md](docs/delivery-guide.md) |
+| Building with BIMCraft | [tools/bimcraft/README.md](tools/bimcraft/README.md) |
+| Existing Revit models only | [tools/revit/README.md](tools/revit/README.md) |
+
+No document here allows live modeling, saving or publication beyond what the user asks for. Research PDFs stay in `docs/research`, which is not published.

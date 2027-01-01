@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 346" role="img" aria-labelledby="t d">
+<title id="t">Room shown, blank, estimated or left out</title>
+<desc id="d">Four times the same room. With a public source: furniture, floor and wall as in the source, name Dining room. Not public: the room with floor and door, but blank, name Not public. No data: size estimated, drawn dashed here, blank, name Not public. Wrong: the room is left out or a solid block.</desc>
+<defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
+.a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
+path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
+.glass{fill:#c9dfea}.glass2{fill:#aecbd9}.wood{fill:#e3c08f}.wood1{fill:#d3a871}.wood2{fill:#b98a52}.roof{fill:#c98a70}.roof2{fill:#ad6b52}.grey{fill:#eceeef}.grey1{fill:#dcdfe1}.grey2{fill:#c4c9cc}
+.ground{fill:#dde6d5}.floor{fill:#f4e6cb}.white{fill:#fff}.pale{fill:#dfeaf0}.band{fill:#dfeaf0;stroke:none}.hid{stroke-dasharray:6 4;stroke:#5b666d}.axis{stroke:#1c5a78;stroke-width:1;stroke-dasharray:12 3 2 3}
+.dim{stroke:#1c5a78;stroke-width:1}.arrow{stroke:#1c5a78;stroke-width:2}.tip{fill:#1c5a78;stroke:none}.man{fill:#dfeaf0;stroke:#1c5a78;stroke-width:2}.lead{stroke:#4a545b;stroke-width:1}.dot{fill:#4a545b;stroke:none}
+.ok{fill:#1b6e34;stroke:none}.no{fill:#b3261e;stroke:none}.sign{stroke:#fff;stroke-width:2.2;stroke-linecap:round}.ring{stroke:#b3261e;stroke-width:2.6}.rule{stroke:#cfd5d9;stroke-width:1}.rail{stroke-width:15}.rail2{stroke:#e3c08f;stroke-width:12.6}</style><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:#e6ddcd;stroke:none"/><path d="M0 0V7" style="stroke:#6d6353;stroke-width:1.6"/></pattern></defs>
+<rect width="960" height="346" rx="8" style="fill:#fff;stroke:none"/>
+<text x="16" y="30" class="h">Public source</text>
+<circle class="ok" cx="25.0" cy="277.0" r="9"/>
+<path class="sign" d="M21 277L24 280L29 273"/>
+<text x="41" y="282" class="g">Right</text>
+<text x="16" y="303">Contents as in the source</text>
+<path class="floor" d="M16 178L127.5 242.3L221.8 187.9L110.3 123.6Z"/>
+<path class="rule" d="M31.7 168.9L143.2 233.3"/>
+<path class="rule" d="M47.4 159.8L158.9 224.2"/>
+<path class="rule" d="M63.2 150.8L174.6 215.1"/>
+<path class="rule" d="M78.9 141.7L190.3 206.1"/>
+<path class="rule" d="M94.6 132.6L206 197"/>
+<path class="top" d="M16 178L110.3 123.6L110.3 41.1L16 95.5Z"/>
+<path class="front" d="M110.3 123.6L221.8 187.9L221.8 105.4L110.3 41.1Z"/>
+<path class="wood1" d="M181.8 164.8L207.5 179.7L207.5 112L181.8 97.2Z"/>
+<path class="glass" d="M41.7 136.8L78.9 115.3L78.9 72.4L41.7 93.9Z"/>
+<path class="" d="M60.3 126L60.3 83.1"/>
+<path class="wood" d="M124.6 95.5L153.2 112L153.2 85.6L124.6 69.1Z"/>
+<path class="wood" d="M128.9 157.4L141.7 164.8L154.6 157.4L141.7 150Z"/>
+<path class="wood1" d="M128.9 172.2L141.7 179.7L141.7 164.8L128.9 157.4Z"/>
+<path class="wood2" d="M141.7 179.7L154.6 172.2L154.6 157.4L141.7 164.8Z"/>
+<path class="wood" d="M140.3 134.3L153.2 141.7L154.6 140.9L141.7 133.5Z"/>
+<path class="wood1" d="M140.3 150.8L153.2 158.2L153.2 141.7L140.3 134.3Z"/>
+<path class="wood2" d="M153.2 158.2L154.6 157.4L154.6 140.9L153.2 141.7Z"/>
+<path class="" d="M84.6 181.3L84.6 159.5"/>
+<path class="" d="M127.5 206.1L127.5 184.3"/>
+<path class="" d="M154.6 190.4L154.6 168.6"/>
+<path class="wood" d="M84.6 156.2L127.5 181L154.6 165.3L111.7 140.5Z"/>
+<path class="wood1" d="M84.6 159.5L127.5 184.3L127.5 181L84.6 156.2Z"/>
+<path class="wood2" d="M127.5 184.3L154.6 168.6L154.6 165.3L127.5 181Z"/>
+<path class="wood" d="M83.2 183.8L96 191.2L108.9 183.8L96 176.3Z"/>
+<path class="wood1" d="M83.2 198.6L96 206.1L96 191.2L83.2 183.8Z"/>
+<path class="wood2" d="M96 206.1L108.9 198.6L108.9 183.8L96 191.2Z"/>
+<path class="wood" d="M83.2 167.3L96 174.7L97.4 173.9L84.6 166.5Z"/>
+<path class="wood1" d="M83.2 183.8L96 191.2L96 174.7L83.2 167.3Z"/>
+<path class="wood2" d="M96 191.2L97.4 190.4L97.4 173.9L96 174.7Z"/>
+<text x="16" y="328" class="b">Name: Dining room</text>
+<text x="254" y="30" class="h">Not public</text>
+<circle class="ok" cx="263.0" cy="277.0" r="9"/>
+<path class="sign" d="M259 277L262 280L267 273"/>
+<text x="279" y="282" class="g">Right</text>
+<text x="254" y="303">Floor and door, but blank</text>
+<path class="white" d="M254 178L365.5 242.3L459.8 187.9L348.3 123.6Z"/>
+<path class="white" d="M254 178L348.3 123.6L348.3 41.1L254 95.5Z"/>
+<path class="white" d="M348.3 123.6L459.8 187.9L459.8 105.4L348.3 41.1Z"/>
+<path class="grey" d="M419.8 164.8L445.5 179.7L445.5 112L419.8 97.2Z"/>
+<text x="254" y="328" class="b">Name: Not public</text>
+<text x="492" y="30" class="h">No data</text>
+<circle class="ok" cx="501.0" cy="277.0" r="9"/>
+<path class="sign" d="M497 277L500 280L505 273"/>
+<text x="517" y="282" class="g">Right</text>
+<text x="492" y="303">Size estimated, blank</text>
+<path class="hid white" d="M492 178L603.5 242.3L697.8 187.9L586.3 123.6Z"/>
+<path class="hid white" d="M492 178L586.3 123.6L586.3 41.1L492 95.5Z"/>
+<path class="hid white" d="M586.3 123.6L697.8 187.9L697.8 105.4L586.3 41.1Z"/>
+<path class="hid grey" d="M657.8 164.8L683.5 179.7L683.5 112L657.8 97.2Z"/>
+<text x="492" y="328" class="b">Name: Not public</text>
+<text x="730" y="30" class="h">Left out</text>
+<path class="no" d="M730 268L748 268L748 286L730 286Z"/>
+<path class="sign" d="M735 273L743 281"/>
+<path class="sign" d="M743 273L735 281"/>
+<text x="755" y="282" class="r">Wrong</text>
+<text x="730" y="303">A hole or a solid block</text>
+<path class="grey" d="M730 95.5L841.5 159.8L935.8 105.4L824.3 41.1Z"/>
+<path class="grey1" d="M730 178L841.5 242.3L841.5 159.8L730 95.5Z"/>
+<path class="grey2" d="M841.5 242.3L935.8 187.9L935.8 105.4L841.5 159.8Z"/>
+</svg>

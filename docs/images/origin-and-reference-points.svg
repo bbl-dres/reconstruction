@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 446" role="img" aria-labelledby="t d">
+<title id="t">Origin and reference points</title>
+<desc id="d">Left, the building from above: the origin P0 lies 10 m to the left and 10 m in front of the front left corner P1, so P1 is at 10, 10, 0. x runs along the main front, y into the building; map north points in another direction. The model is fitted to P1 and P2, at opposite corners, and tested with P3. Right, a section at the main entrance: z = 0 is the finished ground floor.</desc>
+<defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
+.a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
+path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
+.glass{fill:#c9dfea}.glass2{fill:#aecbd9}.wood{fill:#e3c08f}.wood1{fill:#d3a871}.wood2{fill:#b98a52}.roof{fill:#c98a70}.roof2{fill:#ad6b52}.grey{fill:#eceeef}.grey1{fill:#dcdfe1}.grey2{fill:#c4c9cc}
+.ground{fill:#dde6d5}.floor{fill:#f4e6cb}.white{fill:#fff}.pale{fill:#dfeaf0}.band{fill:#dfeaf0;stroke:none}.hid{stroke-dasharray:6 4;stroke:#5b666d}.axis{stroke:#1c5a78;stroke-width:1;stroke-dasharray:12 3 2 3}
+.dim{stroke:#1c5a78;stroke-width:1}.arrow{stroke:#1c5a78;stroke-width:2}.tip{fill:#1c5a78;stroke:none}.man{fill:#dfeaf0;stroke:#1c5a78;stroke-width:2}.lead{stroke:#4a545b;stroke-width:1}.dot{fill:#4a545b;stroke:none}
+.ok{fill:#1b6e34;stroke:none}.no{fill:#b3261e;stroke:none}.sign{stroke:#fff;stroke-width:2.2;stroke-linecap:round}.ring{stroke:#b3261e;stroke-width:2.6}.rule{stroke:#cfd5d9;stroke-width:1}.rail{stroke-width:15}.rail2{stroke:#e3c08f;stroke-width:12.6}</style><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:#e6ddcd;stroke:none"/><path d="M0 0V7" style="stroke:#6d6353;stroke-width:1.6"/></pattern></defs>
+<rect width="960" height="446" rx="8" style="fill:#fff;stroke:none"/>
+<text x="16" y="30" class="h">Seen from above</text>
+<path class="front" d="M222 264L521 264L521 108L430 108L430 56L222 56Z"/>
+<text x="274" y="170.4">main building</text>
+<path class="white" d="M358.5 267.9L384.5 267.9L384.5 260.1L358.5 260.1Z"/>
+<text x="371.5" y="248.4" class="m">main entrance</text>
+<path class="arrow" d="M92 394L315 394"/>
+<path class="tip" d="M326 394L315 399L315 389Z"/>
+<text x="333.8" y="399.2" class="a">x, along the main front</text>
+<path class="arrow" d="M92 394L92 171"/>
+<path class="tip" d="M92 160L97 171L87 171Z"/>
+<text x="16" y="149.6" class="a">y, into the building</text>
+<path class="lead" d="M92 394L155.8 219.7"/>
+<path class="dot" d="M159.6 209.4L160.5 221.4L151.1 218Z"/>
+<text x="164.8" y="202.9" class="q m">map north</text>
+<path class="hid" d="M92 264L222 264"/>
+<path class="hid" d="M222 394L222 264"/>
+<path class="dim" d="M92 360.2L222 360.2"/>
+<path class="arrow" d="M88 364.2L96 356.2"/>
+<path class="arrow" d="M218 364.2L226 356.2"/>
+<text x="165" y="352.2" class="a m">10.000 m</text>
+<path class="dim" d="M222 264L268.8 264"/>
+<path class="dim" d="M261 394L261 264"/>
+<path class="arrow" d="M257 398L265 390"/>
+<path class="arrow" d="M257 268L265 260"/>
+<text x="271" y="334" class="a">10.000 m</text>
+<circle class="tip" cx="222.0" cy="264.0" r="6"/>
+<circle class="tip" cx="521.0" cy="108.0" r="6"/>
+<circle class="tip" cx="222.0" cy="56.0" r="6"/>
+<circle class="white" cx="92.0" cy="394.0" r="8"/>
+<circle class="tip" cx="92.0" cy="394.0" r="4"/>
+<text x="214.2" y="254.9" class="b e">P1</text>
+<text x="231.1" y="251" class="q">10, 10, 0</text>
+<text x="530.1" y="108" class="b">P2</text>
+<text x="214.2" y="56" class="b e">P3</text>
+<text x="16" y="430" class="b">P0, the origin: 0, 0, 0</text>
+<path class="rule" d="M590 16L590 430"/>
+<text x="612" y="30" class="h">Section at the main entrance</text>
+<path class="ground" d="M612 315.2L775.8 315.2L775.8 344.6L612 344.6Z"/>
+<path class="cut" d="M746.4 315.2L746.4 306.8L763.2 306.8L763.2 298.4L780 298.4L780 290L931.2 290L931.2 304.7L801 304.7L801 344.6L775.8 344.6L775.8 315.2Z"/>
+<path class="cut" d="M780 193.4L801 193.4L801 126.2L780 126.2Z"/>
+<path class="cut" d="M780 126.2L931.2 126.2L931.2 113.6L780 113.6Z"/>
+<path class="wood1" d="M788.4 290L792.6 290L792.6 193.4L788.4 193.4Z"/>
+<path class="axis" d="M603.6 290L943.8 290"/>
+<path class="arrow" d="M637.2 290L637.2 200.2"/>
+<path class="tip" d="M637.2 189.2L642.2 200.2L632.2 200.2Z"/>
+<text x="637.2" y="180.8" class="a m">z, up</text>
+<circle class="white" cx="637.2" cy="290.0" r="8"/>
+<circle class="tip" cx="637.2" cy="290.0" r="4"/>
+<text x="651.9" y="281.6" class="b">P0</text>
+<text x="813.6" y="256.4" class="a">z = 0</text>
+<text x="813.6" y="276.4" class="a">finished floor</text>
+<text x="616.2" y="334.1">ground</text>
+</svg>

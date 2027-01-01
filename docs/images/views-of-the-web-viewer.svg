@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 416" role="img" aria-labelledby="t d">
+<title id="t">The same house in three views</title>
+<desc id="d">The same small house three times. Exterior: everything is shown. Dollhouse: roof, ceilings, exterior walls and everything fixed to them are hidden, here drawn dashed; floors, interior walls, doors, stairs and furniture stay. Floor plan: cut 1 m above the floor, so a window with a higher sill does not show.</desc>
+<defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
+.a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
+path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
+.glass{fill:#c9dfea}.glass2{fill:#aecbd9}.wood{fill:#e3c08f}.wood1{fill:#d3a871}.wood2{fill:#b98a52}.roof{fill:#c98a70}.roof2{fill:#ad6b52}.grey{fill:#eceeef}.grey1{fill:#dcdfe1}.grey2{fill:#c4c9cc}
+.ground{fill:#dde6d5}.floor{fill:#f4e6cb}.white{fill:#fff}.pale{fill:#dfeaf0}.band{fill:#dfeaf0;stroke:none}.hid{stroke-dasharray:6 4;stroke:#5b666d}.axis{stroke:#1c5a78;stroke-width:1;stroke-dasharray:12 3 2 3}
+.dim{stroke:#1c5a78;stroke-width:1}.arrow{stroke:#1c5a78;stroke-width:2}.tip{fill:#1c5a78;stroke:none}.man{fill:#dfeaf0;stroke:#1c5a78;stroke-width:2}.lead{stroke:#4a545b;stroke-width:1}.dot{fill:#4a545b;stroke:none}
+.ok{fill:#1b6e34;stroke:none}.no{fill:#b3261e;stroke:none}.sign{stroke:#fff;stroke-width:2.2;stroke-linecap:round}.ring{stroke:#b3261e;stroke-width:2.6}.rule{stroke:#cfd5d9;stroke-width:1}.rail{stroke-width:15}.rail2{stroke:#e3c08f;stroke-width:12.6}</style><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:#e6ddcd;stroke:none"/><path d="M0 0V7" style="stroke:#6d6353;stroke-width:1.6"/></pattern></defs>
+<rect width="960" height="416" rx="8" style="fill:#fff;stroke:none"/>
+<text x="16" y="30" class="h">Exterior</text>
+<text x="340" y="30" class="h">Dollhouse</text>
+<text x="690" y="30" class="h">Floor plan</text>
+<path class="roof2" d="M70.8 59L232.3 152.3L288.7 163.8L127.2 70.5Z"/>
+<path class="side" d="M174.4 272L281.1 210.4L281.1 161.1L227.8 152.3L174.4 222.7Z"/>
+<path class="front" d="M22 184L174.4 272L174.4 222.7L22 134.7Z"/>
+<path class="glass" d="M37.2 178.7L54 188.4L54 165.5L37.2 155.8Z"/>
+<path class="" d="M45.6 183.6L45.6 160.7"/>
+<path class="glass" d="M70.8 198.1L87.5 207.8L87.5 184.9L70.8 175.2Z"/>
+<path class="" d="M79.2 202.9L79.2 180"/>
+<path class="glass" d="M139.4 237.7L156.1 247.4L156.1 224.5L139.4 214.8Z"/>
+<path class="" d="M147.7 242.5L147.7 219.6"/>
+<path class="wood1" d="M108.9 234.2L124.1 243L124.1 206L108.9 197.2Z"/>
+<path class="glass2" d="M189.7 249.1L206.4 239.4L206.4 213L189.7 222.7Z"/>
+<path class="glass2" d="M238.4 205.1L255.2 195.4L255.2 184.9L238.4 194.6Z"/>
+<path class="roof" d="M14.4 135.6L175.9 228.9L232.3 152.3L70.8 59Z"/>
+<path class="floor" d="M346 184L498.4 272L605.1 210.4L452.7 122.4Z"/>
+<path class="front" d="M346 188.4L498.4 276.4L498.4 272L346 184Z"/>
+<path class="side" d="M498.4 276.4L605.1 214.8L605.1 210.4L498.4 272Z"/>
+<path class="white" d="M432.9 132.1L463.4 149.7L486.2 136.5L455.7 118.9Z"/>
+<path class="wood1" d="M432.9 140.9L463.4 158.5L463.4 149.7L432.9 132.1Z"/>
+<path class="wood2" d="M463.4 158.5L486.2 145.3L486.2 136.5L463.4 149.7Z"/>
+<path class="white" d="M432.9 128.6L440.5 133L463.4 119.8L455.7 115.4Z"/>
+<path class="grey1" d="M432.9 132.1L440.5 136.5L440.5 133L432.9 128.6Z"/>
+<path class="grey2" d="M440.5 136.5L463.4 123.3L463.4 119.8L440.5 133Z"/>
+<path class="top" d="M394.8 111.8L446.6 141.8L449.6 140L397.8 110.1Z"/>
+<path class="front" d="M394.8 155.8L446.6 185.8L446.6 141.8L394.8 111.8Z"/>
+<path class="side" d="M446.6 185.8L449.6 184L449.6 140L446.6 141.8Z"/>
+<path class="top" d="M446.6 141.8L461.8 150.6L464.9 148.8L449.6 140Z"/>
+<path class="front" d="M446.6 149.7L461.8 158.5L461.8 150.6L446.6 141.8Z"/>
+<path class="side" d="M461.8 158.5L464.9 156.7L464.9 148.8L461.8 150.6Z"/>
+<path class="top" d="M461.8 150.6L471 155.8L474 154.1L464.9 148.8Z"/>
+<path class="front" d="M461.8 194.6L471 199.8L471 155.8L461.8 150.6Z"/>
+<path class="side" d="M471 199.8L474 198.1L474 154.1L471 155.8Z"/>
+<path class="wood" d="M406.2 171.2L413.1 175.2L419.9 171.2L413.1 167.3Z"/>
+<path class="wood1" d="M406.2 179.2L413.1 183.1L413.1 175.2L406.2 171.2Z"/>
+<path class="wood2" d="M413.1 183.1L419.9 179.2L419.9 171.2L413.1 175.2Z"/>
+<path class="wood" d="M412.3 158.9L419.2 162.9L419.9 162.4L413.1 158.5Z"/>
+<path class="wood1" d="M412.3 167.7L419.2 171.7L419.2 162.9L412.3 158.9Z"/>
+<path class="wood2" d="M419.2 171.7L419.9 171.2L419.9 162.4L419.2 162.9Z"/>
+<path class="" d="M382.6 184L382.6 172.4"/>
+<path class="" d="M405.4 197.2L405.4 185.6"/>
+<path class="" d="M419.9 188.8L419.9 177.2"/>
+<path class="wood" d="M382.6 170.6L405.4 183.8L419.9 175.5L397.1 162.3Z"/>
+<path class="wood1" d="M382.6 172.4L405.4 185.6L405.4 183.8L382.6 170.6Z"/>
+<path class="wood2" d="M405.4 185.6L419.9 177.2L419.9 175.5L405.4 183.8Z"/>
+<path class="wood" d="M381.8 185.3L388.7 189.3L395.5 185.3L388.7 181.4Z"/>
+<path class="wood1" d="M381.8 193.2L388.7 197.2L388.7 189.3L381.8 185.3Z"/>
+<path class="wood2" d="M388.7 197.2L395.5 193.2L395.5 185.3L388.7 189.3Z"/>
+<path class="wood" d="M381.8 176.5L388.7 180.5L389.4 180L382.6 176.1Z"/>
+<path class="wood1" d="M381.8 185.3L388.7 189.3L388.7 180.5L381.8 176.5Z"/>
+<path class="wood2" d="M388.7 189.3L389.4 188.8L389.4 180L388.7 180.5Z"/>
+<path class="top" d="M455.7 164.6L458.8 166.4L531.9 124.2L528.9 122.4Z"/>
+<path class="front" d="M455.7 208.6L458.8 210.4L458.8 166.4L455.7 164.6Z"/>
+<path class="side" d="M458.8 210.4L531.9 168.2L531.9 124.2L458.8 166.4Z"/>
+<path class="top" d="M440.5 173.4L443.5 175.2L458.8 166.4L455.7 164.6Z"/>
+<path class="front" d="M440.5 181.4L443.5 183.1L443.5 175.2L440.5 173.4Z"/>
+<path class="side" d="M443.5 183.1L458.8 174.3L458.8 166.4L443.5 175.2Z"/>
+<path class="top" d="M422.2 184L425.3 185.8L443.5 175.2L440.5 173.4Z"/>
+<path class="front" d="M422.2 228L425.3 229.8L425.3 185.8L422.2 184Z"/>
+<path class="side" d="M425.3 229.8L443.5 219.2L443.5 175.2L425.3 185.8Z"/>
+<path class="top" d="M516.7 140L521.6 142.8L539.9 132.3L535 129.4Z"/>
+<path class="front" d="M516.7 184L521.6 186.8L521.6 142.8L516.7 140Z"/>
+<path class="side" d="M521.6 186.8L539.9 176.3L539.9 132.3L521.6 142.8Z"/>
+<path class="top" d="M521.6 147.7L526.5 150.6L544.8 140L539.9 137.2Z"/>
+<path class="front" d="M521.6 186.8L526.5 189.6L526.5 150.6L521.6 147.7Z"/>
+<path class="side" d="M526.5 189.6L544.8 179.1L544.8 140L526.5 150.6Z"/>
+<path class="top" d="M526.5 155.5L531.3 158.3L549.6 147.7L544.8 144.9Z"/>
+<path class="front" d="M526.5 189.6L531.3 192.4L531.3 158.3L526.5 155.5Z"/>
+<path class="side" d="M531.3 192.4L549.6 181.9L549.6 147.7L531.3 158.3Z"/>
+<path class="top" d="M531.3 163.2L536.2 166L554.5 155.5L549.6 152.7Z"/>
+<path class="front" d="M531.3 192.4L536.2 195.3L536.2 166L531.3 163.2Z"/>
+<path class="side" d="M536.2 195.3L554.5 184.7L554.5 155.5L536.2 166Z"/>
+<path class="top" d="M536.2 171L541.1 173.8L559.4 163.2L554.5 160.4Z"/>
+<path class="front" d="M536.2 195.3L541.1 198.1L541.1 173.8L536.2 171Z"/>
+<path class="side" d="M541.1 198.1L559.4 187.5L559.4 163.2L541.1 173.8Z"/>
+<path class="top" d="M541.1 178.7L546 181.5L564.3 171L559.4 168.2Z"/>
+<path class="front" d="M541.1 198.1L546 200.9L546 181.5L541.1 178.7Z"/>
+<path class="side" d="M546 200.9L564.3 190.3L564.3 171L546 181.5Z"/>
+<path class="top" d="M546 186.5L550.8 189.3L569.1 178.7L564.3 175.9Z"/>
+<path class="front" d="M546 200.9L550.8 203.7L550.8 189.3L546 186.5Z"/>
+<path class="side" d="M550.8 203.7L569.1 193.2L569.1 178.7L550.8 189.3Z"/>
+<path class="top" d="M550.8 194.2L555.7 197L574 186.5L569.1 183.6Z"/>
+<path class="front" d="M550.8 203.7L555.7 206.5L555.7 197L550.8 194.2Z"/>
+<path class="side" d="M555.7 206.5L574 196L574 186.5L555.7 197Z"/>
+<path class="top" d="M555.7 202L560.6 204.8L578.9 194.2L574 191.4Z"/>
+<path class="front" d="M555.7 206.5L560.6 209.3L560.6 204.8L555.7 202Z"/>
+<path class="side" d="M560.6 209.3L578.9 198.8L578.9 194.2L560.6 204.8Z"/>
+<path class="wood" d="M477.1 230.6L504.5 246.5L518.2 238.6L490.8 222.7Z"/>
+<path class="wood1" d="M477.1 238.6L504.5 254.4L504.5 246.5L477.1 230.6Z"/>
+<path class="wood2" d="M504.5 254.4L518.2 246.5L518.2 238.6L504.5 246.5Z"/>
+<path class="hid" d="M346 184L346 134.7L498.4 222.7L605.1 161.1L605.1 210.4"/>
+<path class="hid" d="M498.4 272L498.4 222.7L551.8 149.7L399.3 61.7L346 134.7"/>
+<path class="hid" d="M605.1 161.1L551.8 149.7"/>
+<path class="floor" d="M692 262L942 262L942 87L692 87Z"/>
+<path class="cut" d="M692 262L717 262L717 252L692 252Z"/>
+<path class="cut" d="M744.5 262L772 262L772 252L744.5 252Z"/>
+<path class="cut" d="M799.5 262L834.5 262L834.5 252L799.5 252Z"/>
+<path class="cut" d="M859.5 262L884.5 262L884.5 252L859.5 252Z"/>
+<path class="cut" d="M912 262L942 262L942 252L912 252Z"/>
+<path class="cut" d="M932 252L942 252L942 237L932 237Z"/>
+<path class="cut" d="M932 209.5L942 209.5L942 97L932 97Z"/>
+<path class="cut" d="M692 97L942 97L942 87L692 87Z"/>
+<path class="cut" d="M692 252L702 252L702 97L692 97Z"/>
+<path class="cut" d="M702 182L777 182L777 177L702 177Z"/>
+<path class="cut" d="M802 182L817 182L817 177L802 177Z"/>
+<path class="cut" d="M817 252L822 252L822 232L817 232Z"/>
+<path class="cut" d="M817 207L822 207L822 97L817 97Z"/>
+<path class="glass" d="M717 259L744.5 259L744.5 255L717 255Z"/>
+<path class="glass" d="M772 259L799.5 259L799.5 255L772 255Z"/>
+<path class="glass" d="M884.5 259L912 259L912 255L884.5 255Z"/>
+<path class="glass" d="M935 237L939 237L939 209.5L935 209.5Z"/>
+<path class="" d="M834.5 252L834.5 227A25 25 0 0 1 859.5 252"/>
+<path class="" d="M777 177L777 152A25 25 0 0 1 802 177"/>
+<path class="" d="M817 207L792 207A25 25 0 0 0 817 232"/>
+<path class="wood" d="M722 232L759.5 232L759.5 208.2L722 208.2Z"/>
+<path class="white" d="M707 137L757 137L757 102L707 102Z"/>
+<path class="wood" d="M877 232L922 232L922 209.5L877 209.5Z"/>
+<path class="top" d="M827 129.5L835 129.5L835 97L827 97Z"/>
+<path class="top" d="M835 129.5L843 129.5L843 97L835 97Z"/>
+<path class="top" d="M843 129.5L851 129.5L851 97L843 97Z"/>
+<path class="top" d="M851 129.5L859 129.5L859 97L851 97Z"/>
+<path class="top" d="M859 129.5L867 129.5L867 97L859 97Z"/>
+<path class="top" d="M867 129.5L875 129.5L875 97L867 97Z"/>
+<path class="top" d="M875 129.5L883 129.5L883 97L875 97Z"/>
+<path class="top" d="M883 129.5L891 129.5L891 97L883 97Z"/>
+<path class="top" d="M891 129.5L899 129.5L899 97L891 97Z"/>
+<path class="lead" d="M894.5 113.2L843 113.2"/>
+<path class="dot" d="M832 113.2L843 108.2L843 118.2Z"/>
+<text x="16" y="312">Everything is shown.</text>
+<text x="340" y="312" class="b">Kept</text>
+<text x="340" y="332">floors, interior walls, doors, stairs, furniture</text>
+<text x="340" y="360" class="b">Hidden, drawn dashed here</text>
+<text x="340" y="380">roof, ceilings, exterior walls with windows,</text>
+<text x="340" y="400">and everything fixed to them</text>
+<text x="690" y="312">Cut 1 m above the floor. The small</text>
+<text x="690" y="332">high window on the right does not</text>
+<text x="690" y="352">show: its sill is higher than 1 m.</text>
+</svg>

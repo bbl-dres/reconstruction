@@ -1,0 +1,157 @@
+﻿Version;Date;Id;Action;What;Why;Old models affected
+0.4.0;2026-12-31;all;changed;"Master is text (CSV); the workbook and the JSON file are written from it";Edits in Excel could be lost, no history;no
+0.4.0;2026-12-31;all;changed;Seven sheets: Start, Elements, Attributes, Rules, Values, Codes, Changes. IFC mapping is part of Attributes, Classification is called Codes, Acceptance and Deliverables are Rules;Every fact stands once;no
+0.4.0;2026-12-31;all;changed;Ids are frozen. New rows take the next number, wherever they stand;Running numbers shifted with every new row;no
+0.4.0;2026-12-31;sheet Attributes;changed;"""Applies to"" and ""Allowed"" have a form a script can read, with element codes; ""If unknown"" has four values; ""Publish"" and the uses ""Cost"" and ""Life cycle"" are new; one row has one IFC place";Free text could not be checked;no
+0.4.0;2026-12-31;sheet Attributes;withdrawn;"Column ""Every model""; ""+ IFC exchange"" is now ""Base"". Extra uses hold only what is stricter than Base";Both were due at every release;yes: 9 more must values
+0.4.0;2026-12-31;sheet Elements;changed;"New column Scope; tolerance is measured from the reference points of the model, not on the map";Targets could not be reached on the map;no
+0.4.0;2026-12-31;sheet Values;changed;New column Implies: what follows from a value. Missing values and M / E moved to Start;Limits stood in the scripts;no
+0.4.0;2026-12-31;sheet Floors;withdrawn;"Sheet ""Floors and rooms"": counting and naming moved to the modelling guide, section 11; formats stay in A25 to A28 and A73";Working rules, not requirements;no
+0.4.0;2026-12-31;E02 E31;changed;Ruins: what stands, never completed. E02: one body per wall;"Heritage review; CAD review";no
+0.4.0;2026-12-31;E03;changed;Layers without a source are left out;CAD review;no
+0.4.0;2026-12-31;E04 E14;changed;Tolerance 0.05 to 0.10 m;Plan and photo give no 5 cm;no
+0.4.0;2026-12-31;E29;changed;Tolerance 0.20 to 0.50 m;Accuracy of the national height model;no
+0.4.0;2026-12-31;E06;changed;"Also balcony and vault; body without finish";"CAD review; Heritage review";no
+0.4.0;2026-12-31;E07;changed;"One roof per covering and pitch; dormer is a roof of its own";Areas per covering;no
+0.4.0;2026-12-31;E08;changed;Level 200 to 300, with heads and pots;They shape the outline;yes: check
+0.4.0;2026-12-31;E10;changed;Box window and winter window;Heritage review;no
+0.4.0;2026-12-31;E16;changed;"Stored in ""openings"", no element code";IFC class not possible for an element;yes: move to openings
+0.4.0;2026-12-31;E18 E19 E24 E28 E34;changed;Names widened: ornament, stove, church furnishing, inscription, pond. E28 also on the ground;Heritage review;no
+0.4.0;2026-12-31;E35 E36 E38;changed;Avenue, parterre, screens and projectors named;"Heritage review; BIM review";no
+0.4.0;2026-12-31;E39;added;Room;Outline and body were not asked for;yes: outline needed
+0.4.0;2026-12-31;E40;added;Origin and reference points;Position could not be tested;yes: new points needed
+0.4.0;2026-12-31;E02.1 E03.1;changed;NOTDEFINED allowed;SOLIDWALL was a guess for an unknown build;no
+0.4.0;2026-12-31;E02.2 E03.3;added;Half-timbered or log wall;Heritage review;no
+0.4.0;2026-12-31;E06.2 E06.3;added;"Balcony slab; vault";"CAD review; Heritage review";yes: vaults were E18.1
+0.4.0;2026-12-31;E16.1;withdrawn;"Opening without leaf. Replacement: block ""openings""";Not a building part;yes: move to openings
+0.4.0;2026-12-31;E18.1;changed;Without masonry vault and stucco;Now E06.3 and E18.2;yes: new codes
+0.4.0;2026-12-31;E18.2 E19.3;added;Stucco and mouldings on ceiling and inner wall;Heritage review;no
+0.4.0;2026-12-31;E24.2;changed;Object type FIREPLACE, TILEDSTOVE or STOVE;Heritage review;no
+0.4.0;2026-12-31;E24.3 E28.3;added;"Church furnishing; inscription, clock, bell";Heritage review;no
+0.4.0;2026-12-31;E25.2;changed;eBKP-H J01.01 to J03.01;Textiles have their own number;no
+0.4.0;2026-12-31;E28.1;changed;"Also paintings and works on the ground; object types by kind";Heritage review;yes: ARTWORK is no longer an object type of E28.1
+0.4.0;2026-12-31;E34.1 E36.1;changed;"Pond, canal; parterre";Heritage review;no
+0.4.0;2026-12-31;E40.1 E40.2;added;Origin and reference point;Survey review;no
+0.4.0;2026-12-31;A01;changed;Key projectNamespace to projectId;"projectNamespace is a UUID; the exporter already used projectId";no
+0.4.0;2026-12-31;A02 A13 A14 A15 A25 A27 A46 A51 A73 A77;changed;Format given as a pattern;Can be checked;yes: free text in A46 fails
+0.4.0;2026-12-31;A05;changed;"One date; a range only when the date is uncertain";A range shows a building that never existed;no
+0.4.0;2026-12-31;A06 A07;changed;"EPSG code only, projected national system; LN02 for Swiss sites";Survey review;no
+0.4.0;2026-12-31;A08 A09 A10 A11;changed;"Left out when A06 = local; A10 is the finished ground floor";A site without a known position could never pass;no
+0.4.0;2026-12-31;A11;changed;"Name ""Rotation of model x""; example with the right sign";The old name read like a compass bearing;no
+0.4.0;2026-12-31;A12 A26 A75;changed;As in the source, not translated;Heritage review;no
+0.4.0;2026-12-31;A13 A25 A39 A40;changed;"SIT and site reserved for everything outside the buildings; several buildings: <part>-<storey>";BIM review;no
+0.4.0;2026-12-31;A14 A16 A17 A18 A41 A79 A81;changed;If unknown: omit and list;"Must and ""leave out"" contradicted each other";no
+0.4.0;2026-12-31;A20 A21 A52;changed;Period format with ca., before, after;Heritage review;no
+0.4.0;2026-12-31;A22;changed;"Name ""Listed""; says nothing about protection";Heritage review;no
+0.4.0;2026-12-31;A23 A24;withdrawn;Replacement: A104;One field cannot hold several lists;yes: move the text to A104
+0.4.0;2026-12-31;A28;changed;"Name ""Floor level""";"""Storey height"" means floor to floor; now Q24";no
+0.4.0;2026-12-31;A30 A35 A38 A57;changed;Wording and format;"BIM review; Heritage review";no
+0.4.0;2026-12-31;A31 A32 A33 A43;changed;Follow from element code and method;The modeller enters one value;no
+0.4.0;2026-12-31;A34;changed;One row for all classification systems;BIM review;no
+0.4.0;2026-12-31;A37;changed;Sizes in mm, box windows named;"CAD review; Heritage review";no
+0.4.0;2026-12-31;A45;changed;"Position and size only; fits method and tolerance";"A guessed window could be ""high""";yes: many values fall
+0.4.0;2026-12-31;A47 A48;changed;Measured from the reference points of the model;Survey review;no
+0.4.0;2026-12-31;A49;changed;Key keeps its name;BIM review;no
+0.4.0;2026-12-31;A50;withdrawn;Replacement: A103;Repeated A05;yes: enter the date of the source
+0.4.0;2026-12-31;A52 A54 A55 A56;changed;"Not for terrain, plants and neighbours; heritage source, scale and date needed; also for Cost";Heritage review;no
+0.4.0;2026-12-31;A53;changed;"Only for Cost and renovation; one row";Said EXISTING everywhere;no
+0.4.0;2026-12-31;A58 A59 A60 A61;changed;"Measuring rule; slab without finish; A59 only walls; A60 also beams";CAD review;yes: check slabs
+0.4.0;2026-12-31;A62 A63;changed;Also skylights and garden gates;Were skipped without a message;yes
+0.4.0;2026-12-31;A64 A65 A66 A67 A68;changed;"Applies by element code; A65 NOTDEFINED counts as listed";"BIM review; CAD review";no
+0.4.0;2026-12-31;A69 A83;changed;Must for Cost and Life cycle;CAD review;no
+0.4.0;2026-12-31;A70 A71 A72;changed;Crown and species only for trees;Hedges failed;no
+0.4.0;2026-12-31;A74 A76 A78;changed;"n/a without a number; void marked; not public: no number";BIM review;no
+0.4.0;2026-12-31;A77 A82 A83 A84;changed;"Owner decides on publication (not A84); A82 is the federal room table; A83 only the code";"Heritage review; BIM review";yes: A83 without the name
+0.4.0;2026-12-31;A79 A81;changed;"Rooms of kind room only; A81 only flat ceilings";Voids and outdoor areas failed;no
+0.4.0;2026-12-31;A03 A04 A10 A19 A29 A36 A44 A80;changed;"Same content in the new columns; A19 owner decides on publication";Decisions on the reviews;no
+0.4.0;2026-12-31;A85 A86;added;Building of the storey, storey of the room;BIM review;no
+0.4.0;2026-12-31;A87 A88 A89;added;Version, uses, release date;BIM review;yes: new
+0.4.0;2026-12-31;A90;added;Licence and publisher;"BIM review; Heritage review";yes: new
+0.4.0;2026-12-31;A91 A92 A93;added;Object type, wall of the opening, removed ids;"BIM review; CAD review";yes: new
+0.4.0;2026-12-31;A94 A95 A96 A97 A98 A99 A100 A101;added;Position accuracy and source, reference points;Survey review;yes: without points no map position in the IFC
+0.4.0;2026-12-31;A102 A103;added;Assumed aspects, evidence date;Heritage review;yes: new
+0.4.0;2026-12-31;A104 A105 A106 A107 A108 A109 A110 A111 A112 A113;added;Entries, protection, fabric, sources, artworks, history, architect, names;Heritage review;yes: A109 for artworks
+0.4.0;2026-12-31;A114 A115 A116 A117 A118 A119 A120;added;Room outline, basis of thickness, ceiling, stair width, roof covering;CAD review;yes: A114, A118, A119
+0.4.0;2026-12-31;A121 A122 A123 A124 A125;added;Material category, build-up, data set, pollutant report;CAD review;no
+0.4.0;2026-12-31;A126 A127;added;Height of columns and railings, out of A59;One row has one IFC place;no
+0.4.0;2026-12-31;A128 A129 A130 A131 A132 A133 A134 A135 A136 A137 A138 A139 A140 A141 A142;added;Values the script derives from another row;"One row has one IFC place; true north and site position are new";no
+0.4.0;2026-12-31;A143 A144;added;Sides of the outline, tolerance of the thickness;Second value of A114 and A115;yes: A143
+0.4.0;2026-12-31;A145 A146 A147 A148;added;"Other names and protected part of rooms; significance of building and room";Second place of A112, A113, A54;no
+0.4.0;2026-12-31;A149 A150 A151 A152 A153;added;Values not known, for element, building, storey, room and type;Must, but not known, has to be visible;no
+0.4.0;2026-12-31;Q01 Q02 Q03 Q04 Q05 Q06 Q07 Q08 Q09 Q10 Q11 Q12 Q13 Q14 Q15 Q16 Q17 Q18 Q19 Q20 Q21 Q22 Q23 Q24 Q25 Q26 Q27 Q28 Q29 Q30 Q31 Q32;added;Quantities;CAD review;no
+0.4.0;2026-12-31;Q09 Q23;changed;No letter under Cost and Life cycle;"Same letter as Base; extra uses hold only stricter ones";no
+0.4.0;2026-12-31;Q12;changed;Only beams and timber;Height of a column (A126) has the same IFC place;no
+0.4.0;2026-12-31;R01 R02 R03 R04 R05 R06 R07 R08 R09 R10 R11 R12 R13 R14 R15 R16 R17 R18 R19 R20 R21 R22 R23 R24 R25 R26 R27 R28 R29 R30;added;Rules, out of Acceptance and Deliverables;BIM review;no
+0.4.0;2026-12-31;R31 R32 R33 R34 R35 R36 R37 R38 R39 R40 R41 R42 R43 R44 R45 R46 R47 R48 R49 R50 R51 R52 R53 R54 R55 R56 R57 R58 R59 R60 R61 R62 R63 R64 R65 R66 R67 R68 R69 R70 R71 R72 R73 R74 R75 R76 R77 R78 R79 R80 R81;added;Position, storeys, rooms, geometry, quantities, history;"Survey review; CAD review; Heritage review";no
+0.4.0;2026-12-31;A41 A137;changed;Also for windows and skylights;Window area per room (A84) follows from it;yes: list as not known until the next version
+0.4.0;2026-12-31;A40;changed;Storey of slab, vault and ceiling;Decisions on the reviews;no
+0.4.0;2026-12-31;A84;changed;Which windows count;Comparison with guides of owners;no
+0.4.0;2026-12-31;A156;added;Basis of the date;Comparison with heritage documents;no
+0.4.0;2026-12-31;A04;changed;"Rule and example no longer say ""reconstruction"", but ""3D model of the existing building""";"Most parts still stand; they are not reconstructed";yes: status notice
+0.4.0;2026-12-31;A154 A155;added;Reveal depth, window construction;Comparison with method guides;no
+0.4.0;2026-12-31;sheet Attributes;changed;"Machine texts (Key, Applies check, Format check) stand beside the IFC columns. Rows the script derives stand at the end, group Derived, folded; the lists of values not known stand before them";Easier to read;no
+0.4.0;2026-12-31;Area kind: HNF 1.3, HNF 2.5, HNF 4.5;added;Break rooms, desks, shops;Comparison with guides of owners;no
+0.4.0;2026-12-31;Method: From the earlier model;withdrawn;Replacement: the method the value really has;Not evidence;yes
+0.4.0;2026-12-31;Method: Described in a text or by the owner;added;New method;Heritage review;no
+0.4.0;2026-12-31;Area kind: ZF 9.1;withdrawn;Replacement: VF 9.1;Letting category of the owner;yes
+0.4.0;2026-12-31;Area kind: FF 8.1 to FF 8.9;added;Plant rooms of the building;BIM review;no
+0.4.0;2026-12-31;Area kind: NNF 7.6, VF 9.1;changed;"Free-standing plant; corridors are part of VF 9.1";BIM review;no
+0.4.0;2026-12-31;Opening direction;added;Six more values;BIM review;no
+0.4.0;2026-12-31;Inside or outside: interior, exterior, boundary, unknown;changed;One row per value;BIM review;no
+0.4.0;2026-12-31;Confidence: high, medium, low;changed;Limit under Implies;BIM review;no
+0.4.0;2026-12-31;"Missing value; Requirement";withdrawn;Moved to Start;Not values of an attribute;no
+0.4.0;2026-12-31;Method: Placeholder;changed;"Needs ""shape"" in Assumed aspects";Heritage review;no
+0.4.0;2026-12-31;Accuracy class, Artwork rights, Assumed aspect, Basis, Build-up basis, Building event, Ceiling shape, Classification system, Date basis, Fabric, Heritage level, Legal protection, Map direction, Material category, Outline side, Period format, Point role, Protected part, Roof covering, Thickness basis, Use, Window construction;added;New lists;Decisions on the reviews;no
+0.4.0;2026-12-31;A42, A138;changed;"New name ""Internal / external"" with a definition and examples; A138 is the yes / no value for the IFC";Owner's note: walls, windows and doors must say it, and it was hard to find;no
+0.4.0;2026-12-31;R82;added;Internal / external against the element code;Can be tested by script;no
+0.4.0;2026-12-31;R19;changed;Loose furniture is no longer counted;"In a historic house most pieces of furniture exist once; a trial with a furnished house showed it";no
+0.4.0;2026-12-31;Q03, Q05, Q06, Q07;changed;Holes under 0.01 m² are ignored;"Gaps between triangles and holes for pipes are no openings; one of them stopped the whole value";no
+0.4.0;2026-12-31;A114;changed;A room with only the highest clear height gets a body too;Rooms under a slope had no body in the IFC;no
+0.4.0;2026-12-31;A109;changed;Only for works of art (E28.1, E28.2);An inscription, a clock or a bell has no question of rights;no
+0.4.0;2026-12-31;A46;changed;"""none"" is allowed with the method Inferred or Placeholder, with no other";An assumption without a source must be able to say so;no
+0.4.0;2026-12-31;A157, R83;added;"Written reasons have one place; the checks list such findings as accepted, never as passed";Reasons were spread over notes, and the same warning came back each time;no
+0.4.0;2026-12-31;R10, R19, R21, R45, R51, R81;changed;The written reason stands in A157;One place for reasons;no
+0.4.0;2026-12-31;R54;changed;Area of a wall measured half-way between its sides;Short thick walls with mitred corners gave a warning without cause;no
+0.4.0;2026-12-31;R82;changed;"Tests base slab, footing, facade ornament, wall lining, sanitary fixture, radiator and all codes of the site; no longer the window shutter";"Codes were missing without a reason; historic shutters are often inside";no
+0.4.0;2026-12-31;R38;changed;A point may lie on a corner stone, plinth or quoin (E14);Often the only corner that can be measured on site;no
+0.4.0;2026-12-31;A158;added;Material id: the row of the shared material library tools/materials/materials.csv;The same stone, glass or metal looked different from house to house;no
+0.4.0;2026-12-31;A57, A121;changed;Name the material library as the source of look and category;One place for both;no
+0.4.0;2026-12-31;R84, R85;added;Material ids and the materials of the web model against the library;Can be tested by script;no
+0.4.0;2026-12-31;Q07, Q16;changed;0 is allowed in the IFC file;A wall or door without glass made the IFC invalid;no
+0.4.0;2026-12-31;A162, A163;added;What the survey shows at a reference point, and the scale of the map;Coarse maps draw the eaves and are less accurate than 0.30 m;no
+0.4.0;2026-12-31;R35, R38;changed;"Own limit for maps of 1:5000 or coarser; the point is tested against the part the survey shows";A right position failed because the map shows the eaves;no
+0.4.0;2026-12-31;E29, E34, E35, R23;changed;Size of the square, water, branches over paths, natural shape;"""No branch in paths"" forbade every avenue";no
+0.4.0;2026-12-31;A121;changed;Imitation counts as what it is made of;Painted marble was read as stone;no
+0.4.0;2026-12-31;R86, R87, R88, R89;added;Trees, wood, ground and neighbours;Review by a surveyor: the surroundings had no test;no
+0.4.0;2026-12-31;R90, R91;added;"Doors that close the way in Walk; floor patterns against the photo";"R22 found closed doors only by walking; no rule covered floor patterns";no
+0.4.0;2026-12-31;A12, A26, A75;changed;Names of buildings, storeys and rooms are in English;Decision of the owner: one language in the whole model. Before, names stayed in the language of the source;yes
+0.4.0;2026-12-31;A159, A160, A161;added;Original name of the building, the storey and the room;The word on the plan is evidence and must not get lost;yes
+0.4.0;2026-12-31;A30, A36, A37;changed;"Fixed pattern: element word first, then from general to special; types begin with the size; parts are separated by commas";In six models 63 % of the types only repeated the name of the family, and lists could not be sorted;yes
+0.4.0;2026-12-31;E01 to E40;changed;Codes: new column Element word;Name, category and element code say the same;yes
+0.4.0;2026-12-31;A35;changed;The id stays when a name changes;Type ids were made from the family name and a running number, so each new name changed them;yes
+0.4.0;2026-12-31;A72;changed;Species in English;One language;yes
+0.4.0;2026-12-31;A83;changed;The IFC gets the English meaning beside the code;One language;no
+0.4.0;2026-12-31;A112, A145;changed;Difference to the original name;Two fields, two meanings;no
+0.4.0;2026-12-31;R16;changed;A room that is not public has no original name;The original name would say what the room is used for;no
+0.4.0;2026-12-31;R73;changed;"Names no longer follow the source; the original name does";Follows A159 to A161;no
+0.4.0;2026-12-31;R92, R93, R94, R95, R98;added;Checks for names;Can be tested by script;yes
+0.4.0;2026-12-31;R96;added;English names, read by a second person;A script finds only some foreign words;yes
+0.4.0;2026-12-31;R97;added;Size in the type name against the fields in metres;In one model about 140 elements were 1000 times too small, because a value in metres was divided once more;no
+0.4.0;2026-12-31;A164, A165;added;What a room shows inside, and the public source that allows it;"New rule of the owner: what is public may be shown; security never";yes
+0.4.0;2026-12-31;A75, A78, A161, R16;changed;Name and contents of a closed room are allowed with a public source;The same rule;yes
+0.4.0;2026-12-31;E17, E39;changed;"Every room is modelled and has a floor; an unknown outline is estimated";A missing room is a hole through which visitors fall;yes
+0.4.0;2026-12-31;E19, E24, E25, E26;changed;"""Visitor rooms"" becomes ""Rooms with contents""";Follows A164;no
+0.4.0;2026-12-31;R22;changed;"For every room; what a script can test moved to R99 and R100";R22 covered visitor rooms only;no
+0.4.0;2026-12-31;R99, R100;added;Floor under every room, and a way to it on foot;Visitors fell through missing floors or could not enter rooms;yes
+0.4.0;2026-12-31;A157, R83;changed;A reason is also possible for an error whose limit names A157;A lift shaft or a loft with a hatch cannot be reached on foot;no
+0.4.0;2026-12-31;R27;changed;List of what is never shown, as in the guide, section 16;Information security has its own chapter;no
+0.4.0;2026-12-31;R103, R104;added;"Word list in four languages; public source looked up in the source list";Can be tested by script;no
+0.4.0;2026-12-31;R101, R102;added;"Mouldings across doors and windows; corner posts of railings";Both mistakes were found in a published model;no
+0.4.0;2026-12-31;R105;added;Estimated rooms are marked as such;An estimate must not look like a fact;no
+0.4.0;2026-12-31;A25, A29, A73;changed;New models: one storey code in all ids (u1, 00, 01) instead of eg, og1;"Two codes for one storey were confusing; the letters were German";no
+0.4.0;2026-12-31;R106;added;Walls and columns are split at every storey;Clear base level, loose walls were seen in two models;yes
+0.4.0;2026-12-31;A75, R16, R100;changed;A closed room is always called Not public. The reason for a closed room that cannot be reached is not published;A second name would show which rooms nobody has documented;yes
+0.4.0;2026-12-31;A41;changed;Lamps and other parts in the grounds need no room;A street lamp stands in no room;no
+0.4.0;2026-12-31;R27;changed;Rooms for power, fuel, communication and building control, cells and structural weaknesses named;Found missing in the comparison with other owners;no
+0.4.0;2027-01-01;R20;changed;Eight corners are the aim and no longer a must: warning instead of error;Three measured points are the minimum (R40);no
+0.4.0;2027-01-01;R92, R93, R94, R98;changed;Names: error instead of warning, a reason in A157 is allowed;All six models follow the rules now;no

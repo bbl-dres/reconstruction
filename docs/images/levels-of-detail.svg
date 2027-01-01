@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 408" role="img" aria-labelledby="t d">
+<title id="t">The same window at four levels of detail</title>
+<desc id="d">The same window four times, from the front and cut from above. Level 100: a plain panel in the right place and size. Level 200: hood, surround, frame and two sashes as simple shapes. Level 300: exact outline with segmental head, sill and glazing bars. Level 350: in addition the fine profiles of surround, hood and sashes.</desc>
+<defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
+.a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
+path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
+.glass{fill:#c9dfea}.glass2{fill:#aecbd9}.wood{fill:#e3c08f}.wood1{fill:#d3a871}.wood2{fill:#b98a52}.roof{fill:#c98a70}.roof2{fill:#ad6b52}.grey{fill:#eceeef}.grey1{fill:#dcdfe1}.grey2{fill:#c4c9cc}
+.ground{fill:#dde6d5}.floor{fill:#f4e6cb}.white{fill:#fff}.pale{fill:#dfeaf0}.band{fill:#dfeaf0;stroke:none}.hid{stroke-dasharray:6 4;stroke:#5b666d}.axis{stroke:#1c5a78;stroke-width:1;stroke-dasharray:12 3 2 3}
+.dim{stroke:#1c5a78;stroke-width:1}.arrow{stroke:#1c5a78;stroke-width:2}.tip{fill:#1c5a78;stroke:none}.man{fill:#dfeaf0;stroke:#1c5a78;stroke-width:2}.lead{stroke:#4a545b;stroke-width:1}.dot{fill:#4a545b;stroke:none}
+.ok{fill:#1b6e34;stroke:none}.no{fill:#b3261e;stroke:none}.sign{stroke:#fff;stroke-width:2.2;stroke-linecap:round}.ring{stroke:#b3261e;stroke-width:2.6}.rule{stroke:#cfd5d9;stroke-width:1}.rail{stroke-width:15}.rail2{stroke:#e3c08f;stroke-width:12.6}</style><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:#e6ddcd;stroke:none"/><path d="M0 0V7" style="stroke:#6d6353;stroke-width:1.6"/></pattern></defs>
+<rect width="960" height="408" rx="8" style="fill:#fff;stroke:none"/>
+<text x="16" y="40" class="big">100</text>
+<text x="16" y="374">Plain body: right</text>
+<text x="16" y="394">position and size</text>
+<path class="front" d="M23.9 283.7L166.5 283.7L166.5 72.9L23.9 72.9Z"/>
+<path class="glass" d="M58 262L132.4 262L132.4 107L58 107Z"/>
+<path class="cut" d="M23.9 342L23.9 304.8L58 304.8L58 342Z"/>
+<path class="cut" d="M166.5 342L166.5 304.8L132.4 304.8L132.4 342Z"/>
+<path class="glass" d="M58 329.6L132.4 329.6L132.4 323.4L58 323.4Z"/>
+<text x="254" y="40" class="big">200</text>
+<text x="254" y="374">Recognisable shape,</text>
+<text x="254" y="394">main dimensions</text>
+<path class="front" d="M261.9 283.7L404.5 283.7L404.5 72.9L261.9 72.9Z"/>
+<path class="side" d="M286.7 269.4L379.7 269.4L379.7 97.7L286.7 97.7Z"/>
+<path class="white" d="M296 262L370.4 262L370.4 107L296 107Z"/>
+<path class="glass" d="M303.4 254.6L330.1 254.6L330.1 114.4L303.4 114.4Z"/>
+<path class="glass" d="M336.3 254.6L363 254.6L363 114.4L336.3 114.4Z"/>
+<path class="side" d="M278.6 90.9L387.8 90.9L387.8 81L278.6 81Z"/>
+<path class="cut" d="M261.9 342L261.9 304.8L296 304.8L296 342Z"/>
+<path class="side" d="M286.7 346.3L296 346.3L296 342L286.7 342Z"/>
+<path class="cut" d="M404.5 342L404.5 304.8L370.4 304.8L370.4 342Z"/>
+<path class="side" d="M379.7 346.3L370.4 346.3L370.4 342L379.7 342Z"/>
+<path class="white" d="M296 329.6L370.4 329.6L370.4 322.2L296 322.2Z"/>
+<path class="glass" d="M303.4 327.1L330.1 327.1L330.1 324.6L303.4 324.6Z"/>
+<path class="glass" d="M336.3 327.1L363 327.1L363 324.6L336.3 324.6Z"/>
+<text x="492" y="40" class="big">300</text>
+<text x="492" y="374">Exact outline, openings,</text>
+<text x="492" y="394">visible profiles</text>
+<path class="front" d="M499.9 283.7L642.5 283.7L642.5 72.9L499.9 72.9Z"/>
+<path class="side" d="M520.4 92.1L622 92.1L622 86.5L520.4 86.5Z"/>
+<path class="side" d="M516.6 86.5L625.8 86.5L625.8 81L516.6 81Z"/>
+<path class="side" d="M524.3 262.0V108.5A104.0 104.0 0 0 1 618.1 108.5V262.0Z"/>
+<path class="white" d="M534.0 262.0V118.2A67.6 67.6 0 0 1 608.4 118.2V262.0Z"/>
+<path class="glass" d="M541.4 254.2L567.5 254.2L567.5 125.6L541.4 125.6Z"/>
+<path class="" d="M541.4 209.3L567.5 209.3"/>
+<path class="" d="M541.4 165.9L567.5 165.9"/>
+<path class="glass" d="M574.9 254.2L601 254.2L601 125.6L574.9 125.6Z"/>
+<path class="" d="M574.9 209.3L601 209.3"/>
+<path class="" d="M574.9 165.9L601 165.9"/>
+<path class="" d="M571.2 262L571.2 107"/>
+<path class="side" d="M518.5 269.8L623.9 269.8L623.9 262L518.5 262Z"/>
+<path class="cut" d="M499.9 342L499.9 304.8L534 304.8L534 323.4L529 323.4L529 342Z"/>
+<path class="side" d="M524.3 347.6L534 347.6L534 329.6L524.3 329.6Z"/>
+<path class="cut" d="M642.5 342L642.5 304.8L608.4 304.8L608.4 323.4L613.4 323.4L613.4 342Z"/>
+<path class="side" d="M618.1 347.6L608.4 347.6L608.4 329.6L618.1 329.6Z"/>
+<path class="white" d="M534 329.6L608.4 329.6L608.4 322.2L534 322.2Z"/>
+<path class="glass" d="M541.4 327.1L568.1 327.1L568.1 324.6L541.4 324.6Z"/>
+<path class="glass" d="M574.3 327.1L601 327.1L601 324.6L574.3 324.6Z"/>
+<text x="730" y="40" class="big">350</text>
+<text x="730" y="374">300 plus fine profiles</text>
+<path class="front" d="M737.9 283.7L880.5 283.7L880.5 72.9L737.9 72.9Z"/>
+<path class="side" d="M758.4 92.1L860 92.1L860 86.5L758.4 86.5Z"/>
+<path class="side" d="M754.6 86.5L863.8 86.5L863.8 81L754.6 81Z"/>
+<path class="" d="M758.4 89.3L860 89.3"/>
+<path class="" d="M754.6 84.7L863.8 84.7"/>
+<path class="" d="M754.6 82.8L863.8 82.8"/>
+<path class="side" d="M762.3 262.0V108.5A104.0 104.0 0 0 1 856.1 108.5V262.0Z"/>
+<path class="white" d="M772.0 262.0V118.2A67.6 67.6 0 0 1 846.4 118.2V262.0Z"/>
+<path class="glass" d="M779.4 254.2L805.5 254.2L805.5 125.6L779.4 125.6Z"/>
+<path class="" d="M779.4 209.3L805.5 209.3"/>
+<path class="" d="M779.4 165.9L805.5 165.9"/>
+<path class="glass" d="M812.9 254.2L839 254.2L839 125.6L812.9 125.6Z"/>
+<path class="" d="M812.9 209.3L839 209.3"/>
+<path class="" d="M812.9 165.9L839 165.9"/>
+<path class="" d="M809.2 262L809.2 107"/>
+<path class="side" d="M756.5 269.8L861.9 269.8L861.9 262L756.5 262Z"/>
+<path class="" d="M765.2 262.0V111.3A92.4 92.4 0 0 1 853.2 111.3V262.0Z"/>
+<path class="" d="M768.9 262.0V115.1A78.3 78.3 0 0 1 849.5 115.1V262.0Z"/>
+<path class="" d="M782.2 251.8L803.3 251.8L803.3 211.8L782.2 211.8Z"/>
+<path class="" d="M782.2 206.8L803.3 206.8L803.3 168.4L782.2 168.4Z"/>
+<path class="" d="M782.2 163.4L803.3 163.4L803.3 128.1L782.2 128.1Z"/>
+<path class="" d="M815.1 251.8L836.2 251.8L836.2 211.8L815.1 211.8Z"/>
+<path class="" d="M815.1 206.8L836.2 206.8L836.2 168.4L815.1 168.4Z"/>
+<path class="" d="M815.1 163.4L836.2 163.4L836.2 128.1L815.1 128.1Z"/>
+<path class="" d="M756.5 265.7L861.9 265.7"/>
+<circle class="dot" cx="809.2" cy="193.8" r="2.2"/>
+<path class="cut" d="M737.9 342L737.9 304.8L772 304.8L772 323.4L767 323.4L767 342Z"/>
+<path class="side" d="M762.3 347.6L772 347.6L772 329.6L762.3 329.6Z"/>
+<path class="side" d="M764.6 350.7L768.9 350.7L768.9 347.6L764.6 347.6Z"/>
+<path class="" d="M762.3 343.9L772 343.9"/>
+<path class="cut" d="M880.5 342L880.5 304.8L846.4 304.8L846.4 323.4L851.4 323.4L851.4 342Z"/>
+<path class="side" d="M856.1 347.6L846.4 347.6L846.4 329.6L856.1 329.6Z"/>
+<path class="side" d="M853.8 350.7L849.5 350.7L849.5 347.6L853.8 347.6Z"/>
+<path class="" d="M856.1 343.9L846.4 343.9"/>
+<path class="white" d="M772 329.6L846.4 329.6L846.4 322.2L772 322.2Z"/>
+<path class="glass" d="M779.4 327.1L806.1 327.1L806.1 324.6L779.4 324.6Z"/>
+<path class="glass" d="M812.3 327.1L839 327.1L839 324.6L812.3 324.6Z"/>
+</svg>

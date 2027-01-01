@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 362" role="img" aria-labelledby="t d">
+<title id="t">Walking through the model</title>
+<desc id="d">Section through a house. The visitor is 0.56 m wide and 1.93 m high, sees from 1.65 m and climbs steps of up to 0.32 m. A door leaf with the role decoration lets visitors walk through, a leaf with the role door stops them. Right: a floor under the whole room. Wrong: a room without a floor, the visitor falls.</desc>
+<defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
+.a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
+path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
+.glass{fill:#c9dfea}.glass2{fill:#aecbd9}.wood{fill:#e3c08f}.wood1{fill:#d3a871}.wood2{fill:#b98a52}.roof{fill:#c98a70}.roof2{fill:#ad6b52}.grey{fill:#eceeef}.grey1{fill:#dcdfe1}.grey2{fill:#c4c9cc}
+.ground{fill:#dde6d5}.floor{fill:#f4e6cb}.white{fill:#fff}.pale{fill:#dfeaf0}.band{fill:#dfeaf0;stroke:none}.hid{stroke-dasharray:6 4;stroke:#5b666d}.axis{stroke:#1c5a78;stroke-width:1;stroke-dasharray:12 3 2 3}
+.dim{stroke:#1c5a78;stroke-width:1}.arrow{stroke:#1c5a78;stroke-width:2}.tip{fill:#1c5a78;stroke:none}.man{fill:#dfeaf0;stroke:#1c5a78;stroke-width:2}.lead{stroke:#4a545b;stroke-width:1}.dot{fill:#4a545b;stroke:none}
+.ok{fill:#1b6e34;stroke:none}.no{fill:#b3261e;stroke:none}.sign{stroke:#fff;stroke-width:2.2;stroke-linecap:round}.ring{stroke:#b3261e;stroke-width:2.6}.rule{stroke:#cfd5d9;stroke-width:1}.rail{stroke-width:15}.rail2{stroke:#e3c08f;stroke-width:12.6}</style><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:#e6ddcd;stroke:none"/><path d="M0 0V7" style="stroke:#6d6353;stroke-width:1.6"/></pattern></defs>
+<rect width="960" height="362" rx="8" style="fill:#fff;stroke:none"/>
+<path class="ground" d="M16 277.2L159 277.2L159 266.8L16 266.8Z"/>
+<path class="cut" d="M128.8 266.8L128.8 249.2L159 249.2L159 231.6L189.2 231.6L189.2 214L709 214L709 230.5L214 230.5L214 277.2L128.8 277.2Z"/>
+<path class="cut" d="M189.2 54.5L942.8 54.5L942.8 38L189.2 38Z"/>
+<path class="cut" d="M923.5 302L942.8 302L942.8 54.5L923.5 54.5Z"/>
+<path class="cut" d="M189.2 95.8L208.5 95.8L208.5 54.5L189.2 54.5Z"/>
+<path class="cut" d="M439.5 95.8L450.5 95.8L450.5 54.5L439.5 54.5Z"/>
+<path class="cut" d="M698 95.8L709 95.8L709 54.5L698 54.5Z"/>
+<path class="wood" d="M196.4 214L201.9 214L201.9 95.8L196.4 95.8Z"/>
+<path class="wood2" d="M442.2 214L447.8 214L447.8 95.8L442.2 95.8Z"/>
+<path class="glass" d="M533 164.5L599 164.5L599 87.5L533 87.5Z"/>
+<path class="" d="M566 164.5L566 87.5"/>
+<path class="wood1" d="M489 214L493.4 214L493.4 161.8L489 161.8Z"/>
+<path class="wood1" d="M493.4 192L516.5 192L516.5 188.2L493.4 188.2Z"/>
+<path class="wood1" d="M512.1 214L516.5 214L516.5 192L512.1 192Z"/>
+<rect class="man" x="308.6" y="107.9" width="30.8" height="106.1" rx="15.4"/>
+<circle class="tip" cx="324.0" cy="123.2" r="3.5"/>
+<path class="dim" d="M293.8 214L293.8 107.9"/>
+<path class="arrow" d="M289.8 218L297.8 210"/>
+<path class="arrow" d="M289.8 111.9L297.8 103.9"/>
+<text x="285.8" y="165.9" class="a e">1.93 m</text>
+<path class="dim" d="M308.6 95.8L339.4 95.8"/>
+<path class="arrow" d="M304.6 99.8L312.6 91.8"/>
+<path class="arrow" d="M335.4 99.8L343.4 91.8"/>
+<text x="324" y="86.75" class="a m">0.56 m</text>
+<path class="dim" d="M324 123.2L348.8 123.2"/>
+<text x="352.6" y="128.2" class="a">eye 1.65 m</text>
+<path class="dim" d="M115 266.8L115 249.2"/>
+<path class="arrow" d="M111 270.8L119 262.8"/>
+<path class="arrow" d="M111 253.2L119 245.2"/>
+<text x="105" y="263" class="a e">0.32 m</text>
+<path class="arrow" d="M159 181L247 181"/>
+<path class="tip" d="M258 181L247 186L247 176Z"/>
+<path class="arrow" d="M362.5 181L426.3 181"/>
+<path class="tip" d="M437.3 181L426.3 186L426.3 176Z"/>
+<rect class="man" x="627.6" y="107.9" width="30.8" height="106.1" rx="15.4"/>
+<circle class="tip" cx="643.0" cy="123.2" r="3.5"/>
+<path class="hid" d="M709 230.5L923.5 230.5L923.5 214L709 214Z"/>
+<g transform="rotate(24 808 230)">
+<rect class="man" x="792.6" y="176.6" width="30.8" height="106.2" rx="15.4"/>
+<circle class="tip" cx="808.0" cy="192.0" r="3.5"/>
+</g>
+<path class="ring" d="M874 186.5L874 274.5"/>
+<path class="no" d="M874 291L868 274.5L880.1 274.5Z"/>
+<text x="16" y="324" class="b">Steps</text>
+<text x="16" y="345">up to 0.32 m each</text>
+<text x="166" y="324" class="b">Leaf with role decoration</text>
+<text x="166" y="345">visitors walk through</text>
+<text x="376" y="324" class="b">Leaf with role door</text>
+<text x="376" y="345">solid, visitors stop</text>
+<circle class="ok" cx="549.0" cy="319.0" r="9"/>
+<path class="sign" d="M545 319L548 322L553 315"/>
+<text x="565" y="324" class="g">Right</text>
+<text x="540" y="345">Floor under the whole room</text>
+<path class="no" d="M752 310L770 310L770 328L752 328Z"/>
+<path class="sign" d="M757 315L765 323"/>
+<path class="sign" d="M765 315L757 323"/>
+<text x="777" y="324" class="r">Wrong</text>
+<text x="752" y="345">No floor: the visitor falls</text>
+</svg>

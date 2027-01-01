@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 378" role="img" aria-labelledby="t d">
+<title id="t">Walls and columns, one piece per storey</title>
+<desc id="d">Section through two storeys, right and wrong. Right: every wall and column is one piece per storey. The exterior wall goes from the finished floor of its storey to the finished floor above; interior walls and columns go from the slab to the underside of the slab above. Wrong: one wall or column runs through all storeys and cuts the slab.</desc>
+<defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
+.a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
+path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
+.glass{fill:#c9dfea}.glass2{fill:#aecbd9}.wood{fill:#e3c08f}.wood1{fill:#d3a871}.wood2{fill:#b98a52}.roof{fill:#c98a70}.roof2{fill:#ad6b52}.grey{fill:#eceeef}.grey1{fill:#dcdfe1}.grey2{fill:#c4c9cc}
+.ground{fill:#dde6d5}.floor{fill:#f4e6cb}.white{fill:#fff}.pale{fill:#dfeaf0}.band{fill:#dfeaf0;stroke:none}.hid{stroke-dasharray:6 4;stroke:#5b666d}.axis{stroke:#1c5a78;stroke-width:1;stroke-dasharray:12 3 2 3}
+.dim{stroke:#1c5a78;stroke-width:1}.arrow{stroke:#1c5a78;stroke-width:2}.tip{fill:#1c5a78;stroke:none}.man{fill:#dfeaf0;stroke:#1c5a78;stroke-width:2}.lead{stroke:#4a545b;stroke-width:1}.dot{fill:#4a545b;stroke:none}
+.ok{fill:#1b6e34;stroke:none}.no{fill:#b3261e;stroke:none}.sign{stroke:#fff;stroke-width:2.2;stroke-linecap:round}.ring{stroke:#b3261e;stroke-width:2.6}.rule{stroke:#cfd5d9;stroke-width:1}.rail{stroke-width:15}.rail2{stroke:#e3c08f;stroke-width:12.6}</style><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:#e6ddcd;stroke:none"/><path d="M0 0V7" style="stroke:#6d6353;stroke-width:1.6"/></pattern></defs>
+<rect width="960" height="378" rx="8" style="fill:#fff;stroke:none"/>
+<circle class="ok" cx="25.0" cy="25.0" r="9"/>
+<path class="sign" d="M21 25L24 28L29 21"/>
+<text x="41" y="30" class="g">Right</text>
+<text x="16" y="51">
+</text>
+<text x="86" y="30">one piece per storey</text>
+<path class="no" d="M640 16L658 16L658 34L640 34Z"/>
+<path class="sign" d="M645 21L653 29"/>
+<path class="sign" d="M653 21L645 29"/>
+<text x="665" y="30" class="r">Wrong</text>
+<text x="640" y="51">
+</text>
+<text x="722" y="30">one piece through all storeys</text>
+<path class="ground" d="M23.2 328.4L166 328.4L166 353.6L23.2 353.6Z"/>
+<path class="cut" d="M187 337.6L539.8 337.6L539.8 325L187 325Z"/>
+<path class="wood1" d="M187 325L539.8 325L539.8 320L187 320Z"/>
+<path class="cut" d="M187 203.2L539.8 203.2L539.8 190.6L187 190.6Z"/>
+<path class="wood1" d="M187 190.6L539.8 190.6L539.8 185.6L187 185.6Z"/>
+<path class="cut" d="M187 68.8L539.8 68.8L539.8 56.2L187 56.2Z"/>
+<path class="cut" d="M166 341L187 341L187 185.6L166 185.6Z"/>
+<path class="cut" d="M166 185.6L187 185.6L187 51.2L166 51.2Z"/>
+<path class="cut" d="M262.6 325L273.1 325L273.1 203.2L262.6 203.2Z"/>
+<path class="cut" d="M262.6 190.6L273.1 190.6L273.1 68.8L262.6 68.8Z"/>
+<path class="cut" d="M451.6 325L468.4 325L468.4 203.2L451.6 203.2Z"/>
+<path class="cut" d="M451.6 190.6L468.4 190.6L468.4 68.8L451.6 68.8Z"/>
+<path class="axis" d="M23.2 320L552.4 320"/>
+<text x="556.6" y="324.2" class="a">level 00</text>
+<path class="axis" d="M23.2 185.6L552.4 185.6"/>
+<text x="556.6" y="189.8" class="a">level 01</text>
+<path class="dim" d="M147.1 320L147.1 185.6"/>
+<path class="arrow" d="M143.1 324L151.1 316"/>
+<path class="arrow" d="M143.1 189.6L151.1 181.6"/>
+<text x="137.1" y="240.8" class="a e">exterior wall:</text>
+<text x="137.1" y="260.8" class="a e">from floor</text>
+<text x="137.1" y="280.8" class="a e">to floor</text>
+<path class="dim" d="M289.9 325L289.9 203.2"/>
+<path class="arrow" d="M285.9 329L293.9 321"/>
+<path class="arrow" d="M285.9 207.2L293.9 199.2"/>
+<text x="299.9" y="252.1" class="a">interior wall:</text>
+<text x="299.9" y="272.1" class="a">from slab to</text>
+<text x="299.9" y="292.1" class="a">underside of slab</text>
+<path class="dim" d="M485.2 325L485.2 203.2"/>
+<path class="arrow" d="M481.2 329L489.2 321"/>
+<path class="arrow" d="M481.2 207.2L489.2 199.2"/>
+<text x="493.2" y="262.1" class="a">column:</text>
+<text x="493.2" y="282.1" class="a">the same</text>
+<path class="rule" d="M622 16L622 366"/>
+<path class="ground" d="M652.2 328.4L690 328.4L690 353.6L652.2 353.6Z"/>
+<path class="cut" d="M711 337.6L937.8 337.6L937.8 325L711 325Z"/>
+<path class="wood1" d="M711 325L937.8 325L937.8 320L711 320Z"/>
+<path class="cut" d="M711 203.2L937.8 203.2L937.8 190.6L711 190.6Z"/>
+<path class="wood1" d="M711 190.6L937.8 190.6L937.8 185.6L711 185.6Z"/>
+<path class="cut" d="M711 68.8L937.8 68.8L937.8 56.2L711 56.2Z"/>
+<path class="cut" d="M690 341L711 341L711 51.2L690 51.2Z"/>
+<path class="cut" d="M774 325L784.5 325L784.5 68.8L774 68.8Z"/>
+<path class="cut" d="M874.8 325L891.6 325L891.6 68.8L874.8 68.8Z"/>
+<circle class="ring" cx="700.5" cy="194.0" r="24"/>
+<circle class="ring" cx="779.0" cy="194.0" r="24"/>
+<circle class="ring" cx="883.2" cy="194.0" r="24"/>
+</svg>

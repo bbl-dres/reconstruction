@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "id": "replace-building-id",
-  "name": "BUILDING-NAME",
-  "place": "Town, Switzerland",
+  "name": "REPLACE-BUILDING-NAME",
+  "place": "REPLACE-TOWN, Switzerland",
   "models": "models/",
   "about": "about.html",
   "links": [
     { "label": "View on GitHub", "href": "https://github.com/bbl-dres/reconstruction" }
   ],
-  "downloads": "https://github.com/bbl-dres/reconstruction/tree/main/reconstructions/replace-building-id/public",
+  "downloads": "https://github.com/bbl-dres/reconstruction/tree/main/reconstructions/REPLACE-BUILDING-ID/public",
   "walkStarts": {
     "entrance": { "label": "Entrance", "position": [0, 1.6, 5], "target": [0, 1.6, 0] }
   },
   "pipeline": {
-    "title": "BUILDING-NAME",
+    "title": "REPLACE-BUILDING-NAME",
     "timeZone": "Europe/Zurich",
-    "ifcName": "BUILDING-NAME",
+    "ifcName": "REPLACE-BUILDING-NAME",
     "profiles": { "building": "profiles/building.json", "surroundings": "profiles/surroundings.json" },
     "levels": [
-      { "id": "ground", "label": "Ground floor", "elevation": 0, "min": -0.5, "max": 3.4 },
-      { "id": "first", "label": "First floor", "elevation": 3.8, "min": 3.4, "max": 7.2 }
+      { "id": "eg", "label": "Ground floor", "elevation": 0, "min": -0.5, "max": 3.4 },
+      { "id": "og1", "label": "First floor", "elevation": 3.8, "min": 3.4, "max": 7.2 }
     ]
   }
 }

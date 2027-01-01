@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 298" role="img" aria-labelledby="t d">
+<title id="t">The six phases of a building</title>
+<desc id="d">Six phases from left to right: set up, evidence, position, model, review, release. The agent works in all of them; below each phase stands what you decide. Model and review repeat until nothing important is open.</desc>
+<defs><style>text{font:15px "Segoe UI",Arial,Helvetica,sans-serif;fill:#1d2226}.h{font-size:18px;font-weight:600}.b{font-weight:600}.q{fill:#4a545b}.big{font-size:30px;font-weight:600}
+.a{fill:#1c5a78;font-weight:600}.g{fill:#1b6e34;font-weight:600}.r{fill:#b3261e;font-weight:600}.m{text-anchor:middle}.e{text-anchor:end}.code{font-family:Consolas,Menlo,monospace}
+path,circle,rect{stroke:#3c464d;stroke-width:1.2;stroke-linejoin:round;fill:none}.cut{fill:url(#cut);stroke:#1d2226;stroke-width:2.4}.top{fill:#fbf8f2}.front{fill:#f1ebdf}.side{fill:#dcd2bf}
+.glass{fill:#c9dfea}.glass2{fill:#aecbd9}.wood{fill:#e3c08f}.wood1{fill:#d3a871}.wood2{fill:#b98a52}.roof{fill:#c98a70}.roof2{fill:#ad6b52}.grey{fill:#eceeef}.grey1{fill:#dcdfe1}.grey2{fill:#c4c9cc}
+.ground{fill:#dde6d5}.floor{fill:#f4e6cb}.white{fill:#fff}.pale{fill:#dfeaf0}.band{fill:#dfeaf0;stroke:none}.hid{stroke-dasharray:6 4;stroke:#5b666d}.axis{stroke:#1c5a78;stroke-width:1;stroke-dasharray:12 3 2 3}
+.dim{stroke:#1c5a78;stroke-width:1}.arrow{stroke:#1c5a78;stroke-width:2}.tip{fill:#1c5a78;stroke:none}.man{fill:#dfeaf0;stroke:#1c5a78;stroke-width:2}.lead{stroke:#4a545b;stroke-width:1}.dot{fill:#4a545b;stroke:none}
+.ok{fill:#1b6e34;stroke:none}.no{fill:#b3261e;stroke:none}.sign{stroke:#fff;stroke-width:2.2;stroke-linecap:round}.ring{stroke:#b3261e;stroke-width:2.6}.rule{stroke:#cfd5d9;stroke-width:1}.rail{stroke-width:15}.rail2{stroke:#e3c08f;stroke-width:12.6}</style><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:#e6ddcd;stroke:none"/><path d="M0 0V7" style="stroke:#6d6353;stroke-width:1.6"/></pattern></defs>
+<rect width="960" height="298" rx="8" style="fill:#fff;stroke:none"/>
+<text x="16" y="30" class="h">The agent works</text>
+<text x="16" y="200" class="h">You decide</text>
+<path class="pale" d="M16 54L150 54L169 104L150 154L16 154L35 104Z"/>
+<text x="43" y="100" class="h">0 Set up</text>
+<text x="43" y="121">folder, scope</text>
+<rect class="white" x="16" y="222" width="136" height="60" rx="4" style="stroke:#1d2226;stroke-width:2"/>
+<text x="84" y="247" class="m">choose building</text>
+<text x="84" y="267" class="m">and uses</text>
+<path class="arrow" d="M128 158L128 210"/>
+<path class="tip" d="M128 221L123 210L133 210Z"/>
+<path class="pale" d="M171 54L305 54L324 104L305 154L171 154L190 104Z"/>
+<text x="198" y="90" class="h">1 Evidence</text>
+<text x="198" y="111">plans, photos,</text>
+<text x="198" y="131">geodata</text>
+<rect class="white" x="171" y="222" width="136" height="60" rx="4" style="stroke:#1d2226;stroke-width:2"/>
+<text x="239" y="247" class="m">hand over files,</text>
+<text x="239" y="267" class="m">answer questions</text>
+<path class="arrow" d="M283 158L283 210"/>
+<path class="tip" d="M283 221L278 210L288 210Z"/>
+<path class="pale" d="M326 54L460 54L479 104L460 154L326 154L345 104Z"/>
+<text x="353" y="90" class="h">2 Position</text>
+<text x="353" y="111">origin, levels,</text>
+<text x="353" y="131">window axes</text>
+<rect class="white" x="326" y="222" width="136" height="60" rx="4" style="stroke:#1d2226;stroke-width:2"/>
+<text x="394" y="247" class="m">look at the</text>
+<text x="394" y="267" class="m">differences</text>
+<path class="arrow" d="M438 158L438 210"/>
+<path class="tip" d="M438 221L433 210L443 210Z"/>
+<path class="pale" d="M481 54L615 54L634 104L615 154L481 154L500 104Z"/>
+<text x="508" y="90" class="h">3 Model</text>
+<text x="508" y="111">package by</text>
+<text x="508" y="131">package</text>
+<rect class="white" x="481" y="222" width="136" height="60" rx="4" style="stroke:#1d2226;stroke-width:2"/>
+<text x="549" y="247" class="m">first look</text>
+<text x="549" y="267" class="m">in the viewer</text>
+<path class="arrow" d="M593 158L593 210"/>
+<path class="tip" d="M593 221L588 210L598 210Z"/>
+<path class="pale" d="M636 54L770 54L789 104L770 154L636 154L655 104Z"/>
+<text x="663" y="90" class="h">4 Review</text>
+<text x="663" y="111">check and</text>
+<text x="663" y="131">correct</text>
+<rect class="white" x="636" y="222" width="136" height="60" rx="4" style="stroke:#1d2226;stroke-width:2"/>
+<text x="704" y="247" class="m">walk through</text>
+<text x="704" y="267" class="m">every floor</text>
+<path class="arrow" d="M748 158L748 210"/>
+<path class="tip" d="M748 221L743 210L753 210Z"/>
+<path class="pale" d="M791 54L925 54L944 104L925 154L791 154L810 104Z"/>
+<text x="818" y="90" class="h">5 Release</text>
+<text x="818" y="111">web, IFC,</text>
+<text x="818" y="131">records</text>
+<rect class="white" x="791" y="222" width="136" height="60" rx="4" style="stroke:#1d2226;stroke-width:2"/>
+<text x="859" y="247" class="m">approve,</text>
+<text x="859" y="267" class="m">or not</text>
+<path class="arrow" d="M903 158L903 210"/>
+<path class="tip" d="M903 221L898 210L908 210Z"/>
+<path class="arrow" d="M702 52L702 36L547 36L547 42"/>
+<path class="arrow" d="M547 40L547 42"/>
+<path class="tip" d="M547 53L542 42L552 42Z"/>
+<text x="625" y="25" class="a m">repeat until nothing important is open</text>
+</svg>

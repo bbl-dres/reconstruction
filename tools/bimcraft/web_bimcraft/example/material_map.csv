@@ -1,0 +1,22 @@
+Name;Name in the model;Material id;Colour;Roughness;Metalness;Opacity;Reason
+Render, white;;plaster.render.white;;;;;
+Clay tile, red-brown;;roof.clay.plain;;;;;
+Wood, painted white;;wood.painted.white;;;;;
+Glass, clear;;glass.window;;;;;
+Oak, dark;;wood.oak.dark;;;;;
+Masonry;;masonry.core;;;;;
+Plaster, white;;plaster.wall.white;;;;;
+Plaster, off-white;;plaster.wall.white;;;;;
+Parquet, oak;;floor.parquet.strip;;;;;
+Tile, grey;;floor.tile;;;;;
+Oak, natural;;wood.oak.natural;;;;;
+Iron, black;;metal.iron.black;;;;;
+Neutral, light;;neutral.volume;;;;;
+Neutral;;neutral.volume;;;;;
+Sandstone, green-grey;;stone.sandstone.green-grey;;;;;
+Lawn;;ground.lawn;;;;;
+Earth, brown;;ground.soil;;;;;
+Ground;;neutral.volume;;;;;
+Bark, brown;;plant.bark;;;;;
+Leaves, green;;plant.leaves;;;;;
+Needles, dark green;;plant.leaves;;;;;

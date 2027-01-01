@@ -1,0 +1,5 @@
+# Python packages of the starter kit.   py -m pip install -r tools/bimcraft/requirements.txt
+# The versions stand in one place, the file of the shared tools; only what the kit needs beside them is listed here.
+-r ../model-pipeline/requirements-bim.txt
+scipy>=1.13
+Pillow>=10
