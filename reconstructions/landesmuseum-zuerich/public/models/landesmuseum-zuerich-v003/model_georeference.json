@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "modelId": "landesmuseum-zuerich-v003",
+  "status": "Plans fitted to the outline of the cadastral survey, five points within 0.07 m; heights from the open terrain model and the city's 3D model of 2025, not levelled. Not a survey.",
+  "frame": "East, North, Up (ENU)",
+  "origin_wgs84": [
+    8.539803,
+    47.378991,
+    407.7
+  ],
+  "architectural_rotation_degrees": 21.754,
+  "projected": {
+    "crs": "EPSG:2056",
+    "crs_name": "CH1903+ / LV95",
+    "origin_E": 2683157.363,
+    "origin_N": 1248156.071,
+    "model_x_from_grid_east_degrees": -20.95
+  },
+  "vertical": {
+    "datum": "LN02",
+    "origin_height_m": 407.7
+  },
+  "control_points": [
+    {
+      "name": "model origin",
+      "gltf": [
+        0,
+        0,
+        0
+      ],
+      "projected": [
+        2683157.363,
+        1248156.071
+      ],
+      "height_m": 407.7
+    },
+    {
+      "name": "20 m along model x",
+      "gltf": [
+        20,
+        0,
+        0
+      ],
+      "projected": [
+        2683176.041,
+        1248148.92
+      ],
+      "height_m": 407.7
+    },
+    {
+      "name": "20 m along model y (glTF -z)",
+      "gltf": [
+        0,
+        0,
+        -20
+      ],
+      "projected": [
+        2683164.514,
+        1248174.749
+      ],
+      "height_m": 407.7
+    },
+    {
+      "name": "10 m above the origin",
+      "gltf": [
+        0,
+        10,
+        0
+      ],
+      "projected": [
+        2683157.363,
+        1248156.071
+      ],
+      "height_m": 417.7
+    }
+  ],
+  "accuracy": {
+    "horizontal_m_rms": 0.38,
+    "vertical": "heights from open data of 2025, LN02",
+    "basis": "33 corners of the walls against the cadastral outline"
+  },
+  "sources": [
+    "Official cadastral survey, building outlines",
+    "swisstopo terrain model and city model of 2025"
+  ],
+  "reference_points": [
+    {
+      "id": "P0",
+      "role": "origin",
+      "place": "Inside the great hall, on the finished ground floor",
+      "model": [
+        0,
+        0,
+        0
+      ],
+      "source": "Position: official cadastral survey, building outlines; height: open terrain model and city model of 2025, not levelled",
+      "calculated": [
+        2683157.363,
+        1248156.071,
+        407.7
+      ]
+    },
+    {
+      "id": "P1",
+      "role": "frame",
+      "place": "Building of 1898, east wing, corner stone, at the ground",
+      "model": [
+        51.84,
+        -11.66,
+        -0.49
+      ],
+      "measured": [
+        2683201.64,
+        1248126.67
+      ],
+      "shows": "wall",
+      "source": "Official cadastral survey, building outline",
+      "calculated": [
+        2683201.607,
+        1248126.646,
+        407.21
+      ],
+      "differenceM": 0.041
+    },
+    {
+      "id": "P2",
+      "role": "frame",
+      "place": "Building of 1898, west wing, plinth corner, at the ground",
+      "model": [
+        -52.7,
+        54.28,
+        -0.93
+      ],
+      "measured": [
+        2683127.597,
+        1248225.558
+      ],
+      "shows": "wall",
+      "source": "Official cadastral survey, building outline",
+      "calculated": [
+        2683127.555,
+        1248225.606,
+        406.77
+      ],
+      "differenceM": 0.063
+    },
+    {
+      "id": "P3",
+      "role": "check",
+      "place": "Building of 1898, west front, wall corner, at the ground",
+      "model": [
+        -62.1,
+        18.98,
+        -0.55
+      ],
+      "measured": [
+        2683106.188,
+        1248196.043
+      ],
+      "shows": "wall",
+      "source": "Official cadastral survey, building outline",
+      "calculated": [
+        2683106.155,
+        1248196.0,
+        407.15
+      ],
+      "differenceM": 0.054
+    },
+    {
+      "id": "P4",
+      "role": "check",
+      "place": "Extension of 2016, wall corner, at the ground",
+      "model": [
+        -18.5,
+        78.02,
+        -1.9
+      ],
+      "measured": [
+        2683167.976,
+        1248235.541
+      ],
+      "shows": "wall",
+      "source": "Official cadastral survey, building outline",
+      "calculated": [
+        2683167.982,
+        1248235.548,
+        405.8
+      ],
+      "differenceM": 0.009
+    },
+    {
+      "id": "P5",
+      "role": "check",
+      "place": "Building of 1898, station front, buttress, at the ground",
+      "model": [
+        11.4,
+        -11.66,
+        -0.5
+      ],
+      "measured": [
+        2683163.905,
+        1248141.101
+      ],
+      "shows": "wall",
+      "source": "Official cadastral survey, building outline",
+      "calculated": [
+        2683163.84,
+        1248141.105,
+        407.2
+      ],
+      "differenceM": 0.065
+    }
+  ]
+}
