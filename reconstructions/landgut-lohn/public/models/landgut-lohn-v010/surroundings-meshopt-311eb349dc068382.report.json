@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "landgut-lohn-v010-surroundings",
+  "title": "Landgut Lohn v010 - surroundings",
+  "asset": "surroundings-meshopt-311eb349dc068382.glb.gz",
+  "sourceSha256": "6bcbef414a0bd10c23c34ce84030ee430199ac5352435fa3b1c751a8a5878663",
+  "source": "Native BIMCraft model",
+  "exportedWith": {
+    "name": "tools/bimcraft/web_bimcraft",
+    "version": "1.4.15",
+    "sha256": "553058687a4fe170da032f66ee2b0a9e249868df2047fb2a3909adcb53d3a9df",
+    "materialsSha256": "c9e8c049d295b19fec3fd4f8fda145d576cddcb24a4159ce1960817a9c94803a"
+  },
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 270,
+    "unique triangles": 48394,
+    "triangles": 74332,
+    "nodes": 510
+  },
+  "imageMemoryMiB": 14.0,
+  "images": [
+    {
+      "size": [
+        299,
+        299
+      ]
+    },
+    {
+      "size": [
+        299,
+        299
+      ]
+    },
+    {
+      "size": [
+        299,
+        299
+      ]
+    },
+    {
+      "size": [
+        299,
+        299
+      ]
+    },
+    {
+      "size": [
+        544,
+        544
+      ]
+    },
+    {
+      "size": [
+        544,
+        544
+      ]
+    },
+    {
+      "size": [
+        544,
+        544
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        544,
+        544
+      ]
+    },
+    {
+      "size": [
+        299,
+        299
+      ]
+    },
+    {
+      "size": [
+        299,
+        299
+      ]
+    },
+    {
+      "size": [
+        299,
+        299
+      ]
+    },
+    {
+      "size": [
+        544,
+        544
+      ]
+    },
+    {
+      "size": [
+        544,
+        544
+      ]
+    },
+    {
+      "size": [
+        281,
+        299
+      ]
+    }
+  ],
+  "notes": [
+    "3D model of the existing building from floor plans, a laser scan and photographs; not a survey, not as-built.",
+    "Rooms that are not public can be entered; they are blank and carry no name.",
+    "Neighbourhood: ground, buildings and trees around the property."
+  ],
+  "glb": {
+    "bytes": 3862700,
+    "sha256": "20e008d5b4862e47194a9c6191381a72630fd1d112526aa11124e1dfaf4243c0",
+    "nodes": 510,
+    "meshNodes": 510,
+    "uniqueMeshes": 270,
+    "renderedPrimitives": 510,
+    "trianglesAcrossInstances": 74332,
+    "materials": 31,
+    "embeddedImages": 15,
+    "taggedMeshNodes": 510,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "surroundings.glb",
+    "originalSha256": "3e82423d80ffcaa2a9744c70816dcfc5d0f396450488668d34944115503f2424",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 316,
+    "verifiedViews": 1049,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 4161836,
+    "bytes": 3862700,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 1707763,
+    "gzipSha256": "b2863b14f2bca722a21f096a14ce73bb7778755ac026a34f9b4f5fbe5fbb40e4"
+  }
+}

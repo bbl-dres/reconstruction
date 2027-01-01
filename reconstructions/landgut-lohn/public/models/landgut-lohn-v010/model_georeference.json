@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "modelId": "landgut-lohn-v010",
+  "status": "Plans of 2005 fitted to the building outlines of the cadastral survey (12 corners, RMS 0.087 m); not survey control.",
+  "frame": "East, North, Up (ENU)",
+  "origin_wgs84": [
+    7.474729,
+    46.90862,
+    565.0
+  ],
+  "architectural_rotation_degrees": 34.8742,
+  "projected": {
+    "crs": "EPSG:2056",
+    "crs_name": "CH1903+ / LV95",
+    "origin_E": 2602750.0,
+    "origin_N": 1195280.0,
+    "model_x_from_grid_east_degrees": -34.8485
+  },
+  "vertical": {
+    "datum": "LN02",
+    "origin_height_m": 565.0
+  },
+  "control_points": [
+    {
+      "name": "model origin",
+      "gltf": [
+        0,
+        0,
+        0
+      ],
+      "projected": [
+        2602750.0,
+        1195280.0
+      ],
+      "height_m": 565.0
+    },
+    {
+      "name": "20 m along model x",
+      "gltf": [
+        20,
+        0,
+        0
+      ],
+      "projected": [
+        2602766.413,
+        1195268.572
+      ],
+      "height_m": 565.0
+    },
+    {
+      "name": "20 m along model y (glTF -z)",
+      "gltf": [
+        0,
+        0,
+        -20
+      ],
+      "projected": [
+        2602761.428,
+        1195296.413
+      ],
+      "height_m": 565.0
+    },
+    {
+      "name": "10 m above the origin",
+      "gltf": [
+        0,
+        10,
+        0
+      ],
+      "projected": [
+        2602750.0,
+        1195280.0
+      ],
+      "height_m": 575.0
+    }
+  ],
+  "accuracy": {
+    "horizontal_m_rms": 0.087,
+    "vertical": "heights from swissSURFACE3D 2023, LN02",
+    "basis": "Fit to the cadastral outline"
+  },
+  "sources": [
+    "Official cadastral survey, building outlines",
+    "swisstopo, swissSURFACE3D 2023 and swissALTI3D"
+  ],
+  "reference_points": [
+    {
+      "id": "P0",
+      "role": "origin",
+      "place": "Inside the main house, below the ground floor",
+      "model": [
+        0,
+        0,
+        0
+      ],
+      "source": "Position: official cadastral survey, building outlines; height: swissSURFACE3D 2023, not levelled",
+      "calculated": [
+        2602750.0,
+        1195280.0,
+        565.0
+      ]
+    },
+    {
+      "id": "P1",
+      "role": "frame",
+      "place": "Main house, left corner of the garden front, plain wall above the plinth",
+      "model": [
+        -19.044,
+        -3.118,
+        1.35
+      ],
+      "measured": [
+        2602732.514,
+        1195288.213
+      ],
+      "source": "Official cadastral survey, building outline",
+      "calculated": [
+        2602732.59,
+        1195288.323,
+        566.35
+      ],
+      "differenceM": 0.134
+    },
+    {
+      "id": "P2",
+      "role": "frame",
+      "place": "Dependance, east corner on the courtyard side, plain wall above the plinth",
+      "model": [
+        27.096,
+        11.242,
+        1.35
+      ],
+      "measured": [
+        2602778.679,
+        1195273.636
+      ],
+      "source": "Official cadastral survey, building outline",
+      "calculated": [
+        2602778.661,
+        1195273.743,
+        566.35
+      ],
+      "differenceM": 0.109
+    },
+    {
+      "id": "P3",
+      "role": "check",
+      "place": "Dependance, south corner on the garden side, plain wall above the plinth",
+      "model": [
+        27.096,
+        -8.108,
+        1.35
+      ],
+      "measured": [
+        2602767.503,
+        1195257.86
+      ],
+      "source": "Official cadastral survey, building outline",
+      "calculated": [
+        2602767.604,
+        1195257.863,
+        566.35
+      ],
+      "differenceM": 0.101
+    }
+  ]
+}
