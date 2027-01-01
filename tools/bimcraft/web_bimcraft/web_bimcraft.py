@@ -270,6 +270,7 @@ class Element:
         self.lo, self.hi = bounds(prims); self.a = (self.lo[0], -self.hi[2], self.lo[1]); self.b = (self.hi[0], -self.lo[2], self.hi[1]); self.storey = M.storey(e, self.a[2]); self.show = show(self.storey); self.thing, self.where, self.low = texts.split(self.part)
         self.shell = self.region == 'shell' and self.p['Building'] in CFG['own'] and self.storey != 'site'      # outer fabric of one of the buildings
         self.inside = self.region in ('inside', 'finish', 'furnish') and self.show is not None; self.kind = None; self.doubt = None
+        self.above = self.region in ('inside', 'finish', 'furnish') and self.show is None and self.storey != 'site' and self.p['Building'] in CFG['own']      # inside of a tower, dome or roof: its storey has no floor of its own in the viewer
 
 
 def door_sides(M, e):
@@ -344,7 +345,7 @@ def classify(q, M):
     if CFG['smallBuildingFloors'] and out and elements.ground_floor(kind, low, q.a, q.b, base): return cat, thing, 'floor', 'interior', 'exterior', ifc, 'building' if q.shell else 'site', where
     if not q.shell and not q.inside and q.region != 'roof':                # garden, streets, gate, small buildings, neighbours
         role = 'context' if q.p['Building'] == 'Context' and cat == 'context-building' else 'door' if cat == 'door' else 'terrain' if nat == 'toposolid' and decor == 'context' else decor      # the gate stands open to walkers; a planted bed that is part of the ground carries them
-        return cat, thing, role, 'enclosure', 'boundary' if out and cat in ('window', 'door', 'exterior-wall') else 'exterior', ifc, 'surroundings' if q.p['Building'] == 'Context' else 'site', where
+        return cat, thing, role, 'enclosure', 'boundary' if out and cat in ('window', 'door', 'exterior-wall') else 'interior' if q.above else 'exterior', ifc, 'surroundings' if q.p['Building'] == 'Context' else 'building' if q.above else 'site', where
     if q.shell:
         if nat == 'wall' and q.inner: q.kind = 'inner wall'; return 'interior-wall', 'Inner wall', 'interior-wall', 'interior', 'interior', 'IfcWall', 'building', where
         role = ('door' if q.shut else 'decoration') if cat == 'door' else decor; big = (q.b[0] - q.a[0]) * (q.b[1] - q.a[1]) > 4
@@ -555,8 +556,8 @@ NEED_INSIDE = {'light-fixture', 'ornament', 'wall-ornament', 'ceiling-ornament',
 
 
 def floors_of(q):
-    """Floors of the viewer that show an element, its own first."""
-    refs = storeys(q); return [SITE_LEVEL] if q.show is None else [q.show] + [show(k) for k in refs if show(k) and show(k) != q.show and q.inside and (q.c[0] in ('stair', 'balustrade') or min(q.b[2] - STOREYS[k]['elevation'], q.b[2] - q.a[2]) > 1.5)]
+    """Floors of the viewer that show an element, its own first. A storey without a floor of its own (towers, dome) goes with the highest floor below it."""
+    refs = storeys(q); up = [k for k in STOREYS if show(k) and k in CFG['own'].get(q.p['Building'], []) and STOREYS[k]['elevation'] < STOREYS[q.storey]['elevation']] if q.show is None and q.storey != 'site' else []; return [show(up[-1]) if up else SITE_LEVEL] if q.show is None else [q.show] + [show(k) for k in refs if show(k) and show(k) != q.show and q.inside and (q.c[0] in ('stair', 'balustrade') or min(q.b[2] - STOREYS[k]['elevation'], q.b[2] - q.a[2]) > 1.5)]
 
 
 def on_pedestals(L, st):

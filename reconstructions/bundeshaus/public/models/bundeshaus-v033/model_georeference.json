@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modelId": "bundeshaus-v032",
+  "modelId": "bundeshaus-v033",
   "status": "Plans fitted to the outline of the cadastral survey (middle deviation of the fronts 0.11 m, check points 0.02 to 0.09 m); height printed on the elevations, within 0.08 m of the open terrain model. Not a survey.",
   "frame": "East, North, Up (ENU)",
   "origin_wgs84": [

@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "bundeshaus-v032",
-      "label": "v032",
-      "version": 32,
-      "building": "./bundeshaus-v032/building-meshopt-17d01823d465a540.glb.gz",
-      "surroundings": "./bundeshaus-v032/surroundings-meshopt-7bdf6acc48e50abb.glb.gz",
-      "metadata": "./bundeshaus-v032/viewer.json",
-      "sourceSha256": "ae1331e8ab3e734a96c94080f0aa790380f8eba82c8299804bf7c69e08a289de",
+      "id": "bundeshaus-v033",
+      "label": "v033",
+      "version": 33,
+      "building": "./bundeshaus-v033/building-meshopt-1ffb540332c04ebb.glb.gz",
+      "surroundings": "./bundeshaus-v033/surroundings-meshopt-86584462a9783b30.glb.gz",
+      "metadata": "./bundeshaus-v033/viewer.json",
+      "sourceSha256": "8e575671d2105d43a5e294622e90ccb8d1f45d49dad8d3abedaeb7bcafbf3a4d",
       "levels": [
         "all",
         "tp",
@@ -17,16 +17,16 @@
         "og2",
         "og3"
       ],
-      "meshCount": 12997,
+      "meshCount": 13007,
       "location": {
         "latitude": 46.946555,
         "longitude": 7.444229,
         "timeZone": "Europe/Zurich",
         "enuToModelDegrees": -6.9585,
-        "source": "bundeshaus-v032/model_georeference.json; ENU rotated into the model frame, approximate"
+        "source": "bundeshaus-v033/model_georeference.json; ENU rotated into the model frame, approximate"
       },
-      "bim": "./bundeshaus-v032/bim-f80031b1a8d8f48c.json",
-      "ifc": "./bundeshaus-v032/reference-36edd5d7d851a5a6.ifczip",
+      "bim": "./bundeshaus-v033/bim-2c31ce97b0b19b01.json",
+      "ifc": "./bundeshaus-v033/reference-c4e139a7e1d45b32.ifczip",
       "levelDefinitions": {
         "tp": {
           "label": "Lower ground floor",
@@ -61,5 +61,5 @@
       }
     }
   ],
-  "default": "bundeshaus-v032"
+  "default": "bundeshaus-v033"
 }

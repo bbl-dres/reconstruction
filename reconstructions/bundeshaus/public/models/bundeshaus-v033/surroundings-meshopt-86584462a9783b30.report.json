@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "id": "bundeshaus-v032-surroundings",
-  "title": "Bundeshaus v032 - surroundings",
-  "asset": "surroundings-meshopt-7bdf6acc48e50abb.glb.gz",
-  "sourceSha256": "ae1331e8ab3e734a96c94080f0aa790380f8eba82c8299804bf7c69e08a289de",
+  "id": "bundeshaus-v033-surroundings",
+  "title": "Bundeshaus v033 - surroundings",
+  "asset": "surroundings-meshopt-86584462a9783b30.glb.gz",
+  "sourceSha256": "8e575671d2105d43a5e294622e90ccb8d1f45d49dad8d3abedaeb7bcafbf3a4d",
   "source": "Native BIMCraft model",
   "exportedWith": {
     "name": "tools/bimcraft/web_bimcraft",
     "version": "1.4.15",
-    "sha256": "db249d5b1d041fc723452e5b70db5f16cd307bdf32cf39b17db8652c6765c46c",
+    "sha256": "d221a1e0dfd6802b318fe36c4c4c078151ee82f102688ae8641fc408c51f1168",
     "materialsSha256": "c9e8c049d295b19fec3fd4f8fda145d576cddcb24a4159ce1960817a9c94803a"
   },
   "coordinates": {
@@ -40,7 +40,7 @@
   ],
   "glb": {
     "bytes": 13531988,
-    "sha256": "9b0206e5ef9f454e475d18ddef2f8a956a1ba2111e867a7087ecfed2f4ad9d58",
+    "sha256": "6e9ea52cb2de7b7170a0063f42acc7deba24fa09964fc81007d9b87bcff44172",
     "nodes": 1099,
     "meshNodes": 1099,
     "uniqueMeshes": 1026,
@@ -56,7 +56,7 @@
   },
   "optimization": {
     "originalAsset": "surroundings.glb",
-    "originalSha256": "f98e52c953a587ac533848b9f2f8a4c3ead84da2e04d98e90dfaccba28258c10",
+    "originalSha256": "4ad90110b7f5d9cffa048d3e54385727162ed67a9861b79f5f47acd22c827479",
     "recipe": {
       "codec": "meshoptimizer-1.2.0",
       "extension": "EXT_meshopt_compression",
@@ -71,7 +71,7 @@
     "originalBytes": 14056696,
     "bytes": 13531988,
     "deliveryEncoding": "gzip",
-    "gzipBytes": 3101962,
-    "gzipSha256": "4d541f237bd2c6f09ca8e66d563430007d899654a8f80a68fa9df342cd2d34ce"
+    "gzipBytes": 3101960,
+    "gzipSha256": "1aafe0f7b00970ef5875c39bb1e7bd62a93fc2d1bf5247aedd9ebcc260d2371c"
   }
 }

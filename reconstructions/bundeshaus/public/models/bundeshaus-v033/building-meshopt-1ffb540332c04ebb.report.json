@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "id": "bundeshaus-v032-building",
-  "title": "Bundeshaus v032 - building",
-  "asset": "building-meshopt-17d01823d465a540.glb.gz",
-  "sourceSha256": "ae1331e8ab3e734a96c94080f0aa790380f8eba82c8299804bf7c69e08a289de",
+  "id": "bundeshaus-v033-building",
+  "title": "Bundeshaus v033 - building",
+  "asset": "building-meshopt-1ffb540332c04ebb.glb.gz",
+  "sourceSha256": "8e575671d2105d43a5e294622e90ccb8d1f45d49dad8d3abedaeb7bcafbf3a4d",
   "source": "Native BIMCraft model",
   "exportedWith": {
     "name": "tools/bimcraft/web_bimcraft",
     "version": "1.4.15",
-    "sha256": "db249d5b1d041fc723452e5b70db5f16cd307bdf32cf39b17db8652c6765c46c",
+    "sha256": "d221a1e0dfd6802b318fe36c4c4c078151ee82f102688ae8641fc408c51f1168",
     "materialsSha256": "c9e8c049d295b19fec3fd4f8fda145d576cddcb24a4159ce1960817a9c94803a"
   },
   "coordinates": {
@@ -19,11 +19,11 @@
     "recentered": false
   },
   "statistics": {
-    "meshes": 5196,
-    "unique triangles": 1497948,
-    "triangles": 2557469,
-    "nodes": 12997,
-    "elements": 7902
+    "meshes": 5206,
+    "unique triangles": 1558140,
+    "triangles": 2617661,
+    "nodes": 13007,
+    "elements": 7910
   },
   "imageMemoryMiB": 204.8,
   "images": [
@@ -400,16 +400,16 @@
     "The Parliament Building with its rooms, roofs and dome, the open galleries to the two wings, the square in front and the terrace behind it."
   ],
   "glb": {
-    "bytes": 96246924,
-    "sha256": "300b4ae9a3f844215a17223ab2d134332ed95867bfce28fb63edcb12172a0ca9",
-    "nodes": 12997,
-    "meshNodes": 12997,
-    "uniqueMeshes": 5196,
-    "renderedPrimitives": 12997,
-    "trianglesAcrossInstances": 2557469,
+    "bytes": 97872172,
+    "sha256": "39e1dbecc5fc5a057e91597af205e39379fedd7f6c1bb8ba8111f343ea6b20f6",
+    "nodes": 13007,
+    "meshNodes": 13007,
+    "uniqueMeshes": 5206,
+    "renderedPrimitives": 13007,
+    "trianglesAcrossInstances": 2617661,
     "materials": 367,
     "embeddedImages": 61,
-    "taggedMeshNodes": 12997,
+    "taggedMeshNodes": 13007,
     "dollhouseHiddenMeshNodes": 0,
     "extensionsUsed": [
       "EXT_meshopt_compression"
@@ -417,7 +417,7 @@
   },
   "optimization": {
     "originalAsset": "building.glb",
-    "originalSha256": "da926f28809de3aa8b293088ee395c842ce22372ab7d6c882a86fff8ebecb3bb",
+    "originalSha256": "39687ce69492a74377ad919ac3bc65208469fca0cd8260d5e509137a209f2420",
     "recipe": {
       "codec": "meshoptimizer-1.2.0",
       "extension": "EXT_meshopt_compression",
@@ -425,14 +425,14 @@
       "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
       "gzipLevel": 6
     },
-    "compressedViews": 2760,
-    "verifiedViews": 18014,
+    "compressedViews": 2765,
+    "verifiedViews": 18052,
     "lossless": true,
     "storageStrategy": "transfer-size",
-    "originalBytes": 104604380,
-    "bytes": 96246924,
+    "originalBytes": 106585752,
+    "bytes": 97872172,
     "deliveryEncoding": "gzip",
-    "gzipBytes": 23570835,
-    "gzipSha256": "d326344d248735bbf69a7d4682f102250180bb8fa5060d7c5f5f1e8a7eb92243"
+    "gzipBytes": 24056456,
+    "gzipSha256": "a28998e860dd31cd44d455b5b162163c125b640f2e80727b674fc8e7189700cf"
   }
 }
