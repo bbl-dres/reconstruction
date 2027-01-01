@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "villa-maraini-v018-surroundings",
+  "title": "Villa Maraini v018 - surroundings",
+  "asset": "surroundings-meshopt-7fd06abf2f041a1d.glb.gz",
+  "sourceSha256": "b86daf97abda37accf9d258414a11783698cad3c0c79bf37ae7dd3ecc88dc8e1",
+  "source": "Native BIMCraft model",
+  "exportedWith": {
+    "name": "tools/bimcraft/web_bimcraft",
+    "version": "1.4.15",
+    "sha256": "553058687a4fe170da032f66ee2b0a9e249868df2047fb2a3909adcb53d3a9df",
+    "materialsSha256": "c9e8c049d295b19fec3fd4f8fda145d576cddcb24a4159ce1960817a9c94803a"
+  },
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 144,
+    "unique triangles": 18998,
+    "triangles": 45974,
+    "nodes": 324
+  },
+  "imageMemoryMiB": 7.4,
+  "images": [
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        211,
+        211
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        211,
+        211
+      ]
+    },
+    {
+      "size": [
+        198,
+        211
+      ]
+    }
+  ],
+  "notes": [
+    "3D model of the existing building from archive drawings, photographs and open data; not a survey, not as-built.",
+    "Rooms that are not public are closed and carry a neutral name and no contents.",
+    "Holds the neighbouring buildings as simple volumes. Villa, gatehouse, annexe, gate and garden are in the building file."
+  ],
+  "glb": {
+    "bytes": 1796632,
+    "sha256": "6f0f5f9810dc241d14daf9377a37413ee61bcc31dc63354a52e7ac080a4b2d03",
+    "nodes": 324,
+    "meshNodes": 324,
+    "uniqueMeshes": 144,
+    "renderedPrimitives": 324,
+    "trianglesAcrossInstances": 45974,
+    "materials": 47,
+    "embeddedImages": 12,
+    "taggedMeshNodes": 324,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "surroundings.glb",
+    "originalSha256": "d5f3a635a2363f051db1b3ed4c8b9757fb432e26241e4f1b0da49f2ef7ba685b",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 119,
+    "verifiedViews": 534,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 1888892,
+    "bytes": 1796632,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 666721,
+    "gzipSha256": "520f8cadeb45c5eadbe5d17bb04fd8af1ff7f09f6aa3712fab238d41bb2773ac"
+  }
+}

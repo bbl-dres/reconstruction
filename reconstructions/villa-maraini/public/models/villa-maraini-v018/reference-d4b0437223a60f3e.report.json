@@ -1,0 +1,49 @@
+{
+  "schema": "IFC4 ADD2 TC1 / 4.0.2.1",
+  "tool": "0.9.0",
+  "scope": "registered",
+  "sourceSha256": "b86daf97abda37accf9d258414a11783698cad3c0c79bf37ae7dd3ecc88dc8e1",
+  "registrySha256": "4aa36718b07156284ff17a062a00b4a5de39e53ae245eee0814e03e1590d786a",
+  "glbSha256": "2d47e44335359bc130dafeeee427abf11b2e9a233ca93b7815798d1d11f35465",
+  "ifcSha256": "452d4fb2e3d407d89b80bbf39d287654e11fce64b53f7276deff01dc232d32b3",
+  "ifcBytes": 78089083,
+  "products": 6162,
+  "types": 2775,
+  "mappedRepresentations": 2775,
+  "sourceComponents": 10248,
+  "exportedComponents": 10234,
+  "openingRelationships": 404,
+  "spatialReferences": 177,
+  "schemaValidation": "PASS",
+  "geometryProductsChecked": 6162,
+  "maximumBoundsErrorM": 6.062606914269963e-07,
+  "geometryErrors": [],
+  "receivingApplicationValidation": "NOT PERFORMED; receiving application unspecified",
+  "textures": "Material colors/transparency only. Keep GLB for PBR textures.",
+  "mapConversion": "Emitted from the project block of the BIM data.",
+  "elapsedSeconds": 62.832660499960184,
+  "geometryBackend": "IfcOpenShell cgal-simple; default opening handling",
+  "openingSubtractionCheck": "Source walls retain authored apertures. Opening entities have placement, exact profile/depth evidence and host/filling relationships but no second subtractive Body; not parametric voids.",
+  "typeGeometryValidation": {
+    "productsChecked": 6162,
+    "typesChecked": 2775,
+    "maximumLocalVertexDifferenceM": 6.262070261775499e-07,
+    "toleranceM": 1e-05
+  },
+  "requirementsMapping": {
+    "requirements": "0.4.0",
+    "buildings": 3,
+    "spaces": 165,
+    "referencePoints": 5,
+    "classificationReferences": 226,
+    "materials": 265,
+    "mapConversion": 1,
+    "mapConversionLeftOut": "",
+    "objectsWithUnknownValues": 72,
+    "doorsWithoutDirection": [
+      "villa-maraini-p3-door-009"
+    ]
+  },
+  "ifczipSha256": "d4b0437223a60f3e0bbdca0753f88ead7087ec449a5b8f0f63c4303f121dd857",
+  "ifczipBytes": 11150838
+}
