@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "modelId": "villa-maraini-v017",
+  "status": "Eaves of the villa fitted to the regional map 1:5000 of 2002; provisional, not survey control. The height system of the map is not named there.",
+  "frame": "East, North, Up (ENU)",
+  "origin_wgs84": [
+    12.487659,
+    41.906348,
+    68.55
+  ],
+  "architectural_rotation_degrees": 51.8211,
+  "projected": {
+    "crs": "EPSG:3004",
+    "crs_name": "Monte Mario / Italy zone 2",
+    "origin_E": 2311625.683,
+    "origin_N": 4642440.965,
+    "model_x_from_grid_east_degrees": -53.4999
+  },
+  "vertical": {
+    "datum": "unknown",
+    "origin_height_m": 68.55
+  },
+  "control_points": [
+    {
+      "name": "model origin",
+      "gltf": [
+        0,
+        0,
+        0
+      ],
+      "projected": [
+        2311625.683,
+        4642440.965
+      ],
+      "height_m": 68.55
+    },
+    {
+      "name": "20 m along model x",
+      "gltf": [
+        20,
+        0,
+        0
+      ],
+      "projected": [
+        2311637.579,
+        4642424.888
+      ],
+      "height_m": 68.55
+    },
+    {
+      "name": "20 m along model y (glTF -z)",
+      "gltf": [
+        0,
+        0,
+        -20
+      ],
+      "projected": [
+        2311641.76,
+        4642452.861
+      ],
+      "height_m": 68.55
+    },
+    {
+      "name": "10 m above the origin",
+      "gltf": [
+        0,
+        10,
+        0
+      ],
+      "projected": [
+        2311625.683,
+        4642440.965
+      ],
+      "height_m": 78.55
+    }
+  ],
+  "accuracy": {
+    "horizontal_m": "about 0.5",
+    "vertical": "about 0.3: middle of eight ground levels of the map; no levelled height",
+    "basis": "Fit to the outlines of the regional map"
+  },
+  "sources": [
+    "Regione Lazio, regional map CTRN 2002, 1:5000 (CC BY 4.0)"
+  ],
+  "reference_points": [
+    {
+      "id": "P0",
+      "role": "origin",
+      "place": "Inside the villa, finished floor of the raised ground floor",
+      "model": [
+        0,
+        0,
+        0
+      ],
+      "source": "Position: regional map 1:5000 of 2002, fitted; height: ground levels of the same map, provisional",
+      "calculated": [
+        2311625.683,
+        4642440.965,
+        68.55
+      ]
+    },
+    {
+      "id": "P1",
+      "role": "frame",
+      "place": "Villa, main cornice, corner at x -17.1",
+      "model": [
+        -17.07,
+        5.28,
+        15.92
+      ],
+      "measured": [
+        2311619.77,
+        4642457.78
+      ],
+      "shows": "eaves",
+      "mapScale": 5000,
+      "source": "Regional map 1:5000 of 2002, eaves line",
+      "calculated": [
+        2311619.774,
+        4642457.827,
+        84.47
+      ],
+      "differenceM": 0.048
+    },
+    {
+      "id": "P2",
+      "role": "frame",
+      "place": "Villa, main cornice, outer corner of the entrance side at x 8.7, y 13.9; the frame was fitted to the inner corner 2.4 m behind it",
+      "model": [
+        8.68,
+        13.89,
+        15.86
+      ],
+      "measured": [
+        2311641.69,
+        4642442.08
+      ],
+      "shows": "eaves",
+      "mapScale": 5000,
+      "source": "Regional map 1:5000 of 2002, eaves line",
+      "calculated": [
+        2311642.012,
+        4642442.25,
+        84.41
+      ],
+      "differenceM": 0.364
+    },
+    {
+      "id": "P3",
+      "role": "check",
+      "place": "Villa, main cornice, corner at y -12.9, not used for the fit of the frame",
+      "model": [
+        -13.38,
+        -12.86,
+        15.92
+      ],
+      "measured": [
+        2311607.35,
+        4642443.93
+      ],
+      "shows": "eaves",
+      "mapScale": 5000,
+      "source": "Regional map 1:5000 of 2002, eaves line",
+      "calculated": [
+        2311607.387,
+        4642444.071,
+        84.47
+      ],
+      "differenceM": 0.146
+    },
+    {
+      "id": "P4",
+      "role": "check",
+      "place": "Villa, main cornice, corner at x 13.9, not used for the fit of the frame",
+      "model": [
+        13.89,
+        -9.44,
+        15.92
+      ],
+      "measured": [
+        2311626.49,
+        4642424.48
+      ],
+      "shows": "eaves",
+      "mapScale": 5000,
+      "source": "Regional map 1:5000 of 2002, eaves line",
+      "calculated": [
+        2311626.357,
+        4642424.184,
+        84.47
+      ],
+      "differenceM": 0.324
+    }
+  ]
+}
