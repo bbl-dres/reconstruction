@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "id": "landesmuseum-zuerich-v004-building",
+  "title": "Landesmuseum Zürich v004 - building",
+  "asset": "building-meshopt-e6369b5c1864b9c5.glb.gz",
+  "sourceSha256": "0ce508e8db16c45b060478e5abb0363c4b9739124035d19707fd78f4d565760e",
+  "source": "Native BIMCraft model",
+  "exportedWith": {
+    "name": "tools/bimcraft/web_bimcraft",
+    "version": "1.4.15",
+    "sha256": "1a92f0952aa15906699244d7539e42bfdb16ac33073fa57a1386c08781078d71",
+    "materialsSha256": "c9e8c049d295b19fec3fd4f8fda145d576cddcb24a4159ce1960817a9c94803a"
+  },
+  "coordinates": {
+    "units": "metres",
+    "sourceUp": "Z",
+    "exportUp": "Y",
+    "mapping": "(x, y, z) -> (x, z, -y)",
+    "recentered": false
+  },
+  "statistics": {
+    "meshes": 7857,
+    "unique triangles": 908588,
+    "triangles": 1683262,
+    "nodes": 15651,
+    "elements": 9763
+  },
+  "imageMemoryMiB": 124.9,
+  "images": [
+    {
+      "size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "size": [
+        1280,
+        960
+      ]
+    },
+    {
+      "size": [
+        768,
+        480
+      ]
+    },
+    {
+      "size": [
+        1280,
+        907
+      ]
+    },
+    {
+      "size": [
+        640,
+        689
+      ]
+    },
+    {
+      "size": [
+        512,
+        1024
+      ]
+    },
+    {
+      "size": [
+        1280,
+        907
+      ]
+    },
+    {
+      "size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        1536,
+        1508
+      ]
+    },
+    {
+      "size": [
+        512,
+        549
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        1536,
+        1508
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "size": [
+        512,
+        1097
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        256,
+        548
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        384,
+        443
+      ]
+    },
+    {
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "size": [
+        512,
+        1024
+      ]
+    },
+    {
+      "size": [
+        1024,
+        473
+      ]
+    },
+    {
+      "size": [
+        1024,
+        751
+      ]
+    },
+    {
+      "size": [
+        256,
+        160
+      ]
+    },
+    {
+      "size": [
+        1024,
+        906
+      ]
+    },
+    {
+      "size": [
+        256,
+        443
+      ]
+    },
+    {
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "size": [
+        384,
+        384
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "size": [
+        512,
+        768
+      ]
+    }
+  ],
+  "notes": [
+    "3D model of the existing building from published plans and sections, photographs and open survey data; not a survey, not as-built.",
+    "Rooms that are not public can be entered; they are blank and carry no name.",
+    "The museum building of 1898 with the extension of 2016, its rooms and roofs, courtyard, forecourt, park and river banks. The neighbourhood is in the surroundings file."
+  ],
+  "glb": {
+    "bytes": 67005956,
+    "sha256": "ca5b28361777348e8249f2d8f11c62d6858d48aca8806438cee7a72004c3515f",
+    "nodes": 15651,
+    "meshNodes": 15651,
+    "uniqueMeshes": 7857,
+    "renderedPrimitives": 15651,
+    "trianglesAcrossInstances": 1683262,
+    "materials": 252,
+    "embeddedImages": 47,
+    "taggedMeshNodes": 15651,
+    "dollhouseHiddenMeshNodes": 0,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "optimization": {
+    "originalAsset": "building.glb",
+    "originalSha256": "d2e8aa64af5d8a174c09bb336255a9925437463c6d725fe1bcea53f2185cea93",
+    "recipe": {
+      "codec": "meshoptimizer-1.2.0",
+      "extension": "EXT_meshopt_compression",
+      "lossless": true,
+      "pipelineSha256": "60161c2c55b67031205dd1dfd582b6119b70ed2e787cb00a69b44713577d1bff",
+      "gzipLevel": 6
+    },
+    "compressedViews": 3103,
+    "verifiedViews": 26682,
+    "lossless": true,
+    "storageStrategy": "transfer-size",
+    "originalBytes": 72180632,
+    "bytes": 67005956,
+    "deliveryEncoding": "gzip",
+    "gzipBytes": 15006491,
+    "gzipSha256": "385e5c62a43b5c3fd5567e1fb66a991d72eba8219d5618dac677763f5b5218d1"
+  }
+}
