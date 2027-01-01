@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "landesmuseum-zuerich-v003",
-      "label": "v003",
-      "version": 3,
-      "building": "./landesmuseum-zuerich-v003/building-meshopt-7c38b21840a44131.glb.gz",
-      "surroundings": "./landesmuseum-zuerich-v003/surroundings-meshopt-6529d13669a4ea10.glb.gz",
-      "metadata": "./landesmuseum-zuerich-v003/viewer.json",
+      "id": "landesmuseum-zuerich-v004",
+      "label": "v004",
+      "version": 4,
+      "building": "./landesmuseum-zuerich-v004/building-meshopt-e6369b5c1864b9c5.glb.gz",
+      "surroundings": "./landesmuseum-zuerich-v004/surroundings-meshopt-d533d3b7d07919dc.glb.gz",
+      "metadata": "./landesmuseum-zuerich-v004/viewer.json",
       "sourceSha256": "0ce508e8db16c45b060478e5abb0363c4b9739124035d19707fd78f4d565760e",
       "levels": [
         "all",
@@ -17,16 +17,16 @@
         "og2",
         "dach"
       ],
-      "meshCount": 15565,
+      "meshCount": 15651,
       "location": {
         "latitude": 47.378991,
         "longitude": 8.539803,
         "timeZone": "Europe/Zurich",
         "enuToModelDegrees": 21.754,
-        "source": "landesmuseum-zuerich-v003/model_georeference.json; ENU rotated into the model frame, approximate"
+        "source": "landesmuseum-zuerich-v004/model_georeference.json; ENU rotated into the model frame, approximate"
       },
-      "bim": "./landesmuseum-zuerich-v003/bim-0f513521768095fa.json",
-      "ifc": "./landesmuseum-zuerich-v003/reference-e25406681fce536b.ifczip",
+      "bim": "./landesmuseum-zuerich-v004/bim-4fe7403b478a73ca.json",
+      "ifc": "./landesmuseum-zuerich-v004/reference-87011ecbe94b8962.ifczip",
       "levelDefinitions": {
         "ug": {
           "label": "Basement",
@@ -61,5 +61,5 @@
       }
     }
   ],
-  "default": "landesmuseum-zuerich-v003"
+  "default": "landesmuseum-zuerich-v004"
 }

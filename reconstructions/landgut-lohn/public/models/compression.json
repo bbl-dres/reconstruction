@@ -8,10 +8,10 @@
   },
   "models": [
     {
-      "version": "v009",
-      "originalBytes": 50618220,
-      "meshoptBytes": 46324404,
-      "transferBytes": 17485241
+      "version": "v010",
+      "originalBytes": 50672828,
+      "meshoptBytes": 46377788,
+      "transferBytes": 17490003
     }
   ]
 }

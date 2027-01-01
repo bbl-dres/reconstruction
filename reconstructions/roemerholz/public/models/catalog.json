@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "roemerholz-v002",
-      "label": "v002",
-      "version": 2,
-      "building": "./roemerholz-v002/building-meshopt-abfb2008dbc1938c.glb.gz",
-      "surroundings": "./roemerholz-v002/surroundings-meshopt-7be939846c77bdf9.glb.gz",
-      "metadata": "./roemerholz-v002/viewer.json",
+      "id": "roemerholz-v003",
+      "label": "v003",
+      "version": 3,
+      "building": "./roemerholz-v003/building-meshopt-4be26d4d2f366bf4.glb.gz",
+      "surroundings": "./roemerholz-v003/surroundings-meshopt-02219335b534f4e7.glb.gz",
+      "metadata": "./roemerholz-v003/viewer.json",
       "sourceSha256": "84437cc1a5060b50ce992c87bbb0550bdc92d21352e397b4df2759341e7e2fc6",
       "levels": [
         "all",
@@ -17,16 +17,16 @@
         "og2",
         "dg"
       ],
-      "meshCount": 6757,
+      "meshCount": 6774,
       "location": {
         "latitude": 47.511246,
         "longitude": 8.731763,
         "timeZone": "Europe/Zurich",
         "enuToModelDegrees": 27.3949,
-        "source": "roemerholz-v002/model_georeference.json; ENU rotated into the model frame, approximate"
+        "source": "roemerholz-v003/model_georeference.json; ENU rotated into the model frame, approximate"
       },
-      "bim": "./roemerholz-v002/bim-b32a540dadbac12d.json",
-      "ifc": "./roemerholz-v002/reference-e3b6f4fd2e21e598.ifczip",
+      "bim": "./roemerholz-v003/bim-251f07fa6943dfb8.json",
+      "ifc": "./roemerholz-v003/reference-02a3cb350097e96a.ifczip",
       "levelDefinitions": {
         "ug": {
           "label": "Basement",
@@ -61,5 +61,5 @@
       }
     }
   ],
-  "default": "roemerholz-v002"
+  "default": "roemerholz-v003"
 }

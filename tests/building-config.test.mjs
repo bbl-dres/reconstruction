@@ -77,6 +77,13 @@ test('default policy follows authored cutaway, floor and role properties only', 
   assert.equal(visibleInMode(wall, 'dollhouse'), false);
   assert.equal(visibleInMode(roof, 'dollhouse'), false);
   assert.equal(visibleInMode(floor, 'dollhouse', 'first', levels), true);
+  const ceiling = covered => mesh({ viewer_role: 'ceiling', viewer_cutaway_role: 'overhead', viewer_floor_ids: ['ground'], ...(covered && { viewer_covered: true }) });
+  assert.equal(visibleInMode(ceiling(true), 'dollhouse'), true, 'a ceiling with a floor above it stays');
+  assert.equal(visibleInMode(ceiling(true), 'dollhouse', 'ground', levels), false, 'the lid of the level that is looked into comes off');
+  assert.equal(visibleInMode(ceiling(false), 'dollhouse'), false, 'so does the uppermost lid');
+  const statue = mesh({ viewer_role: 'decoration', viewer_category: 'sculpture', viewer_cutaway_role: 'interior', viewer_floor_ids: ['ground'], bounds: { min: { y: 3.6 }, max: { y: 6 } } });
+  assert.equal(visibleInMode(statue, 'dollhouse', 'ground', levels), true, 'a sculpture shows with its pedestal');
+  assert.equal(visibleInMode(statue, 'dollhouse', 'first', levels), false);
   assert.equal(visibleInMode(floor, 'plan', 'ground', levels), false);
   assert.equal(visibleInMode(mesh({ viewer_role: 'collision' }), 'walk'), false);
   assert.equal(collisionCandidate(floor), true);

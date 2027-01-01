@@ -134,7 +134,7 @@ function bake(attribute, name, first, count, matrix, target, offset, flipped) {
 function releaseAfterUpload() { this.array = new this.array.constructor(0); }
 
 // Elements the views show or hide together: the same cutaway role, level and kind.
-const together = ({ mesh: { userData: data } }) => [data.viewer_cutaway_role, data.viewer_role === 'ceiling' || data.viewer_role === 'roof',
+const together = ({ mesh: { userData: data } }) => [data.viewer_cutaway_role, data.viewer_covered, data.viewer_role === 'ceiling' || data.viewer_role === 'roof',
   data.viewer_floor_ids, data.viewer_category].join('|');
 
 function createChunk(parts, names, inverse) {

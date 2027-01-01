@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "villa-maraini-v017",
-      "label": "v017",
-      "version": 17,
-      "building": "./villa-maraini-v017/building-meshopt-a48ea0ea142c495b.glb.gz",
-      "surroundings": "./villa-maraini-v017/surroundings-meshopt-fbb3da438a353818.glb.gz",
-      "metadata": "./villa-maraini-v017/viewer.json",
+      "id": "villa-maraini-v018",
+      "label": "v018",
+      "version": 18,
+      "building": "./villa-maraini-v018/building-meshopt-49ef780fd8fc8f28.glb.gz",
+      "surroundings": "./villa-maraini-v018/surroundings-meshopt-7fd06abf2f041a1d.glb.gz",
+      "metadata": "./villa-maraini-v018/viewer.json",
       "sourceSha256": "b86daf97abda37accf9d258414a11783698cad3c0c79bf37ae7dd3ecc88dc8e1",
       "levels": [
         "all",
@@ -26,16 +26,16 @@
         "d1",
         "d2"
       ],
-      "meshCount": 10221,
+      "meshCount": 10248,
       "location": {
         "latitude": 41.906348,
         "longitude": 12.487659,
         "timeZone": "Europe/Rome",
         "enuToModelDegrees": 51.8211,
-        "source": "villa-maraini-v017/model_georeference.json; ENU rotated into the model frame, approximate"
+        "source": "villa-maraini-v018/model_georeference.json; ENU rotated into the model frame, approximate"
       },
-      "bim": "./villa-maraini-v017/bim-b0d8903f6ef86a79.json",
-      "ifc": "./villa-maraini-v017/reference-02120c10d0cb67ce.ifczip",
+      "bim": "./villa-maraini-v018/bim-4aa36718b0715628.json",
+      "ifc": "./villa-maraini-v018/reference-d4b0437223a60f3e.ifczip",
       "levelDefinitions": {
         "p1": {
           "label": "Basement",
@@ -124,5 +124,5 @@
       }
     }
   ],
-  "default": "villa-maraini-v017"
+  "default": "villa-maraini-v018"
 }

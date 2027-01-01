@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "models": [
     {
-      "id": "chateau-de-prangins-v002",
-      "label": "v002",
-      "version": 2,
-      "building": "./chateau-de-prangins-v002/building-meshopt-2815ca1e68a57f6b.glb.gz",
-      "surroundings": "./chateau-de-prangins-v002/surroundings-meshopt-65d4dc275eb1eac4.glb.gz",
-      "metadata": "./chateau-de-prangins-v002/viewer.json",
+      "id": "chateau-de-prangins-v003",
+      "label": "v003",
+      "version": 3,
+      "building": "./chateau-de-prangins-v003/building-meshopt-1b8cb5dc99627c1f.glb.gz",
+      "surroundings": "./chateau-de-prangins-v003/surroundings-meshopt-c0a29f2d9a63bdaf.glb.gz",
+      "metadata": "./chateau-de-prangins-v003/viewer.json",
       "sourceSha256": "2690051917fda2e1ad0d7da8a50c2ec6a7117c7cfb185e084c93993970c71236",
       "levels": [
         "all",
@@ -16,16 +16,16 @@
         "e1",
         "e2"
       ],
-      "meshCount": 8922,
+      "meshCount": 9025,
       "location": {
         "latitude": 46.394154,
         "longitude": 6.251519,
         "timeZone": "Europe/Zurich",
         "enuToModelDegrees": -62.9192,
-        "source": "chateau-de-prangins-v002/model_georeference.json; ENU rotated into the model frame, approximate"
+        "source": "chateau-de-prangins-v003/model_georeference.json; ENU rotated into the model frame, approximate"
       },
-      "bim": "./chateau-de-prangins-v002/bim-3015d411c709504b.json",
-      "ifc": "./chateau-de-prangins-v002/reference-9ab2318453c68c92.ifczip",
+      "bim": "./chateau-de-prangins-v003/bim-20fb4e6c2fcf7507.json",
+      "ifc": "./chateau-de-prangins-v003/reference-8fc82386a46274a4.ifczip",
       "levelDefinitions": {
         "ss": {
           "label": "Basement",
@@ -54,5 +54,5 @@
       }
     }
   ],
-  "default": "chateau-de-prangins-v002"
+  "default": "chateau-de-prangins-v003"
 }

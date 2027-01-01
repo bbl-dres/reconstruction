@@ -53,7 +53,7 @@ test('views and places load, and every offered floor has something to show', asy
   for (const floor of entry.levels) {
     const shown = objects.filter(object => visibleInMode(object, 'dollhouse', floor, entry.levelDefinitions));
     assert(shown.some(object => object.userData.viewer_role === 'floor'), `${floor}: floors`);
-    assert(shown.every(object => object.userData.viewer_cutaway_role === 'interior'), `${floor}: no outer walls or roofs`);
+    assert(shown.every(object => object.userData.viewer_cutaway_role === 'interior' || floor === 'all' && object.userData.viewer_covered), `${floor}: no outer walls or roofs`);
   }
 });
 

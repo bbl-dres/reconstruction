@@ -66,6 +66,8 @@ export function visibleInMode(mesh, mode, level = 'all', definitions = LEVELS) {
   const collections = data.viewer_source_collections || [];
   const gallery = isConnectingGallery(mesh);
   const cutaway = mode === 'dollhouse' ? cutawayRole(mesh) : undefined;
+  // Only the uppermost lid comes off: a ceiling with a floor above it stays while all levels are shown.
+  if (cutaway === 'overhead' && level === 'all' && data.viewer_covered) return true;
   if (cutaway === 'enclosure' || cutaway === 'overhead') return false;
   const authoredInterior = cutaway === 'interior';
   // 02b is a circulation assembly, despite v006+ tagging its columns, decks and
