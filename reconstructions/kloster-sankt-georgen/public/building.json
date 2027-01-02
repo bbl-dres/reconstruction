@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "kloster-sankt-georgen",
+  "name": "Kloster Sankt Georgen",
+  "place": "REPLACE-TOWN, Switzerland",
+  "models": "models/",
+  "about": "about.html",
+  "links": [
+    { "label": "View on GitHub", "href": "https://github.com/bbl-dres/reconstruction" }
+  ],
+  "downloads": "https://github.com/bbl-dres/reconstruction/tree/main/reconstructions/kloster-sankt-georgen/public",
+  "walkStarts": {
+    "entrance": { "label": "Entrance", "position": [0, 1.6, 5], "target": [0, 1.6, 0] }
+  },
+  "pipeline": {
+    "title": "Kloster Sankt Georgen",
+    "timeZone": "Europe/Zurich",
+    "ifcName": "Kloster Sankt Georgen",
+    "profiles": { "building": "profiles/building.json", "surroundings": "profiles/surroundings.json" },
+    "levels": [
+      { "id": "eg", "label": "Ground floor", "elevation": 0, "min": -0.5, "max": 3.4 },
+      { "id": "og1", "label": "First floor", "elevation": 3.8, "min": 3.4, "max": 7.2 }
+    ]
+  }
+}

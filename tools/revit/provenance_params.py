@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""The provenance parameter set every Revit reconstruction binds (docs/handbook.md, Evidence classes and provenance).
+"""The provenance parameter set every Revit reconstruction binds (docs/project-guide.md, Provenance).
 
 One definition, used by shared_parameters.py (writes the shared-parameter file with fresh GUIDs for a building prefix)
 and by provenance_stage.py (binds the file and fills the values from the stage tags). Names are prefixed per building:

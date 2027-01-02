@@ -1,0 +1,7 @@
+{
+  "id": "kloster-sankt-georgen-surroundings",
+  "title": "Kloster Sankt Georgen surroundings",
+  "includeCollectionPrefixes": ["Context"],
+  "collectionRoles": { "Context": "context" },
+  "notes": ["Terrain and neighbouring buildings from public geodata (e.g. swissALTI3D, swissBUILDINGS3D)."]
+}
